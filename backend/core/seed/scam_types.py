@@ -180,3 +180,12 @@ SCAM_TYPES = [
       ["Go to hospital first. The drugs are dangerous.", "Call 999.", "Block your SIM, wallet and cards from another phone.", GD],
       ["মলম পার্টি", "অজ্ঞান পার্টি", "থুতু পার্টি", "শয়তানের নিঃশ্বাস", "স্কোপোলামিন", "ধাক্কা পার্টি", "molom party", "oggyan party", "scopolamine", "devil's breath", "drugged passenger"]),
 ]
+
+WHERE = {
+    "phone": ["otp-pin-theft", "wrong-transfer", "lottery-prize", "fake-customer-care", "sim-swap", "courier-customs"],
+    "online": ["fake-facebook-shop", "advance-payment", "betting-app", "hacked-account", "romance-blackmail", "fake-tickets"],
+    "money": ["fake-job-task", "visa-overseas", "investment-mlm", "loan-app"],
+    "street": ["land-flat", "atm-card", "street"],
+}
+for row in SCAM_TYPES:
+    row["where"] = next(k for k, slugs in WHERE.items() if row["slug"] in slugs)

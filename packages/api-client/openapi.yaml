@@ -151,6 +151,75 @@ paths:
               schema:
                 $ref: '#/components/schemas/Token'
           description: ''
+  /api/v1/cases/:
+    get:
+      operationId: v1_cases_list
+      parameters:
+      - in: query
+        name: district
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - alleged
+          - arrested
+          - charged
+          - convicted
+          - none
+      - in: query
+        name: type
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCaseCardList'
+          description: ''
+  /api/v1/cases/{public_id}/:
+    get:
+      operationId: v1_cases_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CaseDetail'
+          description: ''
   /api/v1/check/:
     post:
       operationId: v1_check_create
@@ -641,6 +710,67 @@ paths:
               schema:
                 $ref: '#/components/schemas/DeskStory'
           description: ''
+  /api/v1/desk/trends/:
+    get:
+      operationId: v1_desk_trends_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDeskTrendList'
+          description: ''
+  /api/v1/desk/trends/{id}/:
+    patch:
+      operationId: v1_desk_trends_partial_update
+      description: Approving is the only way a weekly note becomes public.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskTrendRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskTrendRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskTrendRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskTrend'
+          description: ''
   /api/v1/disputes/:
     post:
       operationId: v1_disputes_create
@@ -688,6 +818,22 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/District'
+          description: ''
+  /api/v1/home/:
+    get:
+      operationId: v1_home_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Home'
           description: ''
   /api/v1/latest/:
     get:
@@ -767,6 +913,77 @@ paths:
       responses:
         '202':
           description: No response body
+  /api/v1/library/{slug}/:
+    get:
+      operationId: v1_library_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LibraryPage'
+          description: ''
+  /api/v1/numbers/:
+    get:
+      operationId: v1_numbers_retrieve
+      parameters:
+      - in: query
+        name: age
+        schema:
+          type: string
+          enum:
+          - '18_29'
+          - '30_44'
+          - '45_59'
+          - 60_plus
+          - under_18
+      - in: query
+        name: loss
+        schema:
+          type: string
+          enum:
+          - huge
+          - large
+          - medium
+          - none
+          - small
+      - in: query
+        name: since
+        schema:
+          type: string
+          enum:
+          - '30'
+          - '365'
+          - '90'
+      - in: query
+        name: type
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Numbers'
+          description: ''
   /api/v1/scam-types/:
     get:
       operationId: v1_scam_types_list
@@ -785,6 +1002,28 @@ paths:
                 items:
                   $ref: '#/components/schemas/TypeOption'
           description: ''
+  /api/v1/search/:
+    get:
+      operationId: v1_search_retrieve
+      parameters:
+      - in: query
+        name: q
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResults'
+          description: ''
   /api/v1/site/:
     get:
       operationId: v1_site_retrieve
@@ -800,6 +1039,25 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Site'
+          description: ''
+  /api/v1/sitemap/:
+    get:
+      operationId: v1_sitemap_list
+      description: Every page worth indexing. Sample stories are left out.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PageLink'
           description: ''
   /api/v1/stories/:
     get:
@@ -1061,6 +1319,113 @@ components:
     BlankEnum:
       enum:
       - ''
+    CaseCard:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          maxLength: 300
+        scam_type:
+          allOf:
+          - $ref: '#/components/schemas/TypeName'
+          nullable: true
+        district:
+          allOf:
+          - $ref: '#/components/schemas/PlaceName'
+          nullable: true
+        event_date:
+          type: string
+          format: date
+          nullable: true
+        legal_status:
+          $ref: '#/components/schemas/LegalStatusEnum'
+        outlets:
+          type: array
+          items:
+            type: string
+          readOnly: true
+      required:
+      - district
+      - id
+      - outlets
+      - scam_type
+      - title
+    CaseDetail:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          maxLength: 300
+        scam_type:
+          allOf:
+          - $ref: '#/components/schemas/TypeName'
+          nullable: true
+        district:
+          allOf:
+          - $ref: '#/components/schemas/PlaceName'
+          nullable: true
+        event_date:
+          type: string
+          format: date
+          nullable: true
+        legal_status:
+          $ref: '#/components/schemas/LegalStatusEnum'
+        outlets:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        summary:
+          type: string
+        status_source_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 600
+          - type: string
+            maxLength: 0
+        status_checked_at:
+          type: string
+          format: date
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        coverage:
+          type: array
+          items:
+            $ref: '#/components/schemas/Coverage'
+        related:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseCard'
+          readOnly: true
+      required:
+      - coverage
+      - district
+      - id
+      - outlets
+      - related
+      - scam_type
+      - title
+      - updated_at
+    Cell:
+      type: object
+      properties:
+        key:
+          type: string
+        count:
+          type: integer
+          nullable: true
+          description: 'Null: fewer than 5, so not shown.'
+      required:
+      - count
+      - key
     CheckInputRequest:
       type: object
       properties:
@@ -1164,6 +1529,51 @@ components:
       - id
       - name
       - text
+    Community:
+      type: object
+      properties:
+        total:
+          type: integer
+          nullable: true
+          description: 'Null: fewer than 5 reports.'
+        lost:
+          type: integer
+          nullable: true
+          description: Taka, as reported by the writers.
+        districts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+        types:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+        payments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+        months:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+        losses:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+          description: 'Taka reported lost each month. Null: fewer than 5 people gave
+            an amount.'
+        small_hidden:
+          type: boolean
+          description: Some groups had fewer than 5 reports and are left out.
+      required:
+      - districts
+      - losses
+      - lost
+      - months
+      - payments
+      - small_hidden
+      - total
+      - types
     Contact:
       type: object
       properties:
@@ -1200,6 +1610,10 @@ components:
         language:
           type: string
           maxLength: 8
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
       required:
       - id
       - source
@@ -1636,6 +2050,35 @@ components:
       - '45_59'
       - 60_plus
       type: string
+    DeskTrend:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        scam_type:
+          allOf:
+          - $ref: '#/components/schemas/TypeName'
+          readOnly: true
+        week:
+          type: string
+          format: date
+          readOnly: true
+        text:
+          type: string
+        approved:
+          type: boolean
+        cases:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseCard'
+          readOnly: true
+      required:
+      - cases
+      - id
+      - scam_type
+      - text
+      - week
     DisputeReceived:
       type: object
       properties:
@@ -1720,6 +2163,23 @@ components:
       - link
       - reports
       type: string
+    Home:
+      type: object
+      properties:
+        latest:
+          type: array
+          items:
+            $ref: '#/components/schemas/LatestItem'
+        featured:
+          allOf:
+          - $ref: '#/components/schemas/StoryDetail'
+          nullable: true
+        numbers:
+          $ref: '#/components/schemas/Numbers'
+      required:
+      - featured
+      - latest
+      - numbers
     Kind246Enum:
       enum:
       - same
@@ -1817,6 +2277,91 @@ components:
       - careful
       - none
       type: string
+    LibraryPage:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        name_bn:
+          type: string
+          maxLength: 80
+        summary:
+          type: string
+          maxLength: 300
+        how_it_starts:
+          type: string
+        phrases:
+          type: array
+          items:
+            $ref: '#/components/schemas/Phrase'
+        warning_signs:
+          type: array
+          items:
+            type: string
+        how_to_stop:
+          type: array
+          items:
+            type: string
+        after_paying:
+          type: array
+          items:
+            type: string
+        sensitive:
+          type: boolean
+          description: Shows the quick-exit button, e.g. blackmail.
+        now:
+          allOf:
+          - $ref: '#/components/schemas/TrendText'
+          nullable: true
+          readOnly: true
+          description: How this scam is changing. Approved by an admin, or null.
+        reports:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+          readOnly: true
+          description: Community reports by month. Null where fewer than 5.
+        media:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+          readOnly: true
+          description: Media cases by month.
+        cases:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseCard'
+          readOnly: true
+        stories:
+          type: array
+          items:
+            $ref: '#/components/schemas/StoryCard'
+          readOnly: true
+        others:
+          type: array
+          items:
+            $ref: '#/components/schemas/TypeName'
+          readOnly: true
+      required:
+      - after_paying
+      - cases
+      - how_it_starts
+      - how_to_stop
+      - media
+      - name
+      - now
+      - others
+      - phrases
+      - reports
+      - slug
+      - stories
+      - summary
+      - warning_signs
     Me:
       type: object
       properties:
@@ -1846,6 +2391,32 @@ components:
       - abilities
       - role
       - username
+    Media:
+      type: object
+      properties:
+        total:
+          type: integer
+        districts:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+        small_hidden:
+          type: boolean
+          description: Some districts had fewer than 5 cases and are left out.
+        types:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+        months:
+          type: array
+          items:
+            $ref: '#/components/schemas/Cell'
+      required:
+      - districts
+      - months
+      - small_hidden
+      - total
+      - types
     MineEnum:
       enum:
       - same
@@ -2025,6 +2596,62 @@ components:
       - agree
       - body
       - title
+    Numbers:
+      type: object
+      properties:
+        community:
+          $ref: '#/components/schemas/Community'
+        media:
+          $ref: '#/components/schemas/Media'
+        official:
+          type: array
+          items:
+            $ref: '#/components/schemas/Official'
+      required:
+      - community
+      - media
+      - official
+    Official:
+      type: object
+      properties:
+        label:
+          type: string
+          maxLength: 200
+        value:
+          type: string
+          maxLength: 60
+        period:
+          type: string
+          maxLength: 80
+        publisher:
+          type: string
+          maxLength: 120
+        source_url:
+          type: string
+          format: uri
+          maxLength: 600
+        source_date:
+          type: string
+          format: date
+      required:
+      - label
+      - period
+      - publisher
+      - source_date
+      - source_url
+      - value
+    PageLink:
+      type: object
+      properties:
+        path:
+          type: string
+        updated:
+          type: string
+          format: date
+          nullable: true
+      required:
+      - path
+      - updated
     PaginatedAuditList:
       type: object
       required:
@@ -2048,6 +2675,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Audit'
+    PaginatedCaseCardList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseCard'
     PaginatedCommentList:
       type: object
       required:
@@ -2094,6 +2744,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DeskItem'
+    PaginatedDeskTrendList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskTrend'
     PaginatedLatestItemList:
       type: object
       required:
@@ -2191,6 +2864,14 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/DeskStepRequest'
+    PatchedDeskTrendRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+        approved:
+          type: boolean
     PatchedEvidenceEditRequest:
       type: object
       properties:
@@ -2254,6 +2935,16 @@ components:
       - other
       - none
       type: string
+    Phrase:
+      type: object
+      properties:
+        text:
+          type: string
+        meaning:
+          type: string
+      required:
+      - meaning
+      - text
     PlaceName:
       type: object
       properties:
@@ -2657,6 +3348,38 @@ components:
       - name
       - slug
       - summary
+    SearchResults:
+      type: object
+      properties:
+        query:
+          type: string
+        is_number:
+          type: boolean
+          description: It holds a number or link. Those are looked up in the checker,
+            by exact match only.
+        types:
+          type: array
+          items:
+            $ref: '#/components/schemas/TypeHit'
+        stories:
+          type: array
+          items:
+            $ref: '#/components/schemas/StoryCard'
+        cases:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseCard'
+        news:
+          type: array
+          items:
+            $ref: '#/components/schemas/LatestItem'
+      required:
+      - cases
+      - is_number
+      - news
+      - query
+      - stories
+      - types
     ServiceRow:
       type: object
       properties:
@@ -3184,6 +3907,23 @@ components:
       - id
       - note
       - title
+    TrendText:
+      type: object
+      properties:
+        week:
+          type: string
+          format: date
+        text:
+          type: string
+        cases:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseCard'
+          readOnly: true
+      required:
+      - cases
+      - text
+      - week
     TrickEnum:
       enum:
       - trust
@@ -3198,6 +3938,26 @@ components:
       - code
       - none
       type: string
+    TypeHit:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        name_bn:
+          type: string
+          maxLength: 80
+        summary:
+          type: string
+          maxLength: 300
+      required:
+      - name
+      - slug
+      - summary
     TypeName:
       type: object
       properties:
@@ -3207,6 +3967,24 @@ components:
           pattern: ^[-a-zA-Z0-9_]+$
         name:
           type: string
+          maxLength: 80
+        name_bn:
+          type: string
+          maxLength: 80
+      required:
+      - name
+      - slug
+    TypeNameRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          minLength: 1
           maxLength: 80
         name_bn:
           type: string
@@ -3227,19 +4005,35 @@ components:
         name_bn:
           type: string
           maxLength: 80
+        where:
+          allOf:
+          - $ref: '#/components/schemas/WhereEnum'
+          description: The part of the library it belongs to.
         summary:
           type: string
           maxLength: 300
+        heard:
+          type: string
+          readOnly: true
+          description: The first thing they say. The library lists scams by it.
         sensitive:
           type: boolean
           description: Shows the quick-exit button, e.g. blackmail.
         stories:
           type: integer
       required:
+      - heard
       - name
       - slug
       - stories
       - summary
+    WhereEnum:
+      enum:
+      - phone
+      - online
+      - money
+      - street
+      type: string
   securitySchemes:
     cookieAuth:
       type: apiKey

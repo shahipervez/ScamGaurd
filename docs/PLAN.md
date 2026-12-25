@@ -47,7 +47,7 @@ Helps people in Bangladesh recognise a scam before they pay, tell their story if
 - [x] 2 Checker with the light-band hero, rules engine, result page
 - [x] 3 Stories, evidence redaction, moderation, disputes, autopsy timeline
 - [x] 4 Collection engine: news, YouTube, allowed Facebook routes
-- [ ] 5 Library, cases, map, trends, search, SEO
+- [x] 5 Library, cases, map, trends, search, SEO
 - [ ] 6 Emergency mode, GD draft, evidence pack
 - [ ] 7 Simulator, lessons, pause card, guardian, alerts
 - [ ] 8 Mobile app

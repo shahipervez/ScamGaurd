@@ -29,6 +29,18 @@ Every address below was requested on 25 December 2026 with the crawler's own use
 | Facebook posts | Meta oEmbed Read | Built. **Not connected**: needs App Review and business verification ([Meta](https://developers.facebook.com/docs/features-reference/meta-oembed-read)) |
 | Facebook pages | Page Public Content Access | Built, off. Needs App Review and business verification ([Meta](https://developers.facebook.com/docs/features-reference/page-public-content-access)) |
 
+## Official figures
+
+| Figure | Where it is written | Read on |
+|---|---|---|
+| 30,199 suspicious transaction and activity reports, 2024-25 (17,345 the year before) | [BFIU annual report 2024-25](https://www.bb.org.bd/pub/annual/bfiu/annual%20report%202024%202025.pdf), chapter 2.1.1 | 25 December 2026 |
+
+These count reports from banks, mobile wallets and others about anything suspicious, so the page says they are not all scams. We found no official national count of online scams. The date shown is the one in the document's title.
+
+## Map
+
+District shapes come from [geoBoundaries](https://www.geoboundaries.org/) (gbOpen, ADM3), CC BY 4.0, through the npm package `bangladesh-geojson` 1.0.0. `web/scripts/make-map.py` joins and simplifies them. The credit is printed under the map.
+
 ## Emergency contacts
 
 | Contact | Number | Check |

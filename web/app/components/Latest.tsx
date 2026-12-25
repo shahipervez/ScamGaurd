@@ -47,7 +47,7 @@ export function NewsItem({ item }: { item: Item }) {
         <div className="also"><p>{t("Also reported by")}</p>
           <ul>{item.also.map((a) => <li key={a.id}><a href={a.url} rel="noopener nofollow external"><strong>{a.source}</strong>: <span lang={bn(a.language)}>{a.title}</span></a></li>)}</ul></div>
       )}
-      <p className="news-foot small"><Link to={`/dispute?type=item&id=${item.id}&kind=wrong`}>{t("This is wrong")}</Link><Link to={`/dispute?type=item&id=${item.id}&kind=owner`}>{t("I am the owner")}</Link></p>
+      <p className="news-foot small">{item.case && item.also.length > 0 && <Link to={`/cases/${item.case}`}>{t("Case page")}</Link>}<Link to={`/dispute?type=item&id=${item.id}&kind=wrong`}>{t("This is wrong")}</Link><Link to={`/dispute?type=item&id=${item.id}&kind=owner`}>{t("I am the owner")}</Link></p>
     </article>
   );
 }

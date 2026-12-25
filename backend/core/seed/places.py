@@ -84,6 +84,13 @@ CONTACTS = [
      "https://police.portal.gov.bd/pages/static-pages/6922df86933eb65569e228c0", "2026-12-25"),
 ]
 
+# label, value, period, publisher, source_url, source_date. Read in the document itself, on the date in docs/SOURCES.md
+BFIU = ("Bangladesh Financial Intelligence Unit, annual report 2024-25", "https://www.bb.org.bd/pub/annual/bfiu/annual%20report%202024%202025.pdf", "2026-06-18")
+OFFICIAL = [
+    ("Suspicious transactions and activities reported by banks, wallets and others. Not all are scams", "30,199", "July 2024 to June 2025", *BFIU),
+    ("The same count, one year earlier", "17,345", "July 2023 to June 2024", *BFIU),
+]
+
 # slug, name, kind, address, region, trusted, enabled, interval, note. Results of testing: docs/SOURCES.md
 SOURCES = [
     ("prothom-alo", "Prothom Alo", "rss", "https://www.prothomalo.com/feed/", "bd", True, True, 60, ""),

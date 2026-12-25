@@ -104,6 +104,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/cases/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_cases_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cases/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_cases_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/check/": {
         parameters: {
             query?: never;
@@ -363,6 +395,39 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/desk/trends/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_desk_trends_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk/trends/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** @description Approving is the only way a weekly note becomes public. */
+        patch: operations["v1_desk_trends_partial_update"];
+        trace?: never;
+    };
     "/api/v1/disputes/": {
         parameters: {
             query?: never;
@@ -388,6 +453,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["v1_districts_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/home/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_home_retrieve"];
         put?: never;
         post?: never;
         delete?: never;
@@ -429,6 +510,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/library/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_library_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/numbers/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_numbers_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/scam-types/": {
         parameters: {
             query?: never;
@@ -445,6 +558,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/search/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_search_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/site/": {
         parameters: {
             query?: never;
@@ -453,6 +582,23 @@ export interface paths {
             cookie?: never;
         };
         get: operations["v1_site_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sitemap/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Every page worth indexing. Sample stories are left out. */
+        get: operations["v1_sitemap_list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -560,6 +706,39 @@ export interface components {
         };
         /** @enum {unknown} */
         BlankEnum: "";
+        CaseCard: {
+            id: string;
+            title: string;
+            scam_type: components["schemas"]["TypeName"] | null;
+            district: components["schemas"]["PlaceName"] | null;
+            /** Format: date */
+            event_date?: string | null;
+            legal_status?: components["schemas"]["LegalStatusEnum"];
+            readonly outlets: string[];
+        };
+        CaseDetail: {
+            id: string;
+            title: string;
+            scam_type: components["schemas"]["TypeName"] | null;
+            district: components["schemas"]["PlaceName"] | null;
+            /** Format: date */
+            event_date?: string | null;
+            legal_status?: components["schemas"]["LegalStatusEnum"];
+            readonly outlets: string[];
+            summary?: string;
+            status_source_url?: string;
+            /** Format: date */
+            status_checked_at?: string | null;
+            /** Format: date-time */
+            readonly updated_at: string;
+            coverage: components["schemas"]["Coverage"][];
+            readonly related: components["schemas"]["CaseCard"][];
+        };
+        Cell: {
+            key: string;
+            /** @description Null: fewer than 5, so not shown. */
+            count: number | null;
+        };
         CheckInputRequest: {
             /** @description A message, number or link. */
             text?: string;
@@ -598,6 +777,20 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
         };
+        Community: {
+            /** @description Null: fewer than 5 reports. */
+            total: number | null;
+            /** @description Taka, as reported by the writers. */
+            lost: number | null;
+            districts: components["schemas"]["Cell"][];
+            types: components["schemas"]["Cell"][];
+            payments: components["schemas"]["Cell"][];
+            months: components["schemas"]["Cell"][];
+            /** @description Taka reported lost each month. Null: fewer than 5 people gave an amount. */
+            losses: components["schemas"]["Cell"][];
+            /** @description Some groups had fewer than 5 reports and are left out. */
+            small_hidden: boolean;
+        };
         Contact: {
             contact: string;
         };
@@ -610,6 +803,8 @@ export interface components {
             /** Format: uri */
             url: string;
             language?: string;
+            /** Format: date-time */
+            published_at?: string | null;
         };
         CredentialsRequest: {
             username: string;
@@ -755,6 +950,15 @@ export interface components {
         };
         /** @enum {string} */
         DeskStoryAgeGroupEnum: "under_18" | "18_29" | "30_44" | "45_59" | "60_plus";
+        DeskTrend: {
+            readonly id: number;
+            readonly scam_type: components["schemas"]["TypeName"];
+            /** Format: date */
+            readonly week: string;
+            text: string;
+            approved?: boolean;
+            readonly cases: components["schemas"]["CaseCard"][];
+        };
         DisputeReceived: {
             /** @description We answer within this many days. */
             days: number;
@@ -785,6 +989,11 @@ export interface components {
         FoundKindEnum: "phone" | "link" | "facebook";
         /** @enum {string} */
         GroupEnum: "message" | "link" | "reports";
+        Home: {
+            latest: components["schemas"]["LatestItem"][];
+            featured: components["schemas"]["StoryDetail"] | null;
+            numbers: components["schemas"]["Numbers"];
+        };
         /** @enum {string} */
         Kind246Enum: "same" | "helped" | "strong";
         /** @enum {string} */
@@ -818,6 +1027,28 @@ export interface components {
         LegalStatusEnum: "none" | "alleged" | "arrested" | "charged" | "convicted";
         /** @enum {string} */
         LevelEnum: "high" | "careful" | "none";
+        LibraryPage: {
+            slug: string;
+            name: string;
+            name_bn?: string;
+            summary: string;
+            how_it_starts: string;
+            phrases: components["schemas"]["Phrase"][];
+            warning_signs: string[];
+            how_to_stop: string[];
+            after_paying: string[];
+            /** @description Shows the quick-exit button, e.g. blackmail. */
+            sensitive?: boolean;
+            /** @description How this scam is changing. Approved by an admin, or null. */
+            readonly now: components["schemas"]["TrendText"] | null;
+            /** @description Community reports by month. Null where fewer than 5. */
+            readonly reports: components["schemas"]["Cell"][];
+            /** @description Media cases by month. */
+            readonly media: components["schemas"]["Cell"][];
+            readonly cases: components["schemas"]["CaseCard"][];
+            readonly stories: components["schemas"]["StoryCard"][];
+            readonly others: components["schemas"]["TypeName"][];
+        };
         Me: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             readonly username: string;
@@ -825,6 +1056,14 @@ export interface components {
             email?: string;
             readonly role: components["schemas"]["RoleEnum"];
             readonly abilities: string[];
+        };
+        Media: {
+            total: number;
+            districts: components["schemas"]["Cell"][];
+            /** @description Some districts had fewer than 5 cases and are left out. */
+            small_hidden: boolean;
+            types: components["schemas"]["Cell"][];
+            months: components["schemas"]["Cell"][];
         };
         /** @enum {string} */
         MineEnum: "same" | "helped" | "strong";
@@ -880,6 +1119,26 @@ export interface components {
             /** @description Leave empty. People never see this field. */
             website?: string;
         };
+        Numbers: {
+            community: components["schemas"]["Community"];
+            media: components["schemas"]["Media"];
+            official: components["schemas"]["Official"][];
+        };
+        Official: {
+            label: string;
+            value: string;
+            period: string;
+            publisher: string;
+            /** Format: uri */
+            source_url: string;
+            /** Format: date */
+            source_date: string;
+        };
+        PageLink: {
+            path: string;
+            /** Format: date */
+            updated: string | null;
+        };
         PaginatedAuditList: {
             /** @example 123 */
             count: number;
@@ -894,6 +1153,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Audit"][];
+        };
+        PaginatedCaseCardList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["CaseCard"][];
         };
         PaginatedCommentList: {
             /** @example 123 */
@@ -924,6 +1198,21 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["DeskItem"][];
+        };
+        PaginatedDeskTrendList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["DeskTrend"][];
         };
         PaginatedLatestItemList: {
             /** @example 123 */
@@ -972,6 +1261,10 @@ export interface components {
             video_url?: string;
             steps?: components["schemas"]["DeskStepRequest"][];
         };
+        PatchedDeskTrendRequest: {
+            text?: string;
+            approved?: boolean;
+        };
         PatchedEvidenceEditRequest: {
             /** @description [x, y, width, height, reason] in picture pixels. */
             boxes?: unknown[][];
@@ -994,6 +1287,10 @@ export interface components {
         };
         /** @enum {string} */
         PaymentMethod78cEnum: "bkash" | "nagad" | "rocket" | "bank" | "card" | "cash" | "crypto" | "other" | "none";
+        Phrase: {
+            text: string;
+            meaning: string;
+        };
         PlaceName: {
             slug: string;
             name: string;
@@ -1127,6 +1424,15 @@ export interface components {
             summary: string;
             /** @description Shows the quick-exit button, e.g. blackmail. */
             sensitive?: boolean;
+        };
+        SearchResults: {
+            query: string;
+            /** @description It holds a number or link. Those are looked up in the checker, by exact match only. */
+            is_number: boolean;
+            types: components["schemas"]["TypeHit"][];
+            stories: components["schemas"]["StoryCard"][];
+            cases: components["schemas"]["CaseCard"][];
+            news: components["schemas"]["LatestItem"][];
         };
         ServiceRow: {
             name: string;
@@ -1299,9 +1605,26 @@ export interface components {
             /** Format: date-time */
             published_at?: string | null;
         };
+        TrendText: {
+            /** Format: date */
+            week: string;
+            text: string;
+            readonly cases: components["schemas"]["CaseCard"][];
+        };
         /** @enum {string} */
         TrickEnum: "trust" | "urgency" | "secrecy" | "fear" | "greed" | "small_yes" | "authority" | "isolation" | "sunk_cost" | "code" | "none";
+        TypeHit: {
+            slug: string;
+            name: string;
+            name_bn?: string;
+            summary: string;
+        };
         TypeName: {
+            slug: string;
+            name: string;
+            name_bn?: string;
+        };
+        TypeNameRequest: {
             slug: string;
             name: string;
             name_bn?: string;
@@ -1310,11 +1633,17 @@ export interface components {
             slug: string;
             name: string;
             name_bn?: string;
+            /** @description The part of the library it belongs to. */
+            where?: components["schemas"]["WhereEnum"];
             summary: string;
+            /** @description The first thing they say. The library lists scams by it. */
+            readonly heard: string;
             /** @description Shows the quick-exit button, e.g. blackmail. */
             sensitive?: boolean;
             stories: number;
         };
+        /** @enum {string} */
+        WhereEnum: "phone" | "online" | "money" | "street";
     };
     responses: never;
     parameters: never;
@@ -1472,6 +1801,54 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Token"];
+                };
+            };
+        };
+    };
+    v1_cases_list: {
+        parameters: {
+            query?: {
+                district?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                status?: "alleged" | "arrested" | "charged" | "convicted" | "none";
+                type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedCaseCardList"];
+                };
+            };
+        };
+    };
+    v1_cases_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CaseDetail"];
                 };
             };
         };
@@ -1911,6 +2288,57 @@ export interface operations {
             };
         };
     };
+    v1_desk_trends_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDeskTrendList"];
+                };
+            };
+        };
+    };
+    v1_desk_trends_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDeskTrendRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedDeskTrendRequest"];
+                "multipart/form-data": components["schemas"]["PatchedDeskTrendRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskTrend"];
+                };
+            };
+        };
+    };
     v1_disputes_create: {
         parameters: {
             query?: never;
@@ -1951,6 +2379,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["District"][];
+                };
+            };
+        };
+    };
+    v1_home_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Home"];
                 };
             };
         };
@@ -2007,6 +2454,51 @@ export interface operations {
             };
         };
     };
+    v1_library_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LibraryPage"];
+                };
+            };
+        };
+    };
+    v1_numbers_retrieve: {
+        parameters: {
+            query?: {
+                age?: "18_29" | "30_44" | "45_59" | "60_plus" | "under_18";
+                loss?: "huge" | "large" | "medium" | "none" | "small";
+                since?: "30" | "365" | "90";
+                type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Numbers"];
+                };
+            };
+        };
+    };
     v1_scam_types_list: {
         parameters: {
             query?: never;
@@ -2026,6 +2518,27 @@ export interface operations {
             };
         };
     };
+    v1_search_retrieve: {
+        parameters: {
+            query: {
+                q: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SearchResults"];
+                };
+            };
+        };
+    };
     v1_site_retrieve: {
         parameters: {
             query?: never;
@@ -2041,6 +2554,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Site"];
+                };
+            };
+        };
+    };
+    v1_sitemap_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PageLink"][];
                 };
             };
         };

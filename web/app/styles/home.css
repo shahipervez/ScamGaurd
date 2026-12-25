@@ -1,0 +1,10 @@
+.fresh { display: grid; gap: 0 56px; }
+.fresh .news:nth-child(-n + 1) { border-top: 0; padding-top: 0; }
+.featured, .near { display: grid; gap: 28px 64px; }
+.featured .lede { margin-bottom: 10px; } .featured .autopsy { margin: 0; }
+.near h2 { margin-bottom: 14px; }
+@media (min-width: 860px) {
+  .fresh { grid-template-columns: 1fr 1fr; } .fresh .news:nth-child(-n + 2) { border-top: 0; padding-top: 0; }
+  .featured { grid-template-columns: 340px minmax(0, 1fr); } .featured header { position: sticky; top: 100px; align-self: start; }
+  .near { grid-template-columns: 340px minmax(0, 560px); }
+}

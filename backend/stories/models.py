@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib.postgres.indexes import GinIndex
+from django.contrib.postgres.search import SearchVector
 from django.core.files.storage import storages
 from django.db import models
 
@@ -72,7 +73,8 @@ class Story(models.Model):
 
     class Meta:
         ordering = ["-published_at", "-created_at"]
-        indexes = [GinIndex(fields=["public_title"], name="story_title_trgm", opclasses=["gin_trgm_ops"])]
+        indexes = [GinIndex(fields=["public_title"], name="story_title_trgm", opclasses=["gin_trgm_ops"]),
+                   GinIndex(SearchVector("public_title", "public_body", config="simple"), name="story_words")]
 
     def __str__(self):
         return self.public_id

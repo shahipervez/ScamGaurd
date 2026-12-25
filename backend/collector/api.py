@@ -50,7 +50,7 @@ class Coverage(serializers.ModelSerializer):
 
     class Meta:
         model = CollectedItem
-        fields = ["id", "source", "title", "url", "language"]
+        fields = ["id", "source", "title", "url", "language", "published_at"]
 
 
 class LatestItem(serializers.ModelSerializer):

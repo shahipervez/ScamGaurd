@@ -16,7 +16,7 @@ ABILITIES = {
     Role.ANALYST: {"stats"},
     Role.EDITOR: {"stats", "content"},
     Role.MODERATOR: {"stats", "moderate"},
-    Role.ADMIN: {"stats", "content", "moderate", "sources", "theme", "alerts", "audit"},
+    Role.ADMIN: {"stats", "content", "moderate", "sources", "theme", "alerts", "trends", "audit"},
 }
 
 

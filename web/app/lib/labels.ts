@@ -6,3 +6,4 @@ export const PAYMENT: Record<string, string> = {
 export const LEGAL: Record<string, string> = { alleged: "Alleged", arrested: "Arrested", charged: "Charged", convicted: "Convicted" };
 export const AGE: Record<string, string> = { under_18: "Under 18", "18_29": "18 to 29", "30_44": "30 to 44", "45_59": "45 to 59", "60_plus": "60 or older" };
 export const REACTION: Record<string, string> = { same: "Same happened to me", helped: "This helped me", strong: "Stay strong" };
+export const WHERE: Record<string, string> = { phone: "On your phone", online: "On social media and websites", money: "Work, travel and investment", street: "Face to face" };

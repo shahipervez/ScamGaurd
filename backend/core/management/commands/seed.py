@@ -8,7 +8,7 @@ from collector.models import Source
 from core.models import District, SiteSetting
 from core.seed import places, samples
 from core.seed.scam_types import SCAM_TYPES
-from scams.models import EmergencyContact, ScamType
+from scams.models import EmergencyContact, OfficialStat, ScamType
 
 
 class Command(BaseCommand):
@@ -29,6 +29,9 @@ class Command(BaseCommand):
             EmergencyContact.objects.get_or_create(number=number, defaults=dict(
                 name=name, name_bn=bn, purpose=purpose, payment_method=method, source_url=url, order=i,
                 checked_at=date.fromisoformat(checked) if checked else None))
+        for label, value, period, publisher, url, dated in places.OFFICIAL:
+            OfficialStat.objects.get_or_create(label=label, period=period, defaults=dict(
+                value=value, publisher=publisher, source_url=url, source_date=date.fromisoformat(dated), published=True))
         for slug, name, kind, address, region, trusted, enabled, interval, note in places.SOURCES:
             Source.objects.get_or_create(slug=slug, defaults=dict(
                 name=name, kind=kind, address=address, region=region, trusted=trusted, enabled=enabled,

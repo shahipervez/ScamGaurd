@@ -37,3 +37,11 @@
 | 33 | Facebook posts open in a sandboxed frame, on request | Meta's script never runs on our page, and nobody is tracked for reading the list. |
 | 34 | YouTube loads only after pressing play | Same reason, and it keeps the page light on slow phones. |
 | 35 | Without the LLM, a news item shows our library's sentence about that kind of scam | It is our own writing and always true of the type. It never pretends to describe the article. |
+| 36 | If hiding one small group would let someone subtract it from the total, the next smallest is hidden too | Below-5 alone is not enough: a total minus the visible parts gives the hidden one away. |
+| 37 | News districts follow the same below-5 rule | One case in a small district can point at one family. |
+| 38 | Community reports are violet, news cases are ink, official figures have no chart | The three are never on one axis and never share a colour, so they cannot be added by eye. |
+| 39 | Search never looks up phone numbers or links | It sends people to the checker, where exact match, masking and the two-report rule apply. |
+| 40 | The library is sorted by the first words people hear, in Bangla | A person who is being called knows what was said, not what the scam is named. |
+| 41 | A weekly note needs two cases that week, and an admin's approval | One case is not a trend. Without the LLM the draft is plain counts. |
+| 42 | `robots.txt` and `sitemap.xml` are routes | They use the site's own address, and a new case is listed at once. |
+| 43 | Official figures are seeded only after reading them in the published document | Page, publisher and date are kept in SOURCES.md. |

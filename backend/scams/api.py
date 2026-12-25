@@ -1,5 +1,5 @@
 from django.db.models import Count, Q
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import extend_schema, extend_schema_field
 from rest_framework import serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -12,17 +12,22 @@ from .models import DISPUTE_TARGETS, ScamType
 
 class TypeOption(serializers.ModelSerializer):
     stories = serializers.IntegerField(source="n_stories")
+    heard = serializers.SerializerMethodField(help_text="The first thing they say. The library lists scams by it.")
 
     class Meta:
         model = ScamType
-        fields = ["slug", "name", "name_bn", "summary", "sensitive", "stories"]
+        fields = ["slug", "name", "name_bn", "where", "summary", "heard", "sensitive", "stories"]
+
+    @extend_schema_field(serializers.CharField())
+    def get_heard(self, t):
+        return t.phrases[0]["text"] if t.phrases else ""
 
 
 class ScamTypesView(APIView):
     @extend_schema(responses=TypeOption(many=True))
     def get(self, request):
         public = Q(stories__status="published", stories__hidden=False)
-        return Response(TypeOption(ScamType.objects.annotate(n_stories=Count("stories", filter=public)), many=True).data)
+        return Response(TypeOption(ScamType.objects.annotate(n_stories=Count("stories", filter=public)).order_by("order", "name"), many=True).data)
 
 
 class NewDispute(serializers.Serializer):

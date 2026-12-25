@@ -6,6 +6,7 @@ from collector import api as collector
 from core import views as core
 from desk import api as desk
 from scams import api as scams
+from scams import public as pages
 from stories import api as stories
 
 urlpatterns = [
@@ -20,6 +21,13 @@ urlpatterns = [
     path("check/", checker.CheckView.as_view()),
     path("check/<str:public_id>/", checker.SharedCheckView.as_view()),
     path("scam-types/", scams.ScamTypesView.as_view()),
+    path("home/", pages.HomeView.as_view()),
+    path("library/<slug:slug>/", pages.LibraryView.as_view()),
+    path("cases/", pages.CasesView.as_view()),
+    path("cases/<str:public_id>/", pages.CaseView.as_view()),
+    path("numbers/", pages.NumbersView.as_view()),
+    path("search/", pages.SearchView.as_view()),
+    path("sitemap/", pages.SiteMapView.as_view()),
     path("latest/", collector.LatestView.as_view()),
     path("latest/links/", collector.PasteLinkView.as_view()),
     path("latest/<str:public_id>/embed/", collector.embed),
@@ -43,5 +51,7 @@ urlpatterns = [
     path("desk/sources/", collector.SourcesView.as_view()),
     path("desk/sources/<int:pk>/", collector.SourceView.as_view()),
     path("desk/sources/<int:pk>/run/", collector.RunNowView.as_view()),
+    path("desk/trends/", pages.DeskTrendsView.as_view()),
+    path("desk/trends/<int:pk>/", pages.DeskTrendView.as_view()),
     path("desk/audit/", desk.AuditView.as_view()),
 ]

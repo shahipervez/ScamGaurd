@@ -1,5 +1,0 @@
-User-agent: *
-Disallow: /desk
-Disallow: /track
-Disallow: /account
-Disallow: /api/

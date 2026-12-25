@@ -19,6 +19,8 @@ class ScamType(models.Model):
     slug = models.SlugField(unique=True)
     name = models.CharField(max_length=80)
     name_bn = models.CharField(max_length=80, blank=True)
+    where = models.CharField(max_length=8, default="online", help_text="The part of the library it belongs to.", choices=[
+        ("phone", "On your phone"), ("online", "On social media and websites"), ("money", "Work, travel and investment"), ("street", "Face to face")])
     summary = models.CharField(max_length=300)
     how_it_starts = models.TextField()
     phrases = models.JSONField(default=list, help_text='[{"text": "...", "meaning": "..."}]')
