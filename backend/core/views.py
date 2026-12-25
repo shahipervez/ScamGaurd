@@ -1,6 +1,9 @@
+import re
+from pathlib import Path
+
 from django.conf import settings
 from django.db import connection
-from django.http import JsonResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
 from rest_framework.response import Response
@@ -45,3 +48,14 @@ class DistrictsView(APIView):
     @extend_schema(responses=DistrictSerializer(many=True))
     def get(self, request):
         return Response(DistrictSerializer(District.objects.all(), many=True).data)
+
+
+def media(request, path):
+    """Approved, redacted pictures. Kept in caches for an hour only, so a takedown takes effect."""
+    if not re.fullmatch(r"[a-z]+/\d{4}/\d{2}/[0-9a-f]+\.(webp|png)", path):
+        raise Http404
+    try:  # read whole and closed at once: an open file would block a takedown on Windows
+        data = (Path(settings.MEDIA_ROOT) / path).read_bytes()
+    except OSError:
+        raise Http404 from None
+    return HttpResponse(data, content_type="image/" + path.rsplit(".", 1)[1], headers={"Cache-Control": "public, max-age=3600"})

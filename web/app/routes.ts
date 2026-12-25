@@ -4,4 +4,16 @@ export default [
   index("routes/home.tsx"),
   route("check", "routes/check.tsx"),
   route("check/:id", "routes/shared-check.tsx"),
+  route("stories", "routes/stories.tsx"),
+  route("stories/new", "routes/story-new.tsx"),
+  route("stories/:id", "routes/story.tsx"),
+  route("track", "routes/track.tsx"),
+  route("dispute", "routes/dispute.tsx"),
+  route("sign-in", "routes/sign-in.tsx"),
+  route("account", "routes/account.tsx"),
+  route("desk", "routes/desk/layout.tsx", [
+    index("routes/desk/queue.tsx"),
+    route("stories/:id", "routes/desk/story.tsx"),
+    route("audit", "routes/desk/audit.tsx"),
+  ]),
 ] satisfies RouteConfig;

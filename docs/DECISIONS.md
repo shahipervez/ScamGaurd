@@ -21,3 +21,11 @@
 | 17 | Share pictures are drawn with HarfBuzz and our own fill code | Pillow needs an extra system library to shape Bangla, and hosts often lack it. |
 | 18 | The optional AI wording uses the official Anthropic SDK, model set by `LLM_MODEL` | It gets a redacted message, returns wording only, and is dropped if it breaks a wording rule. |
 | 19 | The five strongest reasons are marked on the sheet; weaker ones fold away | Eight marks on a short message are hard to read in ten seconds. |
+| 20 | Every comment waits for a moderator | Recovery scammers target victims. One bad comment can cost someone money. |
+| 21 | Publishing always redacts the text again, with no override | A tired moderator must not be able to publish a number by accident. |
+| 22 | Three disputes from different people hide a record before a moderator looks | A wrong record harms someone every hour it stays up. One person counts once, so one person cannot hide records alone. |
+| 23 | Anonymous senders on one network count as one person | Two devices on one Wi-Fi must not look like two independent reports. |
+| 24 | Only the month of an incident is shown | A date with a district and an amount can identify someone. |
+| 25 | Faces are found with OpenCV 4, and a moderator must still approve each picture | OpenCV 5 removed this detector. It misses faces turned to the side, so a person always looks. |
+| 26 | The tracking code sits after `#` in the link | Browsers never send that part to a server, so it stays out of logs. |
+| 27 | Saved stories are kept on the device | What someone saves can reveal what happened to them. |

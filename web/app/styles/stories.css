@@ -1,0 +1,78 @@
+/* The feed reads like people talking: one column, ruled, no boxes */
+.feed { display: grid; gap: 34px 64px; }
+.feed-side select { margin-bottom: 16px; }
+.post { padding: 34px 0; border-top: 1px solid var(--line); }
+.post:first-child { border-top: 0; padding-top: 0; }
+.post-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin-bottom: 8px; color: var(--muted); font-size: .96rem; }
+.post-meta strong { color: var(--ink); }
+.post h2 { font-size: clamp(1.4rem, 1.2rem + .9vw, 1.8rem); }
+.post h2 a { text-decoration: none; }
+.post h2 a:hover { text-decoration: underline 3px var(--thread); }
+.post-text { margin: 12px 0; font-size: 1.1rem; }
+.post-img { max-height: 420px; border: 1px solid var(--line); display: block; margin: 14px 0; }
+.post-facts { display: flex; flex-wrap: wrap; gap: 2px 20px; margin-bottom: 14px; }
+.post-foot { margin-top: 10px; gap: 4px 14px; }
+.cluster { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 14px; color: var(--violet); font-weight: 600; }
+.reactions { display: flex; flex-wrap: wrap; gap: 8px; }
+.reactions button { min-height: 44px; padding: 6px 15px; background: var(--sheet); border: 1.5px solid var(--control); border-radius: 22px; }
+.reactions button:hover { border-color: var(--ink); }
+.reactions button[aria-pressed="true"] { background: var(--violet); border-color: var(--violet); color: var(--sheet); }
+.reactions + .note { margin-top: 14px; }
+.pages { padding-top: 26px; border-top: 1px solid var(--line); }
+@media (min-width: 940px) {
+  .feed { grid-template: "head side" auto "posts side" 1fr / minmax(0, 700px) 260px; justify-content: space-between; }
+  .feed-head { grid-area: head; } .posts { grid-area: posts; }
+  .feed-side { grid-area: side; position: sticky; top: 92px; align-self: start; padding-top: 12px; }
+}
+
+.story { display: grid; gap: 40px 64px; }
+.story-body { font-size: 1.16rem; margin: 26px 0 34px; }
+.story header .note { margin-top: 18px; }
+.story-img { border: 1px solid var(--line); margin-bottom: 20px; display: block; max-height: 640px; width: auto; }
+.story-end > * + * { margin-top: 40px; }
+.story-end .row { margin-top: 18px; }
+.people { display: flex; align-items: center; gap: 18px; color: var(--violet); }
+.people p { margin: 0; color: var(--ink); }
+.people strong { display: block; font: 750 2.4rem/1 var(--display); font-stretch: 125%; }
+.facts { margin: 22px 0; }
+.facts div { display: flex; justify-content: space-between; gap: 18px; padding: 9px 0; border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); } .facts dd { margin: 0; text-align: right; font-weight: 600; }
+.plain, .lines, .comments, .files { list-style: none; padding: 0; margin: 10px 0 0; }
+.lines li { padding: 12px 0; border-top: 1px solid var(--line); margin: 0; max-width: none; }
+.comments li { padding: 16px 0; border-top: 1px solid var(--line); margin: 0; }
+.comments { margin: 22px 0 28px; } .comments p { margin-bottom: 4px; }
+#comments h2 { margin-bottom: 14px; } #comments .note { margin-bottom: 20px; }
+.record-links { display: flex; flex-wrap: wrap; gap: 6px 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+@media (min-width: 940px) {
+  .story { grid-template: "main side" auto "end side" 1fr / minmax(0, 700px) 300px; justify-content: space-between; }
+  .story > article { grid-area: main; } .story-end { grid-area: end; }
+  .story-side { grid-area: side; }
+}
+
+/* The security thread as a timeline. It is cut at the moment the scam could have ended. */
+.autopsy { list-style: none; margin: 24px 0 0; padding: 0; }
+.autopsy > li { position: relative; max-width: none; margin: 0; padding: 0 0 30px 48px; }
+.autopsy > li::before { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 7px; background: repeating-linear-gradient(var(--thread) 0 15px, transparent 15px 22px); }
+.autopsy > li:last-child { padding-bottom: 6px; }
+.autopsy .step-text { font-size: 1.14rem; margin: 0; }
+.autopsy .trick { margin: 4px 0 0; color: var(--thread); }
+.stop { position: relative; background: var(--sheet); border: 2px solid var(--clear); border-radius: 2px; padding: 16px 20px; margin-top: 16px; }
+.stop::before { content: ""; position: absolute; left: -48px; top: 30px; width: 46px; border-top: 2px dashed var(--clear); }
+/* covers the thread: this is where it is cut */
+.stop::after { content: ""; position: absolute; left: -46px; width: 20px; top: 0; bottom: -32px; background: var(--paper); }
+.stop::before { z-index: 1; }
+.stop h3 { color: var(--clear); } .stop p { margin: 6px 0 0; }
+.autopsy > li[data-stop] ~ li::before { opacity: .38; }
+.status h2 { font-size: 1.3rem; } .status p { margin: 4px 0 0; }
+.status > li[data-ahead] { color: var(--muted); } .status > li[data-ahead]::before { opacity: .3; }
+.status > li[aria-current] h2 { color: var(--thread); }
+
+.guide { margin-top: 30px; }
+.guide h2 { outline: none; margin-bottom: 18px; }
+.parts { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 30px; }
+.parts li { flex: 1; border-top: 7px solid var(--line); padding-top: 8px; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.35; }
+.parts li[data-done], .parts li[aria-current] { border-image: repeating-linear-gradient(90deg, var(--thread) 0 15px, transparent 15px 22px) 7; color: var(--ink); }
+.parts li[aria-current] { font-weight: 600; }
+.guide-foot { margin-top: 26px; }
+.files li { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); margin: 0; max-width: none; overflow-wrap: anywhere; }
+.files { margin: -8px 0 20px; }

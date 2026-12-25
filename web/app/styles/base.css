@@ -21,7 +21,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; border-radius: 2px; }
 ::selection { background: var(--violet); color: var(--sheet); }
 [hidden] { display: none !important; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sr, input.sr.sr.sr { position: absolute; width: 1px; min-height: 0; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--ink); color: var(--sheet); padding: 10px 16px; }
 .skip:focus { top: 8px; }
 
@@ -46,7 +46,7 @@ main:focus { outline: none; }
 .btn.solid:hover { background: color-mix(in srgb, var(--ink) 86%, var(--violet)); }
 .btn.alarm { background: var(--thread); border-color: var(--thread); color: var(--sheet); }
 .btn.alarm:hover { background: color-mix(in srgb, var(--thread) 88%, var(--ink)); }
-.btn.quiet { border-color: transparent; padding-inline: 10px; text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.btn.quiet { border-color: transparent; padding-inline: 2px; text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .btn.small { min-height: 38px; padding: 5px 13px; font-size: .95rem; }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .62; cursor: progress; }
 
@@ -108,3 +108,9 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin:
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 18px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
 @media print { .top, .foot, .sos-bar, .no-print { display: none !important; } body { background: #fff; padding: 0; } }
+
+.rosette { fill: none; stroke: currentColor; stroke-width: .7; flex: none; }
+.field > label.check { display: flex; font-weight: 400; margin-bottom: 8px; }
+ul.note { padding-left: 34px; }
+input[type="file"] { max-width: 100%; }
+::file-selector-button { font: 600 1rem/1.3 var(--body); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 4px; padding: 9px 16px; margin-right: 12px; cursor: pointer; }

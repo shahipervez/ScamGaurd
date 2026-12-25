@@ -6,7 +6,7 @@ from django.utils.text import slugify
 
 from collector.models import Source
 from core.models import District, SiteSetting
-from core.seed import places
+from core.seed import places, samples
 from core.seed.scam_types import SCAM_TYPES
 from scams.models import EmergencyContact, ScamType
 
@@ -45,4 +45,4 @@ class Command(BaseCommand):
         pass
 
     def seed_samples(self):
-        pass
+        samples.create()

@@ -201,6 +201,313 @@ paths:
               schema:
                 $ref: '#/components/schemas/SharedResult'
           description: ''
+  /api/v1/desk/audit/:
+    get:
+      operationId: v1_desk_audit_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAuditList'
+          description: ''
+  /api/v1/desk/comments/{id}/:
+    post:
+      operationId: v1_desk_comments_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecideInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DecideInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DecideInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/desk/disputes/{id}/:
+    post:
+      operationId: v1_desk_disputes_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolveInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ResolveInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ResolveInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueueDispute'
+          description: ''
+  /api/v1/desk/evidence/{id}/:
+    patch:
+      operationId: v1_desk_evidence_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedEvidenceEditRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedEvidenceEditRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedEvidenceEditRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskEvidence'
+          description: ''
+  /api/v1/desk/queue/:
+    get:
+      operationId: v1_desk_queue_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Queue'
+          description: ''
+  /api/v1/desk/reports/{id}/:
+    post:
+      operationId: v1_desk_reports_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecideInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DecideInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DecideInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskReport'
+          description: ''
+  /api/v1/desk/stories/{public_id}/:
+    get:
+      operationId: v1_desk_stories_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskStory'
+          description: ''
+    patch:
+      operationId: v1_desk_stories_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskStoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskStoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskStoryRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskStory'
+          description: ''
+  /api/v1/desk/stories/{public_id}/contact/:
+    post:
+      operationId: v1_desk_stories_contact_create
+      description: Opening the writer's contact is itself recorded.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact'
+          description: ''
+  /api/v1/desk/stories/{public_id}/decide/:
+    post:
+      operationId: v1_desk_stories_decide_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecideStoryRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DecideStoryRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DecideStoryRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskStory'
+          description: ''
+  /api/v1/disputes/:
+    post:
+      operationId: v1_disputes_create
+      description: The answer is the same whether or not we hold a record, so nobody
+        can use this to look a number up.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewDisputeRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NewDisputeRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NewDisputeRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisputeReceived'
+          description: ''
   /api/v1/districts/:
     get:
       operationId: v1_districts_list
@@ -219,6 +526,24 @@ paths:
                 items:
                   $ref: '#/components/schemas/District'
           description: ''
+  /api/v1/scam-types/:
+    get:
+      operationId: v1_scam_types_list
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TypeOption'
+          description: ''
   /api/v1/site/:
     get:
       operationId: v1_site_retrieve
@@ -235,8 +560,266 @@ paths:
               schema:
                 $ref: '#/components/schemas/Site'
           description: ''
+  /api/v1/stories/:
+    get:
+      operationId: v1_stories_list
+      parameters:
+      - in: query
+        name: cluster
+        schema:
+          type: string
+      - in: query
+        name: district
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: sort
+        schema:
+          type: string
+          enum:
+          - new
+          - same
+      - in: query
+        name: type
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStoryCardList'
+          description: ''
+    post:
+      operationId: v1_stories_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NewStoryRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewStoryRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryReceived'
+          description: ''
+  /api/v1/stories/{public_id}/:
+    get:
+      operationId: v1_stories_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoryDetail'
+          description: ''
+  /api/v1/stories/{public_id}/comments/:
+    get:
+      operationId: v1_stories_comments_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCommentList'
+          description: ''
+    post:
+      operationId: v1_stories_comments_create
+      description: Every comment waits for a moderator, because recovery scammers
+        look for victims here.
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NewCommentRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/NewCommentRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/NewCommentRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '202':
+          description: No response body
+  /api/v1/stories/{public_id}/react/:
+    post:
+      operationId: v1_stories_react_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReactInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ReactInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReactInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReactionCounts'
+          description: ''
+  /api/v1/stories/track/:
+    post:
+      operationId: v1_stories_track_create
+      description: What happened to my story. The code is sent in the body, so it
+        never lands in a server log.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TrackInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TrackInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TrackInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TrackStatus'
+          description: ''
 components:
   schemas:
+    Audit:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        actor:
+          type: string
+          nullable: true
+          default: ''
+        action:
+          type: string
+          maxLength: 60
+        target_type:
+          type: string
+          maxLength: 40
+        target_id:
+          type: string
+          maxLength: 40
+        note:
+          type: string
+          maxLength: 500
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - action
+      - created_at
+      - id
+      - target_id
+      - target_type
+    BlankEnum:
+      enum:
+      - ''
     CheckInputRequest:
       type: object
       properties:
@@ -321,6 +904,44 @@ components:
       - similar
       - text
       - what_to_do
+    Comment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        text:
+          type: string
+        name:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - name
+      - text
+    Contact:
+      type: object
+      properties:
+        contact:
+          type: string
+      required:
+      - contact
+    ContactWayEb1Enum:
+      enum:
+      - phone
+      - sms
+      - facebook
+      - messenger
+      - whatsapp
+      - telegram
+      - website
+      - in_person
+      - other
+      type: string
     CredentialsRequest:
       type: object
       properties:
@@ -335,6 +956,343 @@ components:
       required:
       - password
       - username
+    DecideInputRequest:
+      type: object
+      properties:
+        approve:
+          type: boolean
+      required:
+      - approve
+    DecideStoryActionEnum:
+      enum:
+      - review
+      - publish
+      - ask
+      - reject
+      - unpublish
+      type: string
+    DecideStoryRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/DecideStoryActionEnum'
+        note:
+          type: string
+          maxLength: 1000
+      required:
+      - action
+    DeskEvidence:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        width:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        height:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        boxes:
+          type: array
+          items:
+            type: array
+            items:
+              type: string
+          readOnly: true
+        scan:
+          type: string
+          maxLength: 10
+        text_checked:
+          type: boolean
+          description: OCR ran, so numbers were looked for.
+        approved:
+          type: boolean
+        has_original:
+          type: boolean
+          readOnly: true
+        original_url:
+          type: string
+          readOnly: true
+        redacted_url:
+          type: string
+          readOnly: true
+      required:
+      - boxes
+      - has_original
+      - height
+      - id
+      - original_url
+      - redacted_url
+      - width
+    DeskEvidenceRequest:
+      type: object
+      properties:
+        width:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        height:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        scan:
+          type: string
+          minLength: 1
+          maxLength: 10
+        text_checked:
+          type: boolean
+          description: OCR ran, so numbers were looked for.
+        approved:
+          type: boolean
+      required:
+      - height
+      - width
+    DeskReport:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        kind:
+          type: string
+        value:
+          type: string
+        masked:
+          type: string
+        status:
+          $ref: '#/components/schemas/DeskReportStatusEnum'
+        suspicious:
+          type: string
+          description: Why this may be a coordinated report.
+          maxLength: 200
+        others:
+          type: integer
+          description: Other people whose report of this is already approved.
+          readOnly: true
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - kind
+      - masked
+      - others
+      - value
+    DeskReportRequest:
+      type: object
+      properties:
+        kind:
+          type: string
+          minLength: 1
+        value:
+          type: string
+          minLength: 1
+        masked:
+          type: string
+          minLength: 1
+        status:
+          $ref: '#/components/schemas/DeskReportStatusEnum'
+        suspicious:
+          type: string
+          description: Why this may be a coordinated report.
+          maxLength: 200
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - kind
+      - masked
+      - value
+    DeskReportStatusEnum:
+      enum:
+      - pending
+      - approved
+      - rejected
+      type: string
+    DeskStep:
+      type: object
+      properties:
+        text:
+          type: string
+          maxLength: 400
+        trick:
+          $ref: '#/components/schemas/TrickEnum'
+        could_stop:
+          type: boolean
+        stop_tip:
+          type: string
+          maxLength: 300
+      required:
+      - text
+    DeskStepRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 400
+        trick:
+          $ref: '#/components/schemas/TrickEnum'
+        could_stop:
+          type: boolean
+        stop_tip:
+          type: string
+          maxLength: 300
+      required:
+      - text
+    DeskStory:
+      type: object
+      properties:
+        id:
+          type: string
+          readOnly: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status66dEnum'
+          readOnly: true
+        hidden:
+          type: boolean
+          readOnly: true
+          description: Hidden while a dispute is reviewed.
+        private_title:
+          type: string
+          readOnly: true
+        private_body:
+          type: string
+          readOnly: true
+        public_title:
+          type: string
+          maxLength: 160
+        public_body:
+          type: string
+        scam_type:
+          type: string
+          nullable: true
+        district:
+          type: string
+          nullable: true
+        contact_way:
+          allOf:
+          - $ref: '#/components/schemas/ContactWayEb1Enum'
+          readOnly: true
+        payment_method:
+          allOf:
+          - $ref: '#/components/schemas/PaymentMethod78cEnum'
+          readOnly: true
+        amount_lost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        incident_date:
+          type: string
+          format: date
+          readOnly: true
+          nullable: true
+        age_group:
+          allOf:
+          - $ref: '#/components/schemas/DeskStoryAgeGroupEnum'
+          readOnly: true
+        video_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 400
+          - type: string
+            maxLength: 0
+        display_name:
+          type: string
+          readOnly: true
+          description: Empty = anonymous.
+        reporter_note:
+          type: string
+          readOnly: true
+          description: Message from the moderator, shown on the private link.
+        reporter_answer:
+          type: string
+          readOnly: true
+        has_contact:
+          type: boolean
+          readOnly: true
+        flags:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskStep'
+        evidence:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskEvidence'
+          readOnly: true
+        reports:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskReport'
+          readOnly: true
+        tricks:
+          type: object
+          additionalProperties:
+            type: string
+          readOnly: true
+        problems:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        is_sample:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - age_group
+      - contact_way
+      - created_at
+      - display_name
+      - district
+      - evidence
+      - flags
+      - has_contact
+      - hidden
+      - id
+      - incident_date
+      - is_sample
+      - payment_method
+      - private_body
+      - private_title
+      - problems
+      - reporter_answer
+      - reporter_note
+      - reports
+      - scam_type
+      - status
+      - steps
+      - tricks
+    DeskStoryAgeGroupEnum:
+      enum:
+      - under_18
+      - '18_29'
+      - '30_44'
+      - '45_59'
+      - 60_plus
+      type: string
+    DisputeReceived:
+      type: object
+      properties:
+        days:
+          type: integer
+          description: We answer within this many days.
+      required:
+      - days
     District:
       type: object
       properties:
@@ -364,11 +1322,28 @@ components:
       - name
       - name_bn
       - slug
+    DistrictBrief:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 40
+        name_bn:
+          type: string
+          maxLength: 40
+      required:
+      - name
+      - name_bn
+      - slug
     Found:
       type: object
       properties:
         kind:
-          $ref: '#/components/schemas/KindEnum'
+          $ref: '#/components/schemas/FoundKindEnum'
         shown:
           type: string
         reports:
@@ -382,17 +1357,23 @@ components:
       - owner_reply
       - reports
       - shown
+    FoundKindEnum:
+      enum:
+      - phone
+      - link
+      - facebook
+      type: string
     GroupEnum:
       enum:
       - message
       - link
       - reports
       type: string
-    KindEnum:
+    Kind246Enum:
       enum:
-      - phone
-      - link
-      - facebook
+      - same
+      - helped
+      - strong
       type: string
     LevelEnum:
       enum:
@@ -429,6 +1410,496 @@ components:
       - abilities
       - role
       - username
+    MineEnum:
+      enum:
+      - same
+      - helped
+      - strong
+      type: string
+    NewCommentRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 2
+          maxLength: 1500
+        name:
+          type: string
+          maxLength: 40
+        website:
+          type: string
+          description: Leave empty.
+      required:
+      - text
+    NewDisputeKindEnum:
+      enum:
+      - wrong
+      - owner
+      - takedown
+      - appeal
+      - abuse
+      type: string
+    NewDisputeRequest:
+      type: object
+      properties:
+        target_type:
+          $ref: '#/components/schemas/NewDisputeTargetTypeEnum'
+        target_id:
+          type: string
+          minLength: 1
+          description: 'The record''s ID. For a number, page or website: the number
+            or link itself.'
+          maxLength: 300
+        kind:
+          $ref: '#/components/schemas/NewDisputeKindEnum'
+        message:
+          type: string
+          minLength: 5
+          maxLength: 3000
+        contact:
+          type: string
+          maxLength: 120
+        reply:
+          type: string
+          description: A public reply from the owner, shown only after review.
+          maxLength: 600
+        website:
+          type: string
+          description: Leave empty.
+      required:
+      - kind
+      - message
+      - target_id
+      - target_type
+    NewDisputeTargetTypeEnum:
+      enum:
+      - story
+      - identifier
+      - case
+      - item
+      - comment
+      type: string
+    NewStoryAgeGroupEnum:
+      enum:
+      - under_18
+      - '18_29'
+      - '30_44'
+      - '45_59'
+      - 60_plus
+      type: string
+    NewStoryContactWayEnum:
+      enum:
+      - phone
+      - sms
+      - facebook
+      - messenger
+      - whatsapp
+      - telegram
+      - website
+      - in_person
+      - other
+      type: string
+    NewStoryPaymentMethodEnum:
+      enum:
+      - bkash
+      - nagad
+      - rocket
+      - bank
+      - card
+      - cash
+      - crypto
+      - other
+      - none
+      type: string
+    NewStoryRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 6
+          maxLength: 140
+        body:
+          type: string
+          minLength: 40
+          maxLength: 8000
+        scam_type:
+          type: string
+          minLength: 1
+          nullable: true
+        contact_way:
+          oneOf:
+          - $ref: '#/components/schemas/NewStoryContactWayEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        payment_method:
+          oneOf:
+          - $ref: '#/components/schemas/NewStoryPaymentMethodEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        amount_lost:
+          type: integer
+          maximum: 1000000000
+          minimum: 0
+          nullable: true
+        district:
+          type: string
+          minLength: 1
+          nullable: true
+        incident_date:
+          type: string
+          format: date
+          nullable: true
+        age_group:
+          oneOf:
+          - $ref: '#/components/schemas/NewStoryAgeGroupEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        identifiers:
+          type: string
+          description: Numbers, pages or links they used.
+          maxLength: 1000
+        video_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 400
+          - type: string
+            maxLength: 0
+        display_name:
+          type: string
+          maxLength: 40
+        reporter_contact:
+          type: string
+          maxLength: 120
+        same_as:
+          type: string
+          description: The story this one matches.
+          maxLength: 12
+        images:
+          type: array
+          items:
+            type: string
+            format: binary
+          maxItems: 6
+        agree:
+          type: boolean
+          description: It is true as far as I know, and it may be published after
+            review.
+        website:
+          type: string
+          description: Leave empty. People never see this field.
+      required:
+      - agree
+      - body
+      - title
+    PaginatedAuditList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Audit'
+    PaginatedCommentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comment'
+    PaginatedStoryCardList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/StoryCard'
+    PatchedDeskStoryRequest:
+      type: object
+      properties:
+        public_title:
+          type: string
+          maxLength: 160
+        public_body:
+          type: string
+        scam_type:
+          type: string
+          minLength: 1
+          nullable: true
+        district:
+          type: string
+          minLength: 1
+          nullable: true
+        amount_lost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        video_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 400
+          - type: string
+            maxLength: 0
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskStepRequest'
+    PatchedEvidenceEditRequest:
+      type: object
+      properties:
+        boxes:
+          type: array
+          items:
+            type: array
+            items: {}
+            maxItems: 5
+            minItems: 4
+          description: '[x, y, width, height, reason] in picture pixels.'
+          maxItems: 80
+        approved:
+          type: boolean
+    PaymentMethod78cEnum:
+      enum:
+      - bkash
+      - nagad
+      - rocket
+      - bank
+      - card
+      - cash
+      - crypto
+      - other
+      - none
+      type: string
+    PublicImage:
+      type: object
+      properties:
+        url:
+          type: string
+        width:
+          type: integer
+        height:
+          type: integer
+      required:
+      - height
+      - url
+      - width
+    Queue:
+      type: object
+      properties:
+        stories:
+          type: array
+          items:
+            $ref: '#/components/schemas/QueueStory'
+        comments:
+          type: array
+          items:
+            $ref: '#/components/schemas/QueueComment'
+        disputes:
+          type: array
+          items:
+            $ref: '#/components/schemas/QueueDispute'
+      required:
+      - comments
+      - disputes
+      - stories
+    QueueComment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        story:
+          type: string
+        story_title:
+          type: string
+        text:
+          type: string
+        public:
+          type: string
+        flags:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - flags
+      - id
+      - public
+      - story
+      - story_title
+      - text
+    QueueDispute:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        target_type:
+          $ref: '#/components/schemas/QueueDisputeTargetTypeEnum'
+        subject:
+          type: string
+          readOnly: true
+        link:
+          type: string
+          nullable: true
+          readOnly: true
+        kind:
+          $ref: '#/components/schemas/QueueDisputeKindEnum'
+        message:
+          type: string
+        contact:
+          type: string
+        reply:
+          type: string
+          description: Reply the owner wants shown. Public only after approval.
+        status:
+          $ref: '#/components/schemas/QueueDisputeStatusEnum'
+        due_at:
+          type: string
+          format: date-time
+        late:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - due_at
+      - id
+      - kind
+      - late
+      - link
+      - message
+      - subject
+      - target_type
+    QueueDisputeKindEnum:
+      enum:
+      - wrong
+      - owner
+      - takedown
+      - appeal
+      - abuse
+      type: string
+    QueueDisputeStatusEnum:
+      enum:
+      - open
+      - credible
+      - upheld
+      - rejected
+      type: string
+    QueueDisputeTargetTypeEnum:
+      enum:
+      - story
+      - identifier
+      - case
+      - item
+      - comment
+      type: string
+    QueueStory:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        status:
+          $ref: '#/components/schemas/Status66dEnum'
+        flags:
+          type: array
+          items:
+            type: string
+        images:
+          type: integer
+          readOnly: true
+        reports:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - flags
+      - id
+      - images
+      - reports
+      - title
+    ReactInputRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/Kind246Enum'
+        'on':
+          type: boolean
+      required:
+      - kind
+      - 'on'
+    ReactionCounts:
+      type: object
+      properties:
+        same:
+          type: integer
+        helped:
+          type: integer
+        strong:
+          type: integer
+      required:
+      - helped
+      - same
+      - strong
     Reason:
       type: object
       properties:
@@ -482,6 +1953,56 @@ components:
       required:
       - password
       - username
+    RelatedStory:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        is_sample:
+          type: boolean
+      required:
+      - id
+      - is_sample
+      - title
+    ReportedThing:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/ReportedThingKindEnum'
+        shown:
+          type: string
+        reports:
+          type: integer
+      required:
+      - kind
+      - reports
+      - shown
+    ReportedThingKindEnum:
+      enum:
+      - phone
+      - link
+      - facebook
+      type: string
+    ResolveInputActionEnum:
+      enum:
+      - credible
+      - uphold
+      - reject
+      type: string
+    ResolveInputRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/ResolveInputActionEnum'
+        note:
+          type: string
+          maxLength: 500
+        publish_reply:
+          type: boolean
+      required:
+      - action
     RoleEnum:
       enum:
       - member
@@ -597,6 +2118,237 @@ components:
       - not_connected
       - skipped
       type: string
+    Status66dEnum:
+      enum:
+      - received
+      - in_review
+      - needs_info
+      - published
+      - rejected
+      - withdrawn
+      type: string
+    Step:
+      type: object
+      properties:
+        text:
+          type: string
+        trick:
+          $ref: '#/components/schemas/TrickEnum'
+        trick_name:
+          type: string
+          readOnly: true
+        could_stop:
+          type: boolean
+        stop_tip:
+          type: string
+          maxLength: 300
+      required:
+      - text
+      - trick_name
+    StoryCard:
+      type: object
+      description: 'The feed. Reads public fields only: tests/test_leaks.py checks
+        every public serializer.'
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        excerpt:
+          type: string
+          readOnly: true
+        language:
+          type: string
+          maxLength: 8
+        scam_type:
+          $ref: '#/components/schemas/ScamTypeBrief'
+        district:
+          allOf:
+          - $ref: '#/components/schemas/DistrictBrief'
+          nullable: true
+        name:
+          type: string
+          description: Empty means anonymous.
+        contact_way:
+          oneOf:
+          - $ref: '#/components/schemas/ContactWayEb1Enum'
+          - $ref: '#/components/schemas/BlankEnum'
+        payment_method:
+          oneOf:
+          - $ref: '#/components/schemas/PaymentMethod78cEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        amount_lost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        reactions:
+          allOf:
+          - $ref: '#/components/schemas/ReactionCounts'
+          readOnly: true
+        comments:
+          type: integer
+          readOnly: true
+        image:
+          type: string
+          nullable: true
+          readOnly: true
+        cluster:
+          type: string
+          nullable: true
+          readOnly: true
+        cluster_stories:
+          type: integer
+          readOnly: true
+        is_sample:
+          type: boolean
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - cluster
+      - cluster_stories
+      - comments
+      - district
+      - excerpt
+      - id
+      - image
+      - name
+      - reactions
+      - scam_type
+      - title
+    StoryDetail:
+      type: object
+      description: 'The feed. Reads public fields only: tests/test_leaks.py checks
+        every public serializer.'
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        excerpt:
+          type: string
+          readOnly: true
+        language:
+          type: string
+          maxLength: 8
+        scam_type:
+          $ref: '#/components/schemas/ScamTypeBrief'
+        district:
+          allOf:
+          - $ref: '#/components/schemas/DistrictBrief'
+          nullable: true
+        name:
+          type: string
+          description: Empty means anonymous.
+        contact_way:
+          oneOf:
+          - $ref: '#/components/schemas/ContactWayEb1Enum'
+          - $ref: '#/components/schemas/BlankEnum'
+        payment_method:
+          oneOf:
+          - $ref: '#/components/schemas/PaymentMethod78cEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        amount_lost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        reactions:
+          allOf:
+          - $ref: '#/components/schemas/ReactionCounts'
+          readOnly: true
+        comments:
+          type: integer
+          readOnly: true
+        image:
+          type: string
+          nullable: true
+          readOnly: true
+        cluster:
+          type: string
+          nullable: true
+          readOnly: true
+        cluster_stories:
+          type: integer
+          readOnly: true
+        is_sample:
+          type: boolean
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        body:
+          type: string
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/Step'
+        images:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicImage'
+          readOnly: true
+        reported:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportedThing'
+          readOnly: true
+        people:
+          type: integer
+          readOnly: true
+        month:
+          type: string
+          nullable: true
+          description: 'Only the month: an exact date helps someone recognise the
+            writer.'
+          readOnly: true
+        video_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 400
+          - type: string
+            maxLength: 0
+        related:
+          type: array
+          items:
+            $ref: '#/components/schemas/RelatedStory'
+          readOnly: true
+        mine:
+          type: array
+          items:
+            $ref: '#/components/schemas/MineEnum'
+          readOnly: true
+      required:
+      - body
+      - cluster
+      - cluster_stories
+      - comments
+      - district
+      - excerpt
+      - id
+      - image
+      - images
+      - mine
+      - month
+      - name
+      - people
+      - reactions
+      - related
+      - reported
+      - scam_type
+      - steps
+      - title
+    StoryReceived:
+      type: object
+      properties:
+        token:
+          type: string
+          description: The private tracking code. Shown once.
+      required:
+      - token
     Token:
       type: object
       properties:
@@ -607,6 +2359,87 @@ components:
       required:
       - token
       - user
+    TrackInputRequest:
+      type: object
+      properties:
+        token:
+          type: string
+          minLength: 1
+          maxLength: 80
+        answer:
+          type: string
+          maxLength: 4000
+        withdraw:
+          type: boolean
+      required:
+      - token
+    TrackStatus:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Set once the story is public.
+        status:
+          $ref: '#/components/schemas/Status66dEnum'
+        note:
+          type: string
+        title:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - note
+      - title
+    TrickEnum:
+      enum:
+      - trust
+      - urgency
+      - secrecy
+      - fear
+      - greed
+      - small_yes
+      - authority
+      - isolation
+      - sunk_cost
+      - code
+      - none
+      type: string
+    TypeOption:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        name_bn:
+          type: string
+          maxLength: 80
+        summary:
+          type: string
+          maxLength: 300
+        sensitive:
+          type: boolean
+          description: Shows the quick-exit button, e.g. blackmail.
+        stories:
+          type: integer
+      required:
+      - name
+      - slug
+      - stories
+      - summary
   securitySchemes:
     cookieAuth:
       type: apiKey

@@ -40,6 +40,24 @@ def _runs(text):
     return runs
 
 
+def _loops(points):
+    """Cut an outline that crosses itself into simple loops. Filled in one go, its overlap would become a hole."""
+    n = len(points)
+    for i in range(n - 2):
+        p, d = points[i], points[i + 1] - points[i]
+        for j in range(i + 2, n if i else n - 1):
+            q, e = points[j], points[(j + 1) % n] - points[j]
+            cross = d[0] * e[1] - d[1] * e[0]
+            if abs(cross) < 1e-9:
+                continue
+            w = q - p
+            t, u = (w[0] * e[1] - w[1] * e[0]) / cross, (w[0] * d[1] - w[1] * d[0]) / cross
+            if 1e-6 < t < 1 - 1e-6 and 1e-6 < u < 1 - 1e-6:
+                x = p + t * d
+                return _loops(np.vstack([x, points[i + 1:j + 1]])) + _loops(np.vstack([points[:i + 1], x, points[j + 1:]]))
+    return [points] if n > 2 else []
+
+
 @lru_cache(maxsize=2048)
 def _outline(font_name, gid):
     """Flattened contours of one glyph in font units."""
@@ -73,7 +91,7 @@ def _outline(font_name, gid):
     funcs.set_cubic_to_func(cubic)
     funcs.set_close_path_func(lambda _: None)
     font.draw_glyph(gid, funcs, None)
-    return [np.array(c, dtype=np.float64) for c in contours if len(c) > 2]
+    return [loop for c in contours if len(c) > 2 for loop in _loops(np.array(c, dtype=np.float64))]
 
 
 def _shape(text, face, size):

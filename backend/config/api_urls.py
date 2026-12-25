@@ -3,6 +3,9 @@ from django.urls import path
 from accounts import api as accounts
 from checker import api as checker
 from core import views as core
+from desk import api as desk
+from scams import api as scams
+from stories import api as stories
 
 urlpatterns = [
     path("site/", core.SiteView.as_view()),
@@ -15,4 +18,21 @@ urlpatterns = [
     path("auth/account/", accounts.AccountView.as_view()),
     path("check/", checker.CheckView.as_view()),
     path("check/<str:public_id>/", checker.SharedCheckView.as_view()),
+    path("scam-types/", scams.ScamTypesView.as_view()),
+    path("disputes/", scams.DisputesView.as_view()),
+    path("stories/", stories.StoriesView.as_view()),
+    path("stories/track/", stories.TrackView.as_view()),
+    path("stories/<str:public_id>/", stories.StoryView.as_view()),
+    path("stories/<str:public_id>/react/", stories.ReactView.as_view()),
+    path("stories/<str:public_id>/comments/", stories.CommentsView.as_view()),
+    path("desk/queue/", desk.QueueView.as_view()),
+    path("desk/stories/<str:public_id>/", desk.DeskStoryView.as_view()),
+    path("desk/stories/<str:public_id>/decide/", desk.DecideStoryView.as_view()),
+    path("desk/stories/<str:public_id>/contact/", desk.RevealContactView.as_view()),
+    path("desk/evidence/view/<str:token>/", desk.EvidenceFileView.as_view()),
+    path("desk/evidence/<int:pk>/", desk.EvidenceView.as_view()),
+    path("desk/reports/<int:pk>/", desk.DecideReportView.as_view()),
+    path("desk/comments/<int:pk>/", desk.DecideCommentView.as_view()),
+    path("desk/disputes/<int:pk>/", desk.ResolveDisputeView.as_view()),
+    path("desk/audit/", desk.AuditView.as_view()),
 ]
