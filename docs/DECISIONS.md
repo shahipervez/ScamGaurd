@@ -15,3 +15,9 @@
 | 11 | "Saved stories" stay on the device | No reason to know which stories someone saves. |
 | 12 | YouTube metadata is refreshed or deleted within 30 days | YouTube developer policy on stored API data. |
 | 13 | Jugantor and Kaler Kantho RSS return 403 to our crawler | We do not disguise the crawler. Jugantor's published news sitemap allows it, so we use that. |
+| 14 | Two approved reports mean "Be careful", three or more mean "High risk" | Two people can be wrong together. Three independent, moderated reports are strong evidence. |
+| 15 | The checker opens links without their query string | A pasted reset link can hold a token. Short links are the exception, because the query may be the address. |
+| 16 | A broken certificate is a weak sign, not a strong one | Two genuine Bangladeshi sites (Teletalk, BMET) had broken certificates when tested. |
+| 17 | Share pictures are drawn with HarfBuzz and our own fill code | Pillow needs an extra system library to shape Bangla, and hosts often lack it. |
+| 18 | The optional AI wording uses the official Anthropic SDK, model set by `LLM_MODEL` | It gets a redacted message, returns wording only, and is dropped if it breaks a wording rule. |
+| 19 | The five strongest reasons are marked on the sheet; weaker ones fold away | Eight marks on a short message are hard to read in ten seconds. |

@@ -1,12 +1,11 @@
-import { useT } from "~/lib/i18n";
+import { Checker } from "~/components/Checker";
+import { seo } from "~/lib/seo";
+import type { Route } from "./+types/home";
+
+export const meta = ({ matches }: Route.MetaArgs) => seo(matches, {
+  title: "ScamGuard: check a message, link or number before you pay",
+  description: "Paste a suspicious message, link or wallet number and see what is wrong with it. Free, in Bangla, Banglish and English.", path: "/" });
 
 export default function Home() {
-  const t = useT();
-  return (
-    <div className="wrap">
-      <title>ScamGuard</title>
-      <h1>{t("Check it before you pay")}</h1>
-      <p className="lede">{t("Paste a message, link or number.")}</p>
-    </div>
-  );
+  return <div className="wrap"><Checker /></div>;
 }

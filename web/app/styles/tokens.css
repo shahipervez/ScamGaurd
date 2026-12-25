@@ -15,7 +15,7 @@
   --paper: #1C1446; --sheet: #2A2060; --ink: #E9E6FA; --violet: #F6E27A; --thread: #FF9CCB;
   --high: #FFA79C; --careful: #F6E27A; --clear: #8DF5B5;
   --mark: color-mix(in srgb, #8DF5B5 20%, transparent);
-  --beam: #6a54ff; --beam-blend: screen;
+  --beam: #3d2fb4; --beam-blend: screen;
   color-scheme: dark;
 }
 :root {

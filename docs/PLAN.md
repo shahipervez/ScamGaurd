@@ -44,7 +44,7 @@ Helps people in Bangladesh recognise a scam before they pay, tell their story if
 ## Phases
 
 - [x] 1 Foundation: repo, Docker, auth, roles, data model, design tokens, app shell, CI
-- [ ] 2 Checker with the light-band hero, rules engine, result page
+- [x] 2 Checker with the light-band hero, rules engine, result page
 - [ ] 3 Stories, evidence redaction, moderation, disputes, autopsy timeline
 - [ ] 4 Collection engine: news, YouTube, allowed Facebook routes
 - [ ] 5 Library, cases, map, trends, search, SEO

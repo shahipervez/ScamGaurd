@@ -1,9 +1,10 @@
-line-length = 140
+line-length = 160
 target-version = "py313"
 [lint]
 select = ["E", "F", "I", "B", "UP", "S", "DJ"]
 ignore = ["DJ001", "DJ008", "DJ012", "S101", "RUF001"]
 [lint.per-file-ignores]
 "tests/*" = ["S", "E501"]
+"checker/rules.py" = ["E501"]
 "*/migrations/*" = ["E501"]
 "core/seed/*" = ["E501"]

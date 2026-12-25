@@ -151,6 +151,56 @@ paths:
               schema:
                 $ref: '#/components/schemas/Token'
           description: ''
+  /api/v1/check/:
+    post:
+      operationId: v1_check_create
+      description: Check a message, number, link or screenshot. The message is not
+        stored.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckInputRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckOutput'
+          description: ''
+  /api/v1/check/{public_id}/:
+    get:
+      operationId: v1_check_retrieve
+      description: 'A shared result: the verdict and general reasons, without the
+        message.'
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedResult'
+          description: ''
   /api/v1/districts/:
     get:
       operationId: v1_districts_list
@@ -187,6 +237,90 @@ paths:
           description: ''
 components:
   schemas:
+    CheckInputRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          description: A message, number or link.
+          maxLength: 6000
+        image:
+          type: string
+          format: binary
+          description: 'A screenshot: JPG, PNG or WebP.'
+    CheckLine:
+      type: object
+      properties:
+        name:
+          type: string
+        state:
+          $ref: '#/components/schemas/StateEnum'
+        note:
+          type: string
+        about:
+          type: string
+      required:
+      - about
+      - name
+      - note
+      - state
+    CheckOutput:
+      type: object
+      properties:
+        id:
+          type: string
+        level:
+          $ref: '#/components/schemas/LevelEnum'
+        reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reason'
+        what_to_do:
+          type: array
+          items:
+            type: string
+        scam_types:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScamTypeBrief'
+        similar:
+          type: array
+          items:
+            $ref: '#/components/schemas/SimilarStory'
+        text:
+          type: string
+          description: The text that was checked. For a screenshot, what we could
+            read. It is not stored.
+        language:
+          type: string
+        found:
+          type: array
+          items:
+            $ref: '#/components/schemas/Found'
+        facts:
+          type: array
+          items:
+            type: string
+        checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/CheckLine'
+        explanation:
+          type: string
+          description: Optional wording from an AI model. It never affects the level.
+      required:
+      - checks
+      - explanation
+      - facts
+      - found
+      - id
+      - language
+      - level
+      - reasons
+      - scam_types
+      - similar
+      - text
+      - what_to_do
     CredentialsRequest:
       type: object
       properties:
@@ -230,6 +364,42 @@ components:
       - name
       - name_bn
       - slug
+    Found:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/KindEnum'
+        shown:
+          type: string
+        reports:
+          type: integer
+          description: Independent approved reports. 0 when the publication rules
+            are not met.
+        owner_reply:
+          type: string
+      required:
+      - kind
+      - owner_reply
+      - reports
+      - shown
+    GroupEnum:
+      enum:
+      - message
+      - link
+      - reports
+      type: string
+    KindEnum:
+      enum:
+      - phone
+      - link
+      - facebook
+      type: string
+    LevelEnum:
+      enum:
+      - high
+      - careful
+      - none
+      type: string
     Me:
       type: object
       properties:
@@ -259,6 +429,33 @@ components:
       - abilities
       - role
       - username
+    Reason:
+      type: object
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        why:
+          type: string
+        group:
+          $ref: '#/components/schemas/GroupEnum'
+        spans:
+          type: array
+          items:
+            type: array
+            items:
+              type: integer
+            maxItems: 2
+            minItems: 2
+          description: '[start, end] in the returned text, counted in UTF-16 units
+            as JavaScript does.'
+      required:
+      - code
+      - group
+      - spans
+      - title
+      - why
     RegisterRequest:
       type: object
       properties:
@@ -293,6 +490,29 @@ components:
       - moderator
       - admin
       type: string
+    ScamTypeBrief:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        name_bn:
+          type: string
+          maxLength: 80
+        summary:
+          type: string
+          maxLength: 300
+        sensitive:
+          type: boolean
+          description: Shows the quick-exit button, e.g. blackmail.
+      required:
+      - name
+      - slug
+      - summary
     Session:
       type: object
       properties:
@@ -305,6 +525,53 @@ components:
       required:
       - csrf
       - user
+    SharedResult:
+      type: object
+      properties:
+        id:
+          type: string
+        level:
+          $ref: '#/components/schemas/LevelEnum'
+        reasons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reason'
+        what_to_do:
+          type: array
+          items:
+            type: string
+        scam_types:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScamTypeBrief'
+        similar:
+          type: array
+          items:
+            $ref: '#/components/schemas/SimilarStory'
+      required:
+      - id
+      - level
+      - reasons
+      - scam_types
+      - similar
+      - what_to_do
+    SimilarStory:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        amount_lost:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+          nullable: true
+        is_sample:
+          type: boolean
+      required:
+      - id
+      - title
     Site:
       type: object
       properties:
@@ -323,6 +590,13 @@ components:
       - notice
       - push_key
       - theme
+    StateEnum:
+      enum:
+      - done
+      - failed
+      - not_connected
+      - skipped
+      type: string
     Token:
       type: object
       properties:

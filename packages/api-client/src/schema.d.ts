@@ -104,6 +104,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/check/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Check a message, number, link or screenshot. The message is not stored. */
+        post: operations["v1_check_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/check/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description A shared result: the verdict and general reasons, without the message. */
+        get: operations["v1_check_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/districts/": {
         parameters: {
             query?: never;
@@ -140,6 +174,37 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        CheckInputRequest: {
+            /** @description A message, number or link. */
+            text?: string;
+            /**
+             * Format: binary
+             * @description A screenshot: JPG, PNG or WebP.
+             */
+            image?: string;
+        };
+        CheckLine: {
+            name: string;
+            state: components["schemas"]["StateEnum"];
+            note: string;
+            about: string;
+        };
+        CheckOutput: {
+            id: string;
+            level: components["schemas"]["LevelEnum"];
+            reasons: components["schemas"]["Reason"][];
+            what_to_do: string[];
+            scam_types: components["schemas"]["ScamTypeBrief"][];
+            similar: components["schemas"]["SimilarStory"][];
+            /** @description The text that was checked. For a screenshot, what we could read. It is not stored. */
+            text: string;
+            language: string;
+            found: components["schemas"]["Found"][];
+            facts: string[];
+            checks: components["schemas"]["CheckLine"][];
+            /** @description Optional wording from an AI model. It never affects the level. */
+            explanation: string;
+        };
         CredentialsRequest: {
             username: string;
             password: string;
@@ -154,6 +219,19 @@ export interface components {
             /** Format: double */
             lon: number;
         };
+        Found: {
+            kind: components["schemas"]["KindEnum"];
+            shown: string;
+            /** @description Independent approved reports. 0 when the publication rules are not met. */
+            reports: number;
+            owner_reply: string;
+        };
+        /** @enum {string} */
+        GroupEnum: "message" | "link" | "reports";
+        /** @enum {string} */
+        KindEnum: "phone" | "link" | "facebook";
+        /** @enum {string} */
+        LevelEnum: "high" | "careful" | "none";
         Me: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             readonly username: string;
@@ -161,6 +239,14 @@ export interface components {
             email?: string;
             readonly role: components["schemas"]["RoleEnum"];
             readonly abilities: string[];
+        };
+        Reason: {
+            code: string;
+            title: string;
+            why: string;
+            group: components["schemas"]["GroupEnum"];
+            /** @description [start, end] in the returned text, counted in UTF-16 units as JavaScript does. */
+            spans: number[][];
         };
         RegisterRequest: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
@@ -171,9 +257,31 @@ export interface components {
         };
         /** @enum {string} */
         RoleEnum: "member" | "analyst" | "editor" | "moderator" | "admin";
+        ScamTypeBrief: {
+            slug: string;
+            name: string;
+            name_bn?: string;
+            summary: string;
+            /** @description Shows the quick-exit button, e.g. blackmail. */
+            sensitive?: boolean;
+        };
         Session: {
             user: components["schemas"]["Me"] | null;
             csrf: string;
+        };
+        SharedResult: {
+            id: string;
+            level: components["schemas"]["LevelEnum"];
+            reasons: components["schemas"]["Reason"][];
+            what_to_do: string[];
+            scam_types: components["schemas"]["ScamTypeBrief"][];
+            similar: components["schemas"]["SimilarStory"][];
+        };
+        SimilarStory: {
+            id: string;
+            title: string;
+            amount_lost?: number | null;
+            is_sample?: boolean;
         };
         Site: {
             notice: string;
@@ -185,6 +293,8 @@ export interface components {
             /** @description Empty when web push is not connected. */
             push_key: string;
         };
+        /** @enum {string} */
+        StateEnum: "done" | "failed" | "not_connected" | "skipped";
         Token: {
             token: string;
             user: components["schemas"]["Me"];
@@ -346,6 +456,51 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Token"];
+                };
+            };
+        };
+    };
+    v1_check_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CheckInputRequest"];
+                "multipart/form-data": components["schemas"]["CheckInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CheckOutput"];
+                };
+            };
+        };
+    };
+    v1_check_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedResult"];
                 };
             };
         };

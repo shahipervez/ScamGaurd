@@ -1,0 +1,107 @@
+@property --x { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --passed { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+
+.checker { scroll-margin-top: 82px; }
+.hero-words { max-width: 860px; margin-bottom: clamp(22px, 3vw, 34px); }
+
+/* Security paper: a plain sheet, a woven thread, and a band of light */
+.paper { position: relative; overflow: hidden; background: var(--sheet); border: 1px solid var(--line); border-radius: 2px; padding: 26px clamp(18px, 3vw, 34px) 26px clamp(46px, 7vw, 84px);
+  box-shadow: 0 1px 0 var(--line), 0 18px 34px -26px color-mix(in srgb, var(--ink) 55%, transparent); }
+.strip { position: absolute; inset: 0 auto 0 clamp(18px, 3.4vw, 40px); width: 7px; background: repeating-linear-gradient(var(--thread) 0 15px, transparent 15px 22px); }
+.beam { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: var(--beam-blend);
+  background: linear-gradient(101deg, transparent calc(var(--x) - 13%), var(--beam) calc(var(--x) - 3%), var(--beam) calc(var(--x) + 3%), transparent calc(var(--x) + 13%)); }
+
+.paper.blank { --x: 82%; padding-bottom: 18px; }
+.paper.blank textarea { border: 0; background: transparent; padding: 4px 0; min-height: 148px; font-size: 1.2rem; resize: none; position: relative; z-index: 1; border-radius: 0; field-sizing: content; max-height: 50vh; }
+.paper.blank textarea:focus-visible { outline: none; }
+.paper.blank:has(textarea:focus-visible) { outline: 3px solid var(--violet); outline-offset: 2px; }
+.paper.blank textarea::placeholder { color: var(--muted); opacity: 1; }
+.paper.blank[data-busy] { animation: wait 1.5s ease-in-out infinite alternate; }
+@keyframes wait { from { --x: 6%; } to { --x: 94%; } }
+.checker .actions { margin: 16px 0 12px; }
+.btn.big { min-height: 54px; padding-inline: 34px; font-size: 1.15rem; }
+.btn:has(input:focus-visible) { outline: 3px solid var(--violet); outline-offset: 2px; }
+
+/* Three copies of the words: plain, marked where the light has been, and glowing where it is now */
+.paper .layers { display: grid; font-size: 1.2rem; line-height: 1.85; white-space: pre-wrap; user-select: none; }
+.paper .layers > p { grid-area: 1 / 1; margin: 0; max-width: none; min-width: 0; }
+.paper:not(.blank) { touch-action: pan-y; cursor: ew-resize; }
+.layers sup { font: 700 .68rem/1 var(--body); margin-left: 3px; color: var(--thread); visibility: hidden; }
+.layers sup + sup::before { content: ", "; }
+.seen, .glow { color: transparent; }
+.seen sup, .glow sup { visibility: visible; }
+.seen .mark { text-decoration: underline 2px var(--thread); text-underline-offset: 6px; text-decoration-skip-ink: none; }
+.seen { --passed: 100%; mask-image: linear-gradient(101deg, #000 calc(var(--passed) - 6%), transparent var(--passed)); }
+.is-start .seen { --passed: 0%; }
+.is-sweep .seen { transition: --passed 1.6s cubic-bezier(.45, .05, .55, .95); --passed: 112%; }
+.is-free .seen { --passed: 112%; }
+.is-sweep { transition: --x 1.6s cubic-bezier(.45, .05, .55, .95); }
+.is-free { transition: --x .28s ease-out; }
+.is-start { --x: -14% !important; }
+.glow { mask-image: linear-gradient(101deg, transparent calc(var(--x) - 13%), #000 calc(var(--x) - 5%), #000 calc(var(--x) + 5%), transparent calc(var(--x) + 13%)); }
+.glow .mark { background: color-mix(in srgb, var(--thread) 34%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--thread) 34%, transparent); border-radius: 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+[data-theme="dark"] .glow .mark { --m: #8DF5B5; background: color-mix(in srgb, var(--m) 42%, transparent); box-shadow: 0 0 12px 3px color-mix(in srgb, var(--m) 55%, transparent); }
+.paper-note { margin-bottom: 8px; }
+
+.lamp { display: flex; align-items: center; gap: 14px; margin-top: 12px; font-weight: 600; }
+.lamp span { white-space: nowrap; }
+.lamp input { appearance: none; -webkit-appearance: none; flex: 1; height: 44px; background: linear-gradient(var(--control) 0 0) center / 100% 3px no-repeat; margin: 0; cursor: ew-resize; min-width: 0; }
+.lamp input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 38px; border-radius: 3px; border: 2px solid var(--ink); background: linear-gradient(101deg, var(--sheet) 28%, var(--beam) 40% 60%, var(--sheet) 72%); }
+.lamp input::-moz-range-thumb { width: 26px; height: 34px; border-radius: 3px; border: 2px solid var(--ink); background: linear-gradient(101deg, var(--sheet) 28%, var(--beam) 40% 60%, var(--sheet) 72%); }
+
+.held { display: grid; gap: 34px 44px; margin-top: 28px; }
+.reasons { list-style: none; padding: 0; margin: 0; }
+.reasons li { max-width: none; margin: 0 0 10px; }
+.reasons button { display: grid; grid-template-columns: 30px 1fr; gap: 12px; width: 100%; text-align: left; background: none; border: 0; padding: 6px 0; border-radius: 2px; }
+.reasons button:disabled { cursor: default; color: inherit; }
+.reasons .n { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--thread); color: var(--thread); border-radius: 50%; font-size: .92rem; line-height: 1; }
+.reasons li[data-on] .n { background: var(--thread); color: var(--sheet); }
+.reasons button:not(:disabled):hover strong { text-decoration: underline 2px var(--thread); text-underline-offset: 4px; }
+.reasons strong { display: block; line-height: 1.4; }
+.reasons .why { color: var(--muted); font-size: .98rem; line-height: 1.5; display: block; margin-top: 2px; }
+@media (min-width: 900px) {
+  .held { grid-template: "sheet side" auto "next side" 1fr / minmax(0, 1.45fr) minmax(0, 1fr); }
+  .held-sheet { grid-area: sheet; } .held-side { grid-area: side; } .held-next { grid-area: next; }
+  .reasons li { margin-top: var(--push, 0); }
+}
+
+.rosette { fill: none; stroke: currentColor; stroke-width: .7; flex: none; }
+.verdict { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 30px; }
+.verdict h2 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); font-stretch: 125%; font-weight: 750; display: flex; align-items: center; gap: 14px; outline: none; }
+.verdict p { font-size: 1.2rem; font-weight: 600; margin: 6px 0 14px; }
+.verdict .sign { flex: none; }
+[data-level="high"] :is(h2, .rosette), .rosette[data-level="high"] { color: var(--high); }
+[data-level="careful"] :is(h2, .rosette) { color: var(--careful); }
+[data-level="none"] :is(h2, .rosette) { color: var(--clear); }
+@media (max-width: 640px) {
+  .verdict { grid-template-columns: 1fr; position: relative; overflow: hidden; }
+  .verdict .rosette { position: absolute; right: -72px; top: -62px; opacity: .45; width: 150px; height: 150px; }
+  .verdict h2 { padding-right: 40px; }
+  .verdict p { max-width: 30ch; }
+}
+
+.held-next h2 { margin-bottom: 16px; }
+.more > * { margin-top: 30px; }
+.held[data-plain] .more > :first-child, .checker .held-side > .more:first-child > :first-child { margin-top: 0; }
+.more h3 { margin-bottom: 6px; }
+.smaller ul { margin: 6px 0 0; color: var(--muted); font-size: .98rem; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 22px; }
+.steps li { counter-increment: s; position: relative; padding: 0 0 16px 46px; margin: 0; font-size: 1.12rem; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; font: 750 1.5rem/1.2 var(--display); }
+.steps li::after { content: ""; position: absolute; left: 30px; top: 5px; bottom: 5px; width: 4px; background: repeating-linear-gradient(var(--thread) 0 9px, transparent 9px 13px); }
+.found, .checked { list-style: none; padding: 0; margin: 0; }
+.found li { display: grid; padding: 10px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.checked li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid var(--line); font-size: .96rem; max-width: none; }
+.checked li > :last-child { text-align: right; }
+summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+
+/* On a phone the advice comes straight after the reasons, before background detail. */
+@media (max-width: 899px) {
+  .held-side { display: contents; }
+  .held-sheet, .reasons, .smaller { order: 1; }
+  .held-next { order: 2; }
+  .more { order: 3; }
+  .more > :first-child { margin-top: 0; }
+  .smaller { margin-top: -18px; }
+}
+.checker .actions .quiet { padding-inline: 4px; }
