@@ -5,16 +5,19 @@ import "./styles/tokens.css";
 import "./styles/base.css";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type ReactNode, useEffect, useState } from "react";
-import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useRouteLoaderData } from "react-router";
+import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useRouteLoaderData, type ShouldRevalidateFunctionArgs } from "react-router";
 import type { Route } from "./+types/root";
 import { Footer, Header } from "./components/Shell";
-import { orNull, serverApi, setCsrf } from "./lib/api";
+import { askCsrf, orNull, serverApi } from "./lib/api";
 import { type Locale, LocaleProvider, translate } from "./lib/i18n";
 import { useNonce } from "./lib/nonce";
 
 const cookie = (request: Request, name: string) =>
   request.headers.get("cookie")?.match(new RegExp(`(?:^|; )${name}=([^;]*)`))?.[1];
 
+/** A new ?choice on the same page changes nothing here. */
+export const shouldRevalidate = ({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) =>
+  currentUrl.pathname === nextUrl.pathname && currentUrl.search !== nextUrl.search ? false : defaultShouldRevalidate;
 export async function loader({ request }: Route.LoaderArgs) {
   const api = serverApi(request);
   const signedIn = Boolean(cookie(request, "sessionid"));
@@ -69,8 +72,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
   const { pathname } = useLocation();
   const [first, setFirst] = useState(true);
   useEffect(() => {
-    // Django sets the CSRF cookie and returns the matching token.
-    fetch("/api/v1/auth/session/", { credentials: "same-origin" }).then((r) => r.json()).then((s) => setCsrf(s.csrf)).catch(() => {});
+    void askCsrf();
   }, [loaderData.user?.username]);
   useEffect(() => {
     if (first) setFirst(false);

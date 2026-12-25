@@ -9,8 +9,8 @@ from pathlib import Path
 from fontTools.merge import Merger
 
 HERE = Path(__file__).parent
-for weight in ("400", "600"):
-    font = Merger().merge([str(HERE / f"HindSiliguri-{script}-{weight}.ttf") for script in ("Bangla", "Latin")])
+for weight, family in (("400", "HindSiliguri"), ("600", "HindSiliguri"), ("700", "Anek")):
+    font = Merger().merge([str(HERE / f"{family}-{script}-{weight}.ttf") for script in ("Bangla", "Latin")])
     for record in font["name"].names:
         if record.nameID in (1, 3, 4, 6, 16):
             record.string = f"ScamGuardPDF-{weight}"

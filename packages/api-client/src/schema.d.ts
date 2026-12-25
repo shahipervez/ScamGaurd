@@ -4,6 +4,72 @@
  */
 
 export interface paths {
+    "/api/v1/alerts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_alerts_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/manage/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The private link from an email, or the token a device kept. */
+        post: operations["v1_alerts_manage_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/stop/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The unsubscribe button inside mail apps (RFC 8058). */
+        post: operations["v1_alerts_stop_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/alerts/subscribe/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_alerts_subscribe_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/account/": {
         parameters: {
             query?: never;
@@ -170,6 +236,54 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/desk/alerts/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_desk_alerts_list"];
+        put?: never;
+        post: operations["v1_desk_alerts_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk/alerts/{public_id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_desk_alerts_retrieve"];
+        put?: never;
+        post?: never;
+        delete: operations["v1_desk_alerts_destroy"];
+        options?: never;
+        head?: never;
+        patch: operations["v1_desk_alerts_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/desk/alerts/{public_id}/send/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_desk_alerts_send_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/desk/audit/": {
         parameters: {
             query?: never;
@@ -234,6 +348,22 @@ export interface paths {
         patch: operations["v1_desk_evidence_partial_update"];
         trace?: never;
     };
+    "/api/v1/desk/homepage/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_desk_homepage_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["v1_desk_homepage_partial_update"];
+        trace?: never;
+    };
     "/api/v1/desk/items/": {
         parameters: {
             query?: never;
@@ -260,6 +390,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["v1_desk_items_decide_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk/look/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_desk_look_retrieve"];
+        put?: never;
+        post: operations["v1_desk_look_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -511,6 +657,104 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/family/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_family_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/family/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["v1_family_destroy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/family/answer/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_family_answer_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/family/ask/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_family_ask_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/family/invite/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The person who wants help makes the invitation. That is the first yes. */
+        post: operations["v1_family_invite_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/family/join/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The second yes. The code works once. */
+        post: operations["v1_family_join_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/home/": {
         parameters: {
             query?: never;
@@ -554,6 +798,54 @@ export interface paths {
         put?: never;
         /** @description A public post someone found. Always read by a moderator. We store the link and one line, never the post. */
         post: operations["v1_latest_links_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learn/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_learn_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learn/chats/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_learn_chats_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/learn/lessons/{slug}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_learn_lessons_retrieve"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -743,6 +1035,19 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AlertsPage: {
+            channels: components["schemas"]["Channels"];
+            alerts: components["schemas"]["PublicAlert"][];
+        };
+        /** @enum {string} */
+        AnswerInputAnswerEnum: "fake" | "genuine" | "call";
+        AnswerInputRequest: {
+            answer: components["schemas"]["AnswerInputAnswerEnum"];
+            note?: string;
+        };
+        AskInputRequest: {
+            text: string;
+        };
         Audit: {
             readonly id: number;
             /** @default  */
@@ -788,6 +1093,27 @@ export interface components {
             key: string;
             /** @description Null: fewer than 5, so not shown. */
             count: number | null;
+        };
+        /** @enum {string} */
+        ChannelEnum: "email" | "web" | "app";
+        Channels: {
+            email: boolean;
+            web: boolean;
+            /** @description Address of the public Telegram channel. Empty when it is not connected. */
+            telegram: string;
+        };
+        ChatReply: {
+            text: string;
+            to: string;
+        };
+        ChatStep: {
+            says?: string[];
+            trick?: string;
+            why?: string;
+            replies?: components["schemas"]["ChatReply"][];
+            end?: components["schemas"]["EndEnum"];
+            result?: string;
+            lesson?: string;
         };
         CheckInputRequest: {
             /** @description A message, number or link. */
@@ -882,6 +1208,33 @@ export interface components {
             action: components["schemas"]["DecideStoryActionEnum"];
             note?: string;
         };
+        DeskAlert: {
+            readonly id: string;
+            title: string;
+            body: string;
+            urgent?: boolean;
+            scam_type?: string | null;
+            district?: string | null;
+            readonly status: components["schemas"]["DeskAlertStatusEnum"];
+            /** @default  */
+            readonly by: string;
+            readonly delivery: {
+                [key: string]: number;
+            };
+            /** Format: date-time */
+            readonly sent_at: string | null;
+            /** Format: date-time */
+            readonly created_at: string;
+        };
+        DeskAlertRequest: {
+            title: string;
+            body: string;
+            urgent?: boolean;
+            scam_type?: string | null;
+            district?: string | null;
+        };
+        /** @enum {string} */
+        DeskAlertStatusEnum: "draft" | "sent";
         DeskEvidence: {
             readonly id: number;
             width: number;
@@ -1051,6 +1404,8 @@ export interface components {
             do: components["schemas"]["ThingToDo"][];
             say: components["schemas"]["ThingToSay"] | null;
         };
+        /** @enum {string} */
+        EndEnum: "safe" | "lost";
         /** @description All optional: an empty part becomes a dotted line to fill in by hand. */
         FactsRequest: {
             name?: string;
@@ -1073,6 +1428,18 @@ export interface components {
             /** @description Numbers, accounts, pages or links they used. */
             used?: string;
             what?: string;
+        };
+        Family: {
+            /** @description People I can ask. */
+            guardians: components["schemas"]["Member"][];
+            /** @description People who can ask me. */
+            wards: components["schemas"]["Member"][];
+            /** @description Invitations nobody has accepted yet. */
+            waiting: number;
+            asked: components["schemas"]["Question"][];
+            to_answer: components["schemas"]["Question"][];
+            /** @description At least one of my devices or emails gets told about questions. */
+            notified: boolean;
         };
         Found: {
             kind: components["schemas"]["FoundKindEnum"];
@@ -1111,6 +1478,30 @@ export interface components {
             featured: components["schemas"]["StoryDetail"] | null;
             numbers: components["schemas"]["Numbers"];
         };
+        Homepage: {
+            /** @description A short line across the top of every page. */
+            notice?: string;
+            featured_story?: string | null;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        Invitation: {
+            code: string;
+            /** Format: date-time */
+            until: string;
+        };
+        JoinAnswer: {
+            name: string;
+            joined: boolean;
+        };
+        JoinInputRequest: {
+            code: string;
+            /**
+             * @description False only looks who is asking.
+             * @default false
+             */
+            agree: boolean;
+        };
         /** @enum {string} */
         Kind246Enum: "same" | "helped" | "strong";
         /** @enum {string} */
@@ -1140,8 +1531,28 @@ export interface components {
             /** @description The same event in other outlets. */
             readonly also: components["schemas"]["Coverage"][];
         };
+        Learn: {
+            lessons: components["schemas"]["LessonLine"][];
+            chats: components["schemas"]["ScenarioLine"][];
+            posters: string[];
+        };
         /** @enum {string} */
         LegalStatusEnum: "none" | "alleged" | "arrested" | "charged" | "convicted";
+        LessonLine: {
+            slug: string;
+            title: string;
+            minutes?: number;
+            intro: string;
+        };
+        LessonPage: {
+            slug: string;
+            title: string;
+            minutes?: number;
+            intro: string;
+            body: string[];
+            quiz: components["schemas"]["Quiz"][];
+            readonly next: components["schemas"]["LessonLine"] | null;
+        };
         /** @enum {string} */
         LevelEnum: "high" | "careful" | "none";
         LibraryPage: {
@@ -1166,6 +1577,34 @@ export interface components {
             readonly stories: components["schemas"]["StoryCard"][];
             readonly others: components["schemas"]["TypeName"][];
         };
+        Look: {
+            theme: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
+            original: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
+        };
+        LookInputRequest: {
+            theme: {
+                [key: string]: {
+                    [key: string]: string;
+                };
+            };
+        };
+        /** @enum {string} */
+        ManageInputActionEnum: "read" | "confirm" | "save" | "stop";
+        ManageInputRequest: {
+            scam_types?: string[];
+            districts?: string[];
+            keywords?: string[];
+            token: string;
+            action: components["schemas"]["ManageInputActionEnum"];
+        };
         Me: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             readonly username: string;
@@ -1182,8 +1621,17 @@ export interface components {
             types: components["schemas"]["Cell"][];
             months: components["schemas"]["Cell"][];
         };
+        Member: {
+            id: number;
+            name: string;
+        };
         /** @enum {string} */
         MineEnum: "same" | "helped" | "strong";
+        Named: {
+            slug: string;
+            name: string;
+            name_bn: string;
+        };
         NewCommentRequest: {
             text: string;
             name?: string;
@@ -1325,6 +1773,21 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Comment"][];
         };
+        PaginatedDeskAlertList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["DeskAlert"][];
+        };
         PaginatedDeskItemList: {
             /** @example 123 */
             count: number;
@@ -1393,6 +1856,13 @@ export interface components {
             /** @description Leave empty. */
             website?: string;
         };
+        PatchedDeskAlertRequest: {
+            title?: string;
+            body?: string;
+            urgent?: boolean;
+            scam_type?: string | null;
+            district?: string | null;
+        };
         PatchedDeskStoryRequest: {
             public_title?: string;
             public_body?: string;
@@ -1410,6 +1880,11 @@ export interface components {
             /** @description [x, y, width, height, reason] in picture pixels. */
             boxes?: unknown[][];
             approved?: boolean;
+        };
+        PatchedHomepageRequest: {
+            /** @description A short line across the top of every page. */
+            notice?: string;
+            featured_story?: string | null;
         };
         PatchedSourceRowRequest: {
             slug?: string;
@@ -1439,11 +1914,36 @@ export interface components {
             name: string;
             name_bn: string;
         };
+        PublicAlert: {
+            id: string;
+            title: string;
+            body: string;
+            urgent?: boolean;
+            scam_type: components["schemas"]["Named"] | null;
+            district: components["schemas"]["Named"] | null;
+            /** Format: date-time */
+            sent_at?: string | null;
+        };
         PublicImage: {
             url: string;
             width: number;
             height: number;
         };
+        Question: {
+            readonly id: number;
+            /** @description The other person. */
+            readonly name: string;
+            text: string;
+            level?: string;
+            answer?: components["schemas"]["QuestionAnswerEnum"] | components["schemas"]["BlankEnum"];
+            note?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            answered_at?: string | null;
+        };
+        /** @enum {string} */
+        QuestionAnswerEnum: "fake" | "genuine" | "call";
         Queue: {
             stories: components["schemas"]["QueueStory"][];
             comments: components["schemas"]["QueueComment"][];
@@ -1491,6 +1991,12 @@ export interface components {
             readonly reports: number;
             /** Format: date-time */
             readonly created_at: string;
+        };
+        Quiz: {
+            q: string;
+            options: string[];
+            answer: number;
+            why: string;
         };
         QuotaRow: {
             service: string;
@@ -1570,6 +2076,24 @@ export interface components {
             /** @description Shows the quick-exit button, e.g. blackmail. */
             sensitive?: boolean;
         };
+        ScenarioLine: {
+            slug: string;
+            title: string;
+            intro: string;
+            channel?: string;
+        };
+        ScenarioPage: {
+            slug: string;
+            title: string;
+            intro: string;
+            channel?: string;
+            /** @description Fictional. */
+            contact_name: string;
+            scam_type: components["schemas"]["Named"] | null;
+            readonly steps: {
+                [key: string]: components["schemas"]["ChatStep"];
+            };
+        };
         SearchResults: {
             query: string;
             /** @description It holds a number or link. Those are looked up in the checker, by exact match only. */
@@ -1611,6 +2135,8 @@ export interface components {
                     [key: string]: string;
                 };
             };
+            /** @description An urgent alert from the last two days. */
+            urgent: components["schemas"]["Urgent"] | null;
             /** @description Empty when web push is not connected. */
             push_key: string;
         };
@@ -1730,6 +2256,33 @@ export interface components {
             /** @description The private tracking code. Shown once. */
             token: string;
         };
+        SubscribeInputRequest: {
+            scam_types?: string[];
+            districts?: string[];
+            keywords?: string[];
+            channel: components["schemas"]["ChannelEnum"];
+            /** @description An email, the browser's push subscription as JSON, or the Expo token. */
+            address: string;
+            /**
+             * @description False: only questions from family.
+             * @default true
+             */
+            alerts: boolean;
+        };
+        Subscribed: {
+            /** @description Empty for email: the link is sent there. */
+            token: string;
+            confirmed: boolean;
+        };
+        SubscriptionState: {
+            channel: string;
+            confirmed: boolean;
+            /** @default false */
+            stopped: boolean;
+            scam_types: string[];
+            districts: string[];
+            keywords: string[];
+        };
         ThingToDo: {
             text: string;
             text_bn: string;
@@ -1795,6 +2348,10 @@ export interface components {
             sensitive?: boolean;
             stories: number;
         };
+        Urgent: {
+            id: string;
+            title: string;
+        };
         /** @enum {string} */
         WhereEnum: "phone" | "online" | "money" | "street";
     };
@@ -1806,6 +2363,93 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    v1_alerts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AlertsPage"];
+                };
+            };
+        };
+    };
+    v1_alerts_manage_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ManageInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ManageInputRequest"];
+                "multipart/form-data": components["schemas"]["ManageInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscriptionState"];
+                };
+            };
+        };
+    };
+    v1_alerts_stop_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_alerts_subscribe_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscribeInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SubscribeInputRequest"];
+                "multipart/form-data": components["schemas"]["SubscribeInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Subscribed"];
+                };
+            };
+        };
+    };
     v1_auth_account_retrieve: {
         parameters: {
             query?: never;
@@ -2051,6 +2695,144 @@ export interface operations {
             };
         };
     };
+    v1_desk_alerts_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDeskAlertList"];
+                };
+            };
+        };
+    };
+    v1_desk_alerts_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DeskAlertRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DeskAlertRequest"];
+                "multipart/form-data": components["schemas"]["DeskAlertRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskAlert"];
+                };
+            };
+        };
+    };
+    v1_desk_alerts_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskAlert"];
+                };
+            };
+        };
+    };
+    v1_desk_alerts_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_desk_alerts_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedDeskAlertRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedDeskAlertRequest"];
+                "multipart/form-data": components["schemas"]["PatchedDeskAlertRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskAlert"];
+                };
+            };
+        };
+    };
+    v1_desk_alerts_send_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskAlert"];
+                };
+            };
+        };
+    };
     v1_desk_audit_list: {
         parameters: {
             query?: {
@@ -2155,6 +2937,50 @@ export interface operations {
             };
         };
     };
+    v1_desk_homepage_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homepage"];
+                };
+            };
+        };
+    };
+    v1_desk_homepage_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedHomepageRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedHomepageRequest"];
+                "multipart/form-data": components["schemas"]["PatchedHomepageRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Homepage"];
+                };
+            };
+        };
+    };
     v1_desk_items_list: {
         parameters: {
             query?: {
@@ -2203,6 +3029,50 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DeskItem"];
+                };
+            };
+        };
+    };
+    v1_desk_look_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Look"];
+                };
+            };
+        };
+    };
+    v1_desk_look_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LookInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["LookInputRequest"];
+                "multipart/form-data": components["schemas"]["LookInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Look"];
                 };
             };
         };
@@ -2603,6 +3473,141 @@ export interface operations {
             };
         };
     };
+    v1_family_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Family"];
+                };
+            };
+        };
+    };
+    v1_family_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_family_answer_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnswerInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AnswerInputRequest"];
+                "multipart/form-data": components["schemas"]["AnswerInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Family"];
+                };
+            };
+        };
+    };
+    v1_family_ask_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AskInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["AskInputRequest"];
+                "multipart/form-data": components["schemas"]["AskInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Family"];
+                };
+            };
+        };
+    };
+    v1_family_invite_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Invitation"];
+                };
+            };
+        };
+    };
+    v1_family_join_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["JoinInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["JoinInputRequest"];
+                "multipart/form-data": components["schemas"]["JoinInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["JoinAnswer"];
+                };
+            };
+        };
+    };
     v1_home_retrieve: {
         parameters: {
             query?: never;
@@ -2671,6 +3676,67 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    v1_learn_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Learn"];
+                };
+            };
+        };
+    };
+    v1_learn_chats_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScenarioPage"];
+                };
+            };
+        };
+    };
+    v1_learn_lessons_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonPage"];
+                };
             };
         };
     };

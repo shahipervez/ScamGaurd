@@ -11,7 +11,7 @@ def status():
         ("Claude", s.ANTHROPIC_API_KEY, "ANTHROPIC_API_KEY", "The checker's own rules and plain summaries."),
         ("Google Safe Browsing", s.SAFE_BROWSING_API_KEY, "SAFE_BROWSING_API_KEY", "Site age, lookalike and redirect checks."),
         ("ClamAV virus scan", s.CLAMAV_HOST, "CLAMAV_HOST", "Pictures are still rebuilt from pixels, which drops hidden code."),
-        ("Web push", s.VAPID_PRIVATE_KEY, "VAPID_PRIVATE_KEY", "Alerts still show on the site."),
+        ("Web push", s.VAPID_PRIVATE_KEY and s.VAPID_PUBLIC_KEY, "VAPID_PRIVATE_KEY", "Alerts still show on the site."),
         ("Telegram", s.TELEGRAM_BOT_TOKEN, "TELEGRAM_BOT_TOKEN", "Alerts still show on the site."),
         ("Email", s.EMAIL_HOST and s.EMAIL_HOST != "localhost", "EMAIL_HOST", "Digests are written but not sent."),
     ]

@@ -1,0 +1,19 @@
+.guardian { max-width: calc(820px + 2 * var(--gutter)); }
+.guardian section { margin-top: 44px; }
+.guardian h2 { font-size: 1.45rem; margin-bottom: 14px; }
+.guardian h3 { font-size: 1.05rem; margin-top: 18px; }
+.how { list-style: none; counter-reset: how; padding: 0; margin: 40px 0 28px; }
+.how li { counter-increment: how; position: relative; max-width: 62ch; padding: 0 0 24px 58px; margin: 0; }
+.how li::before { content: counter(how); position: absolute; left: 22px; top: -4px; font: 750 1.6rem/1.3 var(--display); color: var(--thread); }
+.how li::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: repeating-linear-gradient(var(--thread) 0 13px, transparent 13px 19px); }
+.how strong { display: block; }
+.ask, .invite { margin-top: 30px; }
+.ask .btn { width: 100%; font-size: 1.15rem; min-height: 58px; } .ask [role="status"] { margin: 10px 0 0; font-weight: 600; }
+.question { border-top: 1px solid var(--line); padding: 18px 0; }
+.msg { background: var(--sheet); border: 1px solid var(--line); border-radius: 3px 14px 14px 14px; padding: 10px 16px; white-space: pre-wrap; max-height: 220px; overflow: auto; margin: 0 0 10px; }
+.reply { border-left: 4px solid var(--violet); padding-left: 14px; margin: 0 0 6px; }
+.reply[data-answer="fake"] { border-color: var(--high); }
+.people { list-style: none; padding: 0; margin: 4px 0 18px; } .people li { display: flex; justify-content: space-between; align-items: center; max-width: 460px; border-bottom: 1px solid var(--line); margin: 0; padding: 4px 0; }
+.link { word-break: break-all; }
+.guardian .note { margin-top: 24px; }
+.guardian summary { cursor: pointer; font-weight: 600; }

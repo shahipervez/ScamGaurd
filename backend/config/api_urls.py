@@ -5,6 +5,8 @@ from checker import api as checker
 from collector import api as collector
 from core import views as core
 from desk import api as desk
+from desk import look
+from engage import alerts, family, learn
 from scams import api as scams
 from scams import emergency
 from scams import public as pages
@@ -41,6 +43,24 @@ urlpatterns = [
     path("stories/<str:public_id>/", stories.StoryView.as_view()),
     path("stories/<str:public_id>/react/", stories.ReactView.as_view()),
     path("stories/<str:public_id>/comments/", stories.CommentsView.as_view()),
+    path("learn/", learn.LearnView.as_view()),
+    path("learn/lessons/<slug:slug>/", learn.LessonView.as_view()),
+    path("learn/chats/<slug:slug>/", learn.ScenarioView.as_view()),
+    path("alerts/", alerts.AlertsView.as_view()),
+    path("alerts/subscribe/", alerts.SubscribeView.as_view()),
+    path("alerts/manage/", alerts.ManageView.as_view()),
+    path("alerts/stop/", alerts.OneClickStopView.as_view()),
+    path("family/", family.FamilyView.as_view()),
+    path("family/invite/", family.InviteView.as_view()),
+    path("family/join/", family.JoinView.as_view()),
+    path("family/<int:pk>/", family.PairView.as_view()),
+    path("family/ask/", family.AskView.as_view()),
+    path("family/answer/<int:pk>/", family.AnswerView.as_view()),
+    path("desk/alerts/", alerts.DeskAlertsView.as_view()),
+    path("desk/alerts/<str:public_id>/", alerts.DeskAlertView.as_view()),
+    path("desk/alerts/<str:public_id>/send/", alerts.SendAlertView.as_view()),
+    path("desk/look/", look.LookView.as_view()),
+    path("desk/homepage/", look.HomepageView.as_view()),
     path("desk/queue/", desk.QueueView.as_view()),
     path("desk/stories/<str:public_id>/", desk.DeskStoryView.as_view()),
     path("desk/stories/<str:public_id>/decide/", desk.DecideStoryView.as_view()),

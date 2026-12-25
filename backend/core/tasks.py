@@ -6,10 +6,12 @@ from django.utils import timezone
 
 from checker.models import CheckResult
 from collector.models import SeenUrl, SourceRun
+from engage.models import GuardianPair, GuardianQuestion, Subscription
 from scams.models import Dispute, IdentifierReport
 from stories.models import Comment, Story
 
-DAYS = {"checks": 90, "unpublished_stories": 30, "originals": 90, "contacts": 180, "disputes": 365, "comments": 30, "runs": 60, "seen": 90}
+DAYS = {"checks": 90, "unpublished_stories": 30, "originals": 90, "contacts": 180, "disputes": 365, "comments": 30, "runs": 60, "seen": 90,
+        "family_questions": 30, "unconfirmed": 7}
 
 
 @shared_task
@@ -33,3 +35,6 @@ def apply_retention():
     IdentifierReport.objects.filter(expires_at__lt=now - timedelta(days=30)).delete()
     SourceRun.objects.filter(started_at__lt=before("runs")).delete()
     SeenUrl.objects.filter(seen_at__lt=before("seen")).delete()
+    GuardianQuestion.objects.filter(created_at__lt=before("family_questions")).delete()
+    GuardianPair.objects.filter(accepted_at=None, invited_until__lt=now).delete()
+    Subscription.objects.filter(confirmed=False, created_at__lt=before("unconfirmed")).delete()

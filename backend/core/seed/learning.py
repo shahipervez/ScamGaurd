@@ -1,0 +1,215 @@
+"""Simulator chats, lessons and poster words. Everyone and every company here is invented, and no number in it can be dialled.
+
+A chat is a set of steps. `n` is what the scammer says, the trick in it, why it works, and the replies: (what you say, next step).
+`end` closes the chat: "safe" or "lost", what happened, and what to remember.
+"""
+
+
+def n(says, trick, why, *replies):
+    return {"says": says, "trick": trick, "why": why, "replies": [{"text": a, "to": b} for a, b in replies]}
+
+
+def end(result, says, lesson):
+    return {"end": result, "says": says, "lesson": lesson}
+
+
+SCENARIOS = [
+    ("code-call", "The call from \"head office\"", "A calm voice says your wallet will close today. See how far they get.", "phone", "Demo Wallet head office", "otp-pin-theft", {
+        "start": n(["Assalamu alaikum. I am calling from Demo Wallet head office. Am I speaking to the owner of this wallet?"], "authority",
+                   "They gave a job title, not proof. Anyone can say \"head office\".",
+                   ("Yes, what is it about?", "problem"), ("I will hang up and call the number in my app.", "safe-early")),
+        "problem": n(["Your account has a wrong date of birth. It will be closed at 5 pm today.", "Do not worry, I can fix it now. It takes one minute."], "urgency",
+                     "A deadline stops you from thinking or asking someone.",
+                     ("Please do not close it! What do I do?", "code"), ("I will visit a service point tomorrow.", "keep")),
+        "keep": n(["Tomorrow is too late. Your balance will be frozen for 90 days. And please stay on the line, so the fix does not fail."], "isolation",
+                  "While you are on the line, you cannot call the real company.",
+                  ("All right, I am staying.", "code"), ("I am hanging up now.", "safe")),
+        "code": n(["Good. I have sent a code to your phone. Read it to me, so I know it is you."], "code",
+                  "They started a login to your account. The code is the key to it, and it came from your real wallet company.",
+                  ("It is 4... 8... 1...", "lost"), ("The SMS says never to share this code.", "push")),
+        "push": n(["That message is for strangers. I am from the office. My own officer number is 212. Now, the code?"], "trust",
+                  "The warning is true for everyone. No office ever needs your code.",
+                  ("Fine. It is 4... 8... 1...", "lost"), ("No. I am hanging up.", "safe")),
+        "safe-early": end("safe", "You called the number in your app. They said your account has no problem at all.", "Hanging up and calling back yourself beats this scam every time."),
+        "safe": end("safe", "You hung up. Nothing was closed at 5 pm.", "You never have to be polite to a caller who wants a code. If one came by SMS, change your PIN to be sure."),
+        "lost": end("lost", "They used the code to log in. Your balance went out in two transfers.", "The code is the key. No real company asks you to read it out. If this happens to you, call your wallet company at once."),
+    }),
+    ("wrong-money", "\"I sent it by mistake\"", "Money seems to arrive. Then a worried stranger calls.", "sms", "Unknown number", "wrong-transfer", {
+        "start": n(["You have received Tk 5,000. Fee Tk 0.00. Balance Tk 5,312.40."], "trust",
+                   "It looks like a payment message, but look at who sent it: an ordinary phone number.",
+                   ("Nice! Who sent me money?", "call"), ("I will check my balance in the app.", "app")),
+        "call": n(["Brother, please help me. I sent 5,000 taka to your number by mistake. It is for my mother's medicine."], "fear",
+                  "A sad story makes you want to act before you check.",
+                  ("Oh no. I will send it back now.", "lost"), ("Let me look at my balance first.", "app-call")),
+        "app-call": n(["There is no time, she is at the pharmacy counter. Send 4,500, keep 500 for your trouble."], "greed",
+                      "A small gift makes it feel like a fair deal. It is your own money.",
+                      ("Okay, sending 4,500.", "lost"), ("My balance did not change. No money came.", "threat")),
+        "threat": n(["You are a thief! I will file a case. I have your name and number."], "fear",
+                    "Kindness did not work, so they try fear. You have done nothing wrong.",
+                    ("Please do not. I will send it.", "lost"), ("Then ask your wallet company to reverse it.", "safe")),
+        "app": end("safe", "The app shows your old balance. No money ever came. The SMS was fake.", "Trust the balance in the app, not an SMS."),
+        "safe": end("safe", "They hung up. A real mistake can be sorted out by the wallet company, without you.", "Never send \"back\" money yourself. Let the company do it."),
+        "lost": end("lost", "You sent real money. The 5,000 taka never existed.", "Open the app and look at your balance before you send anything back."),
+    }),
+    ("easy-task", "Like videos, get paid", "A message on Telegram offers easy work from home. The first money is real.", "telegram", "Nila, Demo Jobs", "fake-job-task", {
+        "start": n(["Hello! I am Nila from Demo Jobs. We pay 150 taka for liking 3 videos. No experience needed. Interested?"], "greed",
+                   "Easy money for almost no work. Ask yourself who would pay for that.",
+                   ("Sure, it is only likes.", "paid"), ("Which company is this? Where is the office?", "office")),
+        "office": n(["We work with big brands worldwide! See, 2,000 members are already earning in our group. Try one task, there is nothing to pay."], "trust",
+                    "A busy group looks like proof. The other \"members\" work with them.",
+                    ("Okay, one task.", "paid"), ("No thanks. I am leaving.", "safe-early")),
+        "paid": n(["Great work! 150 taka sent to your wallet.", "Now a VIP task: deposit 2,000 and get 2,800 back in ten minutes."], "small_yes",
+                  "The first payment is bait. It buys your trust for the bigger amount.",
+                  ("They really paid. I will deposit 2,000.", "stuck"), ("A job should pay me, not ask me to pay.", "safe")),
+        "stuck": n(["You are doing so well! Your balance shows 2,800. To withdraw, finish the set of three. The next task is 8,000."], "sunk_cost",
+                   "The number on their screen is not money. Now you pay to rescue what you already paid.",
+                   ("I must, or I lose the 2,000.", "tax"), ("I will stop here.", "cut")),
+        "tax": n(["Congratulations! 14,600 is ready. Pay 15 percent tax first, and it is yours."], "sunk_cost",
+                 "There will always be one more fee. Real tax is never paid to a chat.",
+                 ("I will borrow it and pay.", "lost"), ("No more. I am stopping.", "cut")),
+        "safe-early": end("safe", "You left the group. They invited someone else an hour later.", "Real employers have an address, a contract and an interview."),
+        "safe": end("safe", "You kept the 150 taka and lost nothing.", "If a job asks you to pay, it is not a job."),
+        "cut": end("lost", "You lost what you had paid, but you stopped. Many people do not.", "Stopping early is a win. Nobody can get the rest back by paying more. Tell your wallet company and save the chat."),
+        "lost": end("lost", "The account was \"frozen\" and Nila stopped answering.", "Every payment was to rescue the one before. Decide before you start: a job never costs you money."),
+    }),
+    ("cheap-phone", "Half price, today only", "A Facebook page sells phones at half price. They want a small amount first.", "facebook", "Demo Gadget Shop", "fake-facebook-shop", {
+        "start": n(["Yes, available! 50% off, today only. 4 left. Send 1,500 delivery charge to confirm, the rest after you open the box."], "urgency",
+                   "\"Today only\" and \"4 left\" are there to stop you comparing prices.",
+                   ("I do not want to miss it. Sending 1,500.", "fee"), ("Can I pay everything when it arrives?", "cod"), ("Let me look at your page first.", "page")),
+        "cod": n(["Sorry, too many fake orders. 300 people already ordered this week. See our reviews!"], "trust",
+                 "Reviews on their own page can be written by them. So can the comments.",
+                 ("Okay, the reviews look good. Sending.", "fee"), ("Let me look at your page first.", "page")),
+        "page": n(["Why check? You will lose the offer. Other customers trust us."], "isolation",
+                  "The page is three weeks old and had another name before. That is why they do not want you to look.",
+                  ("All right, I will order.", "fee"), ("I will buy from a shop I can visit.", "safe")),
+        "fee": n(["Received, thank you! The courier says the parcel needs 3,000 insurance. It will be refunded on delivery."], "small_yes",
+                 "You said yes once, so the next yes is easier. The parcel does not exist.",
+                 ("If it is refunded, fine.", "lost"), ("No. Cancel it and return my 1,500.", "cut")),
+        "safe": end("safe", "Two weeks later the page was gone.", "Open \"Page transparency\" on Facebook. It shows when the page was made and its old names."),
+        "cut": end("lost", "They blocked you. You lost 1,500, not more.", "Ask for cash on delivery, and open the box before you pay."),
+        "lost": end("lost", "After the third \"refundable\" fee, they blocked you.", "A price far below every other shop is the first warning. Pay only when the thing is in your hand."),
+    }),
+    ("cousin-asks", "A message from your cousin", "Your cousin writes on Messenger. It is their photo and their account. Is it them?", "messenger", "Tuhin (your cousin)", "hacked-account", {
+        "start": n(["Are you there? I am in big trouble."], "fear",
+                   "Worry comes first, details later. A name and a photo do not show who is typing.",
+                   ("What happened??", "ask"), ("I am calling you now.", "call")),
+        "ask": n(["I am at the hospital with a friend. I need 10,000 now. I will return it tonight. Send it to this number, my wallet is not working."], "urgency",
+                 "An emergency, a deadline and a number that is not his. All three at once.",
+                 ("Sending it now. Stay strong!", "lost"), ("Which hospital? I am calling you.", "call"), ("What did we eat at your sister's wedding?", "quiz")),
+        "call": n(["Do not call, my microphone is broken. Please, there is no time. Do not tell my parents, they will panic."], "secrecy",
+                  "He cannot talk and you must not tell anyone. That keeps you from the one person who knows: the real Tuhin.",
+                  ("Okay, I will not tell. Sending.", "lost"), ("I am ringing your normal phone number.", "safe")),
+        "quiz": n(["Why are you asking silly things? Someone could die!"], "fear",
+                  "He got angry in place of answering. A real cousin would know.",
+                  ("Sorry! Sending it now.", "lost"), ("I am ringing your normal phone number.", "safe")),
+        "safe": end("safe", "Tuhin picks up. He is at home. His account was stolen this morning.", "Call the person on a number you already have. Then tell others, so nobody else pays."),
+        "lost": end("lost", "Tuhin was at home the whole time. Someone else was using his account.", "One phone call beats this scam. A voice can be copied too, so ask something only they would know."),
+    }),
+    ("parcel-gift", "A parcel stuck at customs", "A friend you met online sent you a gift. Now \"customs\" wants money.", "whatsapp", "Airport Customs Desk", "courier-customs", {
+        "start": n(["This is the customs desk. A parcel from Mr. Daniel, London, has arrived in your name. Contents: gold watch, laptop, 20,000 pounds."], "greed",
+                   "A list of riches makes a small fee look like nothing.",
+                   ("Daniel really sent it! What now?", "fee"), ("Send me the official letter and a tracking number.", "paper")),
+        "paper": n(["[Photo of a letter with a government seal] Pay the clearance fee of 25,000 to this officer's personal account."], "authority",
+                   "A seal is easy to copy. No government office takes a fee in someone's personal account.",
+                   ("It has a seal, so it must be real.", "fee"), ("I will ask at the customs house myself.", "safe")),
+        "fee": n(["Pay 25,000 for clearance today. If not, we must report illegal foreign money in your name."], "fear",
+                 "First the gift, then the threat. Now paying feels safer than asking.",
+                 ("I do not want trouble. I will pay.", "more"), ("Report it, then. I will not pay.", "safe")),
+        "more": n(["Payment received. The scanner found the cash. The anti-money-laundering certificate is 60,000. Tell nobody, it is under investigation."], "secrecy",
+                  "Silence protects them, not you.",
+                  ("I will sell my jewellery.", "lost"), ("I am telling my family and stopping.", "cut")),
+        "safe": end("safe", "Nothing happened. There was no parcel, no case, and no Daniel.", "Nobody you have never met sends you money. Ask the real office, at an address you looked up."),
+        "cut": end("lost", "You lost 25,000, and your family helped you save the rest.", "Telling one person is often what ends it. Keep the chat and go to the police."),
+        "lost": end("lost", "The next fee was 1,20,000. The \"friend\" and the \"officer\" were the same person.", "Fees to receive a gift never end. Stop at the first one."),
+    }),
+    ("fast-loan", "A loan in five minutes", "You need money before Eid. An app promises it with no papers.", "sms", "Demo Loan", "loan-app", {
+        "start": n(["Loan approved! 20,000 taka in 5 minutes. No papers, no guarantor. Install from this link."], "greed",
+                   "You never applied, so nothing was approved. The link is not from an app store.",
+                   ("I need it badly. Installing.", "access"), ("I will ask my bank or a licensed lender.", "safe")),
+        "access": n(["To finish, allow the app to read your contacts, photos and messages."], "small_yes",
+                    "A lender does not need your photos. This is what they will use to threaten you.",
+                    ("Allow all.", "fee"), ("Why my photos? I am removing the app.", "safe-app")),
+        "fee": n(["Your 20,000 is ready. Pay the 2,500 processing fee to release it."], "sunk_cost",
+                 "You came this far, so the fee feels like the last step.",
+                 ("Paying the fee.", "threat"), ("Take the fee out of the loan.", "threat")),
+        "threat": n(["You owe us 9,000 now. Pay in one hour, or we send your edited photos to all 312 contacts."], "fear",
+                    "They sell shame. Paying shows them that it works.",
+                    ("Please, I will pay everything!", "lost"), ("I am telling my contacts myself and going to the police.", "cut")),
+        "safe": end("safe", "Your bank took three days. It cost nothing to ask.", "Check that a lender is licensed before you share anything."),
+        "safe-app": end("safe", "You removed the app before it copied anything.", "Say no when an app asks for more than it needs."),
+        "cut": end("safe", "Two relatives got a message. You had warned them, so nobody believed it.", "Warn your contacts first. The threat loses its power. Then keep the proof and go to the police."),
+        "lost": end("lost", "You paid 9,000. The next day they asked for 15,000.", "Paying a threat brings another threat. Save the messages and tell the police."),
+    }),
+]
+
+
+def q(question, options, answer, why):
+    return {"q": question, "options": options, "answer": answer, "why": why}
+
+
+LESSONS = [
+    ("the-code", "The code is the key", "Why a six-digit code is worth more than your phone.", "shield", [
+        "When you log in to your wallet, bank or Facebook, a short code comes to your phone. It proves that the person logging in is holding your phone.",
+        "A thief who has your number can start a login too. The code still comes to you. Now they need only one thing: for you to read it out.",
+        "So they call. They say they are from the company, that a prize is waiting, or that your account will close. The story changes. The ask never does.",
+        "The rule is short. Nobody who helps you needs your code, PIN or password. If someone asks, hang up.",
+    ], [q("A caller from \"your bank\" already knows your name and address. Can you tell them the code?", ["Yes, they know who I am", "No, never"], 1, "Names and addresses are easy to buy. A bank never needs the code."),
+        q("A code arrives and you did not ask for it. What does it mean?", ["Someone is trying to get into my account", "The company is testing my number"], 0, "Do not share it. Change your PIN or password."),
+        q("You already read the code out. What first?", ["Wait and see", "Call the wallet company and change the PIN"], 1, "Minutes matter. Use the number in the app.")]),
+    ("read-a-link", "Read a link backwards", "The real name of a website hides in the middle.", "link", [
+        "A web address is read from the right. Find the first single slash. Look at the two words just before it. That is who owns the site.",
+        "In \"mywallet.example.com/login\", the owner is \"example.com\". The word \"mywallet\" was typed there by whoever owns it. It proves nothing.",
+        "Watch for small swaps: a zero for an O, an extra letter, \"-kyc\" or \"-offer\" added to a name you know.",
+        "The safest link is the one you do not press. Open the app, or type the address you know.",
+    ], [q("Who owns \"bank-help.example.net/verify\"?", ["The bank", "Whoever owns example.net"], 1, "Everything before that is decoration."),
+        q("The page has a padlock in the browser. Is it genuine?", ["Yes", "Not proven"], 1, "The padlock means the connection is private. It does not say who is on the other end."),
+        q("What is the best way to answer a message about your account?", ["Press the link and look", "Open the app yourself"], 1, "If there is a real problem, the app will show it.")]),
+    ("ten-minutes", "Wait ten minutes", "One small habit breaks almost every scam.", "clock", [
+        "Scams need you to act now. The offer ends, the account closes, the police are coming. Hurry is the tool.",
+        "So make waiting your rule. For any money you did not plan to send, wait ten minutes. Say it aloud: \"I always wait ten minutes.\"",
+        "Use the time for two things. Tell one person what is happening. Call the company or the person yourself, on a number you already had.",
+        "Someone honest will still be there after ten minutes. A scammer will get angry.",
+    ], [q("A shop says the price ends in five minutes. What do you do?", ["Pay now, ask later", "Let it end"], 1, "There will be another offer. There may not be another 5,000 taka."),
+        q("Whom should you tell?", ["Nobody, it is embarrassing", "One person I trust"], 1, "Saying it aloud is often enough to hear what is wrong."),
+        q("Someone gets angry because you want to wait. What does that tell you?", ["They are busy", "They need me to hurry"], 1, "That is your answer. Stop there.")]),
+    ("voice-of-family", "When family calls for money", "A voice or a photo can be copied.", "phone", [
+        "A message or call says your son had an accident, or your sister is at a police station. They need money in minutes.",
+        "Accounts get stolen, and a voice can be copied from a short video. So a face, a name and even a voice are not proof any more.",
+        "Hang up and call the person on their usual number. If they do not answer, call someone near them.",
+        "Pick a family word today. Something only you know, that you never write in a chat. Ask for it when money is needed fast.",
+    ], [q("Your brother's Messenger asks for 10,000. What do you do first?", ["Send it, he is my brother", "Call his phone"], 1, "The account may not be in his hands."),
+        q("The caller sounds just like your daughter and is crying. What helps?", ["Asking for the family word", "Listening longer"], 0, "A copied voice does not know the word."),
+        q("Where do you keep the family word?", ["In the family group chat", "In our heads"], 1, "A stolen phone shows every chat.")]),
+    ("buy-online", "Buy on Facebook without tears", "Four things to look at before you pay.", "shop", [
+        "First, the age of the page. Open \"About\", then \"Page transparency\". A shop from last month with a new name is a warning.",
+        "Second, the photos. If they look like an advert, ask for a photo of the item with today's date on paper.",
+        "Third, the payment. Ask for cash on delivery and open the box before you pay. Do not pay \"delivery charge\" to a personal wallet.",
+        "Fourth, the price. If it is half of every other shop, ask why. There is always a reason, and it is rarely kindness.",
+    ], [q("The page has 80,000 likes. Is that proof?", ["Yes", "No"], 1, "Likes can be bought, and old pages can be sold and renamed."),
+        q("The seller wants 500 taka first, \"to confirm\". What do you say?", ["Only 500, fine", "Cash on delivery, or no order"], 1, "Many small payments are the whole business."),
+        q("What can you do if you paid and got nothing?", ["Nothing, it is a small amount", "Save the proof and report it"], 1, "Your report helps warn the next person, whatever the amount.")]),
+    ("second-scam", "The second scam", "After you lose money, someone offers to get it back.", "loop", [
+        "Your number is now on a list. A few days later someone calls. They are a lawyer, a hacker or \"cyber police\". They can get your money back.",
+        "They know how much you lost, and when. That feels like proof. They know it because they took it, or bought the list.",
+        "Then comes the fee: for a file, a tax, a \"release\". You pay again, and lose again.",
+        "The police and your bank do not charge you to look at a complaint. Anyone who wants a fee first is the second scam.",
+    ], [q("A \"cyber officer\" on WhatsApp can return your money for 3,000. Is it real?", ["Maybe, he knew my case", "No"], 1, "Officers do not work for a fee on WhatsApp. Go to your police station."),
+        q("How could a stranger know what you lost?", ["Only the police could know", "The scammers know, and they sell lists"], 1, "Knowing about the crime is not proof of being on your side."),
+        q("What costs nothing and may help?", ["A GD and a complaint to the bank", "A hacker"], 0, "Keep the GD number and the complaint number.")]),
+]
+
+# For the printed sheet: title, three rules. The words are short enough to read from across a shop.
+POSTERS = {
+    "shop": ("Before you send money", "টাকা পাঠানোর আগে",
+             [("Never tell anyone your PIN or OTP. Not even us.", "পিন বা ওটিপি কাউকে বলবেন না। আমাদেরও না।"),
+              ("\"Money came by mistake\"? Look at your balance first.", "“ভুলে টাকা গেছে” বললে আগে ব্যালেন্স দেখুন।"),
+              ("In a hurry? Wait ten minutes and ask someone.", "তাড়া দিলে দশ মিনিট থামুন, কাউকে জিজ্ঞেস করুন।")]),
+    "school": ("Stop. Check. Tell someone.", "থামো। যাচাই করো। কাউকে বলো।",
+               [("A job that asks you to pay is not a job.", "যে চাকরিতে আগে টাকা দিতে হয়, সেটা চাকরি নয়।"),
+                ("Never send a private photo. If someone threatens you, it is not your fault.", "ব্যক্তিগত ছবি পাঠিও না। কেউ হুমকি দিলে দোষ তোমার নয়।"),
+                ("Do not press the link. Open the app yourself.", "লিংকে চাপ দিও না। নিজে অ্যাপ খোলো।")]),
+    "mosque": ("Protect your family's money", "পরিবারের টাকা নিরাপদ রাখুন",
+               [("If a relative asks for money, call their own number first.", "আত্মীয় টাকা চাইলে আগে তাঁর নিজের নম্বরে ফোন করুন।"),
+                ("No office asks for your PIN or OTP by phone.", "কোনো অফিস ফোনে পিন বা ওটিপি চায় না।"),
+                ("Giving to charity? Give to people you can visit.", "দান করলে এমন জায়গায় দিন, যেখানে নিজে যাওয়া যায়।")]),
+}

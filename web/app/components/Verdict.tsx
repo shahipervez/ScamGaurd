@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { AskFamily } from "~/components/AskFamily";
 import { Rosette } from "~/components/Rosette";
 import { ShareButton } from "~/components/ShareButton";
 import type { Schemas } from "~/lib/api";
@@ -46,6 +47,7 @@ export function NextSteps({ result, text }: { result: Schemas["SharedResult"]; t
       <ol className="steps">{result.what_to_do.slice(result.level === "none" ? 1 : 0).map((s) => <li key={s}>{t(s)}</li>)}</ol>
       <div className="row">
         <ShareButton path={`/check/${result.id}`} title={t("Check this before you pay")} label={t("Share this result")} />
+        {text && <AskFamily text={text} />}
         <Link className="btn" to="/stories/new" state={text ? { text } : undefined}>{t("Report it")}</Link>
       </div>
       <p className="muted small" style={{ marginTop: 10 }}>{t("The shared page shows the reasons, not your message.")}</p>

@@ -133,6 +133,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "default": "240/min", "check": "30/min", "submit": "6/hour", "react": "60/min",
         "comment": "10/hour", "dispute": "10/hour", "auth": "20/hour", "pack": "10/hour",
+        "subscribe": "10/hour", "family": "30/hour",
     },
 }
 SPECTACULAR_SETTINGS = {

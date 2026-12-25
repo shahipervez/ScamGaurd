@@ -63,3 +63,15 @@ The NID line is always left empty for the person to fill in by hand.
 The online GD portal <https://gd.police.gov.bd/> is linked but did not load for us, so its steps are not described.
 
 `##002#`, which removes call forwarding, is a GSM standard code (3GPP TS 22.030).
+
+## Alerts (read 2026-12-25)
+
+| Service | Cost and limit | Page |
+|---|---|---|
+| Expo push | No key needed. 100 messages in a request, 600 a second per project. Removed apps show up only in receipts, so we ask again after 30 minutes | <https://docs.expo.dev/push-notifications/sending-notifications/> |
+| Telegram Bot API | Free up to about 30 messages a second; we send one per alert, to a channel | <https://core.telegram.org/bots/faq> |
+| Web push to Windows | The server must check that the address ends in `notify.windows.com` | <https://learn.microsoft.com/en-us/windows/apps/develop/notifications/push-notifications/wns-overview> |
+| Web push to Apple | Addresses end in `.push.apple.com` | <https://developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers> |
+
+Web push was tested end to end with Microsoft Edge on this computer: sign-up, sending and the notice on screen.
+Not tested with a real account: email, Telegram and phone push.

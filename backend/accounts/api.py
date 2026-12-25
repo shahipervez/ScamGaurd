@@ -145,6 +145,9 @@ class AccountView(APIView):
                           for p in user.guardians.select_related("guardian")],
             "asked": [{"text": q.text, "answer": q.answer, "created": q.created_at}
                       for p in user.guardians.all() for q in p.questions.all()],
+            "alert_devices": [{"channel": d.get_channel_display(), "address": d.address, "scam_types": [x.slug for x in d.scam_types.all()],
+                               "districts": [x.slug for x in d.districts.all()], "keywords": d.keywords, "created": d.created_at}
+                              for d in user.devices.prefetch_related("scam_types", "districts")],
         })
 
     @extend_schema(request=PasswordSerializer, responses={204: None})

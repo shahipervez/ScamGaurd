@@ -49,7 +49,7 @@ Helps people in Bangladesh recognise a scam before they pay, tell their story if
 - [x] 4 Collection engine: news, YouTube, allowed Facebook routes
 - [x] 5 Library, cases, map, trends, search, SEO
 - [x] 6 Emergency mode, GD draft, evidence pack
-- [ ] 7 Simulator, lessons, pause card, guardian, alerts
+- [x] 7 Simulator, lessons, pause card, guardian, alerts
 - [ ] 8 Mobile app
 - [ ] 9 Security, accessibility and speed review; deployment guide; report
 

@@ -13,6 +13,7 @@ export function Header() {
     <>
       <a className="skip" href="#main">{t("Skip to content")}</a>
       {root?.site?.notice && <div className="site-note"><div className="wrap"><p>{root.site.notice}</p></div></div>}
+      {root?.site?.urgent && <div className="site-note urgent"><div className="wrap"><p>{t("Urgent alert:")} <Link to={`/alerts#${root.site.urgent.id}`}>{root.site.urgent.title}</Link></p></div></div>}
       <header className="top" onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
         <div className="wrap">
           <Link className="brand" to="/" aria-label={t("ScamGuard home")}>Scam<i aria-hidden="true" />Guard</Link>

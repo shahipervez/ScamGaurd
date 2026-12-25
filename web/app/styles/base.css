@@ -114,3 +114,6 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin:
 ul.note { padding-left: 34px; }
 input[type="file"] { max-width: 100%; }
 ::file-selector-button { font: 600 1rem/1.3 var(--body); color: var(--ink); background: transparent; border: 2px solid var(--ink); border-radius: 4px; padding: 9px 16px; margin-right: 12px; cursor: pointer; }
+.site-note.urgent { background: var(--thread); }
+.site-note a { text-decoration-color: currentColor; }
+.tag.urgent { color: var(--high); }

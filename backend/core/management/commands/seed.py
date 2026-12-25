@@ -6,8 +6,9 @@ from django.utils.text import slugify
 
 from collector.models import Source
 from core.models import District, SiteSetting
-from core.seed import places, samples
+from core.seed import learning, places, samples
 from core.seed.scam_types import SCAM_TYPES
+from engage.models import Lesson, SimulatorScenario
 from scams.models import EmergencyContact, OfficialStat, ScamType
 
 
@@ -45,7 +46,12 @@ class Command(BaseCommand):
             f"{Source.objects.count()} sources, {EmergencyContact.objects.count()} contacts."))
 
     def seed_learning(self):
-        pass
+        types = {t.slug: t for t in ScamType.objects.all()}
+        for i, (slug, title, intro, channel, name, kind, nodes) in enumerate(learning.SCENARIOS):
+            SimulatorScenario.objects.get_or_create(slug=slug, defaults=dict(
+                title=title, intro=intro, channel=channel, contact_name=name, scam_type=types.get(kind), nodes=nodes, order=i))
+        for i, (slug, title, intro, _, body, quiz) in enumerate(learning.LESSONS):
+            Lesson.objects.get_or_create(slug=slug, defaults=dict(title=title, intro=intro, body=body, quiz=quiz, order=i))
 
     def seed_samples(self):
         samples.create()

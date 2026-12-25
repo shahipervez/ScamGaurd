@@ -4,6 +4,7 @@ from drf_spectacular.views import SpectacularAPIView
 
 from checker.api import check_card, pause_card
 from core.views import health, media
+from engage.posters import poster
 from scams.public import case_card, type_card
 from stories.api import story_card
 
@@ -17,5 +18,6 @@ urlpatterns = [
     path("share/case/<str:public_id>.png", case_card),
     path("share/type/<slug:slug>.png", type_card),
     path("share/pause.png", pause_card),
+    path("share/poster/<slug:place>-<str:lang>.<str:kind>", poster),
     path("api/v1/", include("config.api_urls")),
 ]

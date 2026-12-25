@@ -1,17 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link, type ShouldRevalidateFunctionArgs, useSearchParams } from "react-router";
 import "~/styles/emergency.css";
 import { CallList, InMyLanguage, Tools } from "~/components/Emergency";
 import { load, type Schemas, serverApi } from "~/lib/api";
 import { useFormat, useLocale, useT } from "~/lib/i18n";
+import { keepEmergency } from "~/lib/push";
 import { seo } from "~/lib/seo";
 import type { Route } from "./+types/emergency";
 
+/** Steps are all here already. Asking again would break every tap without internet. */
+export const shouldRevalidate = ({ currentUrl, nextUrl, defaultShouldRevalidate }: ShouldRevalidateFunctionArgs) => currentUrl.pathname !== nextUrl.pathname && defaultShouldRevalidate;
 export const loader = ({ request }: Route.LoaderArgs) => load(serverApi(request).get("/api/v1/emergency/"));
 export const meta = ({ matches }: Route.MetaArgs) => seo(matches, { title: "I was just scammed: what to do now | ScamGuard", description: "Steps for the first hour after a scam in Bangladesh: who to call, how to secure your accounts, what to save and how to tell the police.", path: "/emergency" });
 
 export default function EmergencyPage({ loaderData: d }: Route.ComponentProps) {
-  const [params] = useSearchParams();
+  useEffect(() => { const wait = setTimeout(() => keepEmergency().catch(() => {}), 1500); return () => clearTimeout(wait); }, []);
+  const [params, setParams] = useSearchParams();
+  useEffect(() => { const kept = new URLSearchParams(location.hash.slice(1)); if (kept.has("paid") || kept.has("lang")) setParams(kept, { replace: true }); }, [setParams]);
   const choice = d.choices.find((c) => c.slug === params.get("paid"));
   return <InMyLanguage>{choice ? <Steps key={choice.slug} d={d} choice={choice} /> : <Ask d={d} />}</InMyLanguage>;
 }

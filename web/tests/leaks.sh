@@ -4,7 +4,7 @@
 set -u
 base=$1; shift
 found=0
-paths=$( { printf '%s\n' / /check /stories /latest /library /cases /numbers /learn /emergency /search
+paths=$( { printf '%s\n' / /check /stories /latest /library /cases /numbers /learn /emergency /alerts /guardian /search
   curl -s "$base/sitemap.xml" | grep -o '<loc>[^<]*' | sed 's/<loc>https\?:\/\/[^/]*//' | grep . ; } | sort -u)
 for path in $paths; do
   page=$(curl -s "$base$path")

@@ -29,7 +29,8 @@ class SimulatorScenario(models.Model):
     channel = models.CharField(max_length=20, default="messenger")
     contact_name = models.CharField(max_length=60, help_text="Fictional.")
     scam_type = models.ForeignKey("scams.ScamType", null=True, blank=True, on_delete=models.SET_NULL)
-    nodes = models.JSONField(help_text='{"start": {"says": [""], "replies": [{"text","to","trick","note"}]}}')
+    nodes = models.JSONField(help_text='{"start": {"says": [""], "trick": "", "why": "", "replies": [{"text": "", "to": ""}]}, '
+                                       '"x": {"end": "safe or lost", "says": "", "lesson": ""}}')
     published = models.BooleanField(default=True)
     order = models.PositiveSmallIntegerField(default=0)
 
@@ -59,6 +60,9 @@ class Alert(models.Model):
 
 
 class Subscription(models.Model):
+    """No type, district or word chosen means every alert."""
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE, related_name="devices")
+    alerts = models.BooleanField(default=True, help_text="Off: only questions from family.")
     channel = models.CharField(max_length=6, choices=[("email", "Email"), ("web", "Web push"), ("app", "App push")])
     address = EncryptedTextField(help_text="Email, push subscription JSON or Expo token.")
     address_key = models.CharField(max_length=64)
@@ -67,6 +71,7 @@ class Subscription(models.Model):
     keywords = models.JSONField(default=list)
     token_hash = models.CharField(max_length=64, unique=True, help_text="For confirm and unsubscribe links.")
     confirmed = models.BooleanField(default=False)
+    digest_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

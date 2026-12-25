@@ -1,13 +1,18 @@
 import re
+from datetime import timedelta
 from pathlib import Path
 
 from django.conf import settings
 from django.db import connection
 from django.http import Http404, HttpResponse, JsonResponse
+from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+from engage import deliver
+from engage.models import Alert
 
 from .contrast import DEFAULT_THEME
 from .models import District, SiteSetting, ThemeSetting
@@ -25,9 +30,15 @@ class DistrictSerializer(serializers.ModelSerializer):
         fields = ["slug", "name", "name_bn", "division", "lat", "lon"]
 
 
+class UrgentSerializer(serializers.Serializer):
+    id = serializers.CharField(source="public_id")
+    title = serializers.CharField()
+
+
 class SiteSerializer(serializers.Serializer):
     notice = serializers.CharField()
     theme = serializers.DictField(child=serializers.DictField(child=serializers.CharField()))
+    urgent = UrgentSerializer(allow_null=True, help_text="An urgent alert from the last two days.")
     push_key = serializers.CharField(help_text="Empty when web push is not connected.")
 
 
@@ -40,8 +51,9 @@ def active_theme():
 class SiteView(APIView):
     @extend_schema(responses=SiteSerializer)
     def get(self, request):
-        return Response({"notice": SiteSetting.load().notice, "theme": active_theme(),
-                         "push_key": settings.VAPID_PUBLIC_KEY})
+        urgent = Alert.objects.filter(status="sent", urgent=True, sent_at__gt=timezone.now() - timedelta(days=2)).first()
+        return Response(SiteSerializer({"notice": SiteSetting.load().notice, "theme": active_theme(), "urgent": urgent,
+                                        "push_key": settings.VAPID_PUBLIC_KEY if deliver.connected()["web"] else ""}).data)
 
 
 class DistrictsView(APIView):

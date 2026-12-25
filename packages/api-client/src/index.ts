@@ -37,7 +37,7 @@ function messageFrom(data: unknown): string | undefined {
 export interface ClientOptions {
   baseUrl: string;
   /** Extra headers for each request: CSRF token, sign-in token, forwarded cookies. */
-  headers?: () => Record<string, string> | Promise<Record<string, string>>;
+  headers?: (method: string) => Record<string, string> | Promise<Record<string, string>>;
   fetch?: typeof fetch;
   timeoutMs?: number;
 }
@@ -49,7 +49,7 @@ export function createClient(options: ClientOptions) {
     let url = options.baseUrl + path.replace(/\{(\w+)\}/g, (_, k) => encodeURIComponent(String((args.path as Record<string, unknown>)[k])));
     const query = Object.entries(args.query ?? {}).filter(([, v]) => v !== undefined && v !== null && v !== "");
     if (query.length) url += "?" + query.map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`).join("&");
-    const headers: Record<string, string> = { Accept: "application/json", ...(await options.headers?.()) };
+    const headers: Record<string, string> = { Accept: "application/json", ...(await options.headers?.(method)) };
     const form = typeof FormData !== "undefined" && args.body instanceof FormData;
     if (args.body !== undefined && !form) headers["Content-Type"] = "application/json";
     const timeout = AbortSignal.timeout ? AbortSignal.timeout(options.timeoutMs ?? 30_000) : undefined;

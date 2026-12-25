@@ -3,6 +3,90 @@ info:
   title: ScamGuard API
   version: 1.0.0
 paths:
+  /api/v1/alerts/:
+    get:
+      operationId: v1_alerts_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AlertsPage'
+          description: ''
+  /api/v1/alerts/manage/:
+    post:
+      operationId: v1_alerts_manage_create
+      description: The private link from an email, or the token a device kept.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManageInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ManageInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ManageInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionState'
+          description: ''
+  /api/v1/alerts/stop/:
+    post:
+      operationId: v1_alerts_stop_create
+      description: The unsubscribe button inside mail apps (RFC 8058).
+      tags:
+      - v1
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/alerts/subscribe/:
+    post:
+      operationId: v1_alerts_subscribe_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscribeInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SubscribeInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SubscribeInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscribed'
+          description: ''
   /api/v1/auth/account/:
     get:
       operationId: v1_auth_account_retrieve
@@ -270,6 +354,149 @@ paths:
               schema:
                 $ref: '#/components/schemas/SharedResult'
           description: ''
+  /api/v1/desk/alerts/:
+    get:
+      operationId: v1_desk_alerts_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDeskAlertList'
+          description: ''
+    post:
+      operationId: v1_desk_alerts_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeskAlertRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DeskAlertRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DeskAlertRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskAlert'
+          description: ''
+  /api/v1/desk/alerts/{public_id}/:
+    get:
+      operationId: v1_desk_alerts_retrieve
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskAlert'
+          description: ''
+    patch:
+      operationId: v1_desk_alerts_partial_update
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskAlertRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskAlertRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedDeskAlertRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskAlert'
+          description: ''
+    delete:
+      operationId: v1_desk_alerts_destroy
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/desk/alerts/{public_id}/send/:
+    post:
+      operationId: v1_desk_alerts_send_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskAlert'
+          description: ''
   /api/v1/desk/audit/:
     get:
       operationId: v1_desk_audit_list
@@ -392,6 +619,46 @@ paths:
               schema:
                 $ref: '#/components/schemas/DeskEvidence'
           description: ''
+  /api/v1/desk/homepage/:
+    get:
+      operationId: v1_desk_homepage_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Homepage'
+          description: ''
+    patch:
+      operationId: v1_desk_homepage_partial_update
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedHomepageRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedHomepageRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedHomepageRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Homepage'
+          description: ''
   /api/v1/desk/items/:
     get:
       operationId: v1_desk_items_list
@@ -460,6 +727,47 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeskItem'
+          description: ''
+  /api/v1/desk/look/:
+    get:
+      operationId: v1_desk_look_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Look'
+          description: ''
+    post:
+      operationId: v1_desk_look_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LookInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LookInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LookInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Look'
           description: ''
   /api/v1/desk/queue/:
     get:
@@ -888,6 +1196,143 @@ paths:
                 type: string
                 format: binary
           description: ''
+  /api/v1/family/:
+    get:
+      operationId: v1_family_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Family'
+          description: ''
+  /api/v1/family/{id}/:
+    delete:
+      operationId: v1_family_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/family/answer/{id}/:
+    post:
+      operationId: v1_family_answer_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AnswerInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AnswerInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AnswerInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Family'
+          description: ''
+  /api/v1/family/ask/:
+    post:
+      operationId: v1_family_ask_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AskInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AskInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AskInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Family'
+          description: ''
+  /api/v1/family/invite/:
+    post:
+      operationId: v1_family_invite_create
+      description: The person who wants help makes the invitation. That is the first
+        yes.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Invitation'
+          description: ''
+  /api/v1/family/join/:
+    post:
+      operationId: v1_family_join_create
+      description: The second yes. The code works once.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JoinInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/JoinInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/JoinInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinAnswer'
+          description: ''
   /api/v1/home/:
     get:
       operationId: v1_home_retrieve
@@ -982,6 +1427,66 @@ paths:
       responses:
         '202':
           description: No response body
+  /api/v1/learn/:
+    get:
+      operationId: v1_learn_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Learn'
+          description: ''
+  /api/v1/learn/chats/{slug}/:
+    get:
+      operationId: v1_learn_chats_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScenarioPage'
+          description: ''
+  /api/v1/learn/lessons/{slug}/:
+    get:
+      operationId: v1_learn_lessons_retrieve
+      parameters:
+      - in: path
+        name: slug
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LessonPage'
+          description: ''
   /api/v1/library/{slug}/:
     get:
       operationId: v1_library_retrieve
@@ -1353,6 +1858,43 @@ paths:
           description: ''
 components:
   schemas:
+    AlertsPage:
+      type: object
+      properties:
+        channels:
+          $ref: '#/components/schemas/Channels'
+        alerts:
+          type: array
+          items:
+            $ref: '#/components/schemas/PublicAlert'
+      required:
+      - alerts
+      - channels
+    AnswerInputAnswerEnum:
+      enum:
+      - fake
+      - genuine
+      - call
+      type: string
+    AnswerInputRequest:
+      type: object
+      properties:
+        answer:
+          $ref: '#/components/schemas/AnswerInputAnswerEnum'
+        note:
+          type: string
+          maxLength: 300
+      required:
+      - answer
+    AskInputRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 6000
+      required:
+      - text
     Audit:
       type: object
       properties:
@@ -1495,6 +2037,58 @@ components:
       required:
       - count
       - key
+    ChannelEnum:
+      enum:
+      - email
+      - web
+      - app
+      type: string
+    Channels:
+      type: object
+      properties:
+        email:
+          type: boolean
+        web:
+          type: boolean
+        telegram:
+          type: string
+          description: Address of the public Telegram channel. Empty when it is not
+            connected.
+      required:
+      - email
+      - telegram
+      - web
+    ChatReply:
+      type: object
+      properties:
+        text:
+          type: string
+        to:
+          type: string
+      required:
+      - text
+      - to
+    ChatStep:
+      type: object
+      properties:
+        says:
+          type: array
+          items:
+            type: string
+        trick:
+          type: string
+        why:
+          type: string
+        replies:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChatReply'
+        end:
+          $ref: '#/components/schemas/EndEnum'
+        result:
+          type: string
+        lesson:
+          type: string
     CheckInputRequest:
       type: object
       properties:
@@ -1768,6 +2362,86 @@ components:
           maxLength: 1000
       required:
       - action
+    DeskAlert:
+      type: object
+      properties:
+        id:
+          type: string
+          readOnly: true
+        title:
+          type: string
+          maxLength: 120
+        body:
+          type: string
+          maxLength: 400
+        urgent:
+          type: boolean
+        scam_type:
+          type: string
+          nullable: true
+        district:
+          type: string
+          nullable: true
+        status:
+          allOf:
+          - $ref: '#/components/schemas/DeskAlertStatusEnum'
+          readOnly: true
+        by:
+          type: string
+          readOnly: true
+          default: ''
+        delivery:
+          type: object
+          additionalProperties:
+            type: integer
+          readOnly: true
+        sent_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - body
+      - by
+      - created_at
+      - delivery
+      - id
+      - sent_at
+      - status
+      - title
+    DeskAlertRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        body:
+          type: string
+          minLength: 1
+          maxLength: 400
+        urgent:
+          type: boolean
+        scam_type:
+          type: string
+          minLength: 1
+          nullable: true
+        district:
+          type: string
+          minLength: 1
+          nullable: true
+      required:
+      - body
+      - title
+    DeskAlertStatusEnum:
+      enum:
+      - draft
+      - sent
+      type: string
     DeskEvidence:
       type: object
       properties:
@@ -2281,6 +2955,11 @@ components:
       - slug
       - title
       - title_bn
+    EndEnum:
+      enum:
+      - safe
+      - lost
+      type: string
     FactsRequest:
       type: object
       description: 'All optional: an empty part becomes a dotted line to fill in by
@@ -2341,6 +3020,40 @@ components:
         what:
           type: string
           maxLength: 6000
+    Family:
+      type: object
+      properties:
+        guardians:
+          type: array
+          items:
+            $ref: '#/components/schemas/Member'
+          description: People I can ask.
+        wards:
+          type: array
+          items:
+            $ref: '#/components/schemas/Member'
+          description: People who can ask me.
+        waiting:
+          type: integer
+          description: Invitations nobody has accepted yet.
+        asked:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+        to_answer:
+          type: array
+          items:
+            $ref: '#/components/schemas/Question'
+        notified:
+          type: boolean
+          description: At least one of my devices or emails gets told about questions.
+      required:
+      - asked
+      - guardians
+      - notified
+      - to_answer
+      - waiting
+      - wards
     Found:
       type: object
       properties:
@@ -2444,6 +3157,56 @@ components:
       - featured
       - latest
       - numbers
+    Homepage:
+      type: object
+      properties:
+        notice:
+          type: string
+          description: A short line across the top of every page.
+          maxLength: 240
+        featured_story:
+          type: string
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - updated_at
+    Invitation:
+      type: object
+      properties:
+        code:
+          type: string
+        until:
+          type: string
+          format: date-time
+      required:
+      - code
+      - until
+    JoinAnswer:
+      type: object
+      properties:
+        name:
+          type: string
+        joined:
+          type: boolean
+      required:
+      - joined
+      - name
+    JoinInputRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 40
+        agree:
+          type: boolean
+          default: false
+          description: False only looks who is asking.
+      required:
+      - code
     Kind246Enum:
       enum:
       - same
@@ -2527,6 +3290,25 @@ components:
       - title
       - url
       - video
+    Learn:
+      type: object
+      properties:
+        lessons:
+          type: array
+          items:
+            $ref: '#/components/schemas/LessonLine'
+        chats:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScenarioLine'
+        posters:
+          type: array
+          items:
+            type: string
+      required:
+      - chats
+      - lessons
+      - posters
     LegalStatusEnum:
       enum:
       - none
@@ -2535,6 +3317,64 @@ components:
       - charged
       - convicted
       type: string
+    LessonLine:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          type: string
+          maxLength: 120
+        minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        intro:
+          type: string
+          maxLength: 300
+      required:
+      - intro
+      - slug
+      - title
+    LessonPage:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          type: string
+          maxLength: 120
+        minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        intro:
+          type: string
+          maxLength: 300
+        body:
+          type: array
+          items:
+            type: string
+        quiz:
+          type: array
+          items:
+            $ref: '#/components/schemas/Quiz'
+        next:
+          allOf:
+          - $ref: '#/components/schemas/LessonLine'
+          nullable: true
+          readOnly: true
+      required:
+      - body
+      - intro
+      - next
+      - quiz
+      - slug
+      - title
     LevelEnum:
       enum:
       - high
@@ -2626,6 +3466,75 @@ components:
       - stories
       - summary
       - warning_signs
+    Look:
+      type: object
+      properties:
+        theme:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties:
+              type: string
+              maxLength: 7
+        original:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties:
+              type: string
+              maxLength: 7
+      required:
+      - original
+      - theme
+    LookInputRequest:
+      type: object
+      properties:
+        theme:
+          type: object
+          additionalProperties:
+            type: object
+            additionalProperties:
+              type: string
+              minLength: 1
+              maxLength: 7
+      required:
+      - theme
+    ManageInputActionEnum:
+      enum:
+      - read
+      - confirm
+      - save
+      - stop
+      type: string
+    ManageInputRequest:
+      type: object
+      properties:
+        scam_types:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        districts:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        keywords:
+          type: array
+          items:
+            type: string
+            minLength: 2
+            maxLength: 40
+          maxItems: 10
+        token:
+          type: string
+          minLength: 1
+          maxLength: 80
+        action:
+          $ref: '#/components/schemas/ManageInputActionEnum'
+      required:
+      - action
+      - token
     Me:
       type: object
       properties:
@@ -2681,12 +3590,35 @@ components:
       - small_hidden
       - total
       - types
+    Member:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+      required:
+      - id
+      - name
     MineEnum:
       enum:
       - same
       - helped
       - strong
       type: string
+    Named:
+      type: object
+      properties:
+        slug:
+          type: string
+        name:
+          type: string
+        name_bn:
+          type: string
+      required:
+      - name
+      - name_bn
+      - slug
     NewCommentRequest:
       type: object
       properties:
@@ -3037,6 +3969,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Comment'
+    PaginatedDeskAlertList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskAlert'
     PaginatedDeskItemList:
       type: object
       required:
@@ -3148,6 +4103,27 @@ components:
       required:
       - about
       - url
+    PatchedDeskAlertRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
+        body:
+          type: string
+          minLength: 1
+          maxLength: 400
+        urgent:
+          type: boolean
+        scam_type:
+          type: string
+          minLength: 1
+          nullable: true
+        district:
+          type: string
+          minLength: 1
+          nullable: true
     PatchedDeskStoryRequest:
       type: object
       properties:
@@ -3202,6 +4178,17 @@ components:
           maxItems: 80
         approved:
           type: boolean
+    PatchedHomepageRequest:
+      type: object
+      properties:
+        notice:
+          type: string
+          description: A short line across the top of every page.
+          maxLength: 240
+        featured_story:
+          type: string
+          minLength: 1
+          nullable: true
     PatchedSourceRowRequest:
       type: object
       properties:
@@ -3290,6 +4277,37 @@ components:
       - name
       - name_bn
       - slug
+    PublicAlert:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+          maxLength: 120
+        body:
+          type: string
+          maxLength: 400
+        urgent:
+          type: boolean
+        scam_type:
+          allOf:
+          - $ref: '#/components/schemas/Named'
+          nullable: true
+        district:
+          allOf:
+          - $ref: '#/components/schemas/Named'
+          nullable: true
+        sent_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - body
+      - district
+      - id
+      - scam_type
+      - title
     PublicImage:
       type: object
       properties:
@@ -3303,6 +4321,46 @@ components:
       - height
       - url
       - width
+    Question:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          readOnly: true
+          description: The other person.
+        text:
+          type: string
+        level:
+          type: string
+          maxLength: 8
+        answer:
+          oneOf:
+          - $ref: '#/components/schemas/QuestionAnswerEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        note:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        answered_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - created_at
+      - id
+      - name
+      - text
+    QuestionAnswerEnum:
+      enum:
+      - fake
+      - genuine
+      - call
+      type: string
     Queue:
       type: object
       properties:
@@ -3451,6 +4509,24 @@ components:
       - images
       - reports
       - title
+    Quiz:
+      type: object
+      properties:
+        q:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        answer:
+          type: integer
+        why:
+          type: string
+      required:
+      - answer
+      - options
+      - q
+      - why
     QuotaRow:
       type: object
       properties:
@@ -3682,6 +4758,62 @@ components:
       - name
       - slug
       - summary
+    ScenarioLine:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          type: string
+          maxLength: 120
+        intro:
+          type: string
+          maxLength: 300
+        channel:
+          type: string
+          maxLength: 20
+      required:
+      - intro
+      - slug
+      - title
+    ScenarioPage:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          type: string
+          maxLength: 120
+        intro:
+          type: string
+          maxLength: 300
+        channel:
+          type: string
+          maxLength: 20
+        contact_name:
+          type: string
+          description: Fictional.
+          maxLength: 60
+        scam_type:
+          allOf:
+          - $ref: '#/components/schemas/Named'
+          nullable: true
+        steps:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/ChatStep'
+          readOnly: true
+      required:
+      - contact_name
+      - intro
+      - scam_type
+      - slug
+      - steps
+      - title
     SearchResults:
       type: object
       properties:
@@ -3801,6 +4933,11 @@ components:
             type: object
             additionalProperties:
               type: string
+        urgent:
+          allOf:
+          - $ref: '#/components/schemas/Urgent'
+          nullable: true
+          description: An urgent alert from the last two days.
         push_key:
           type: string
           description: Empty when web push is not connected.
@@ -3808,6 +4945,7 @@ components:
       - notice
       - push_key
       - theme
+      - urgent
     SourceRow:
       type: object
       properties:
@@ -4190,6 +5328,80 @@ components:
           description: The private tracking code. Shown once.
       required:
       - token
+    SubscribeInputRequest:
+      type: object
+      properties:
+        scam_types:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        districts:
+          type: array
+          items:
+            type: string
+            minLength: 1
+        keywords:
+          type: array
+          items:
+            type: string
+            minLength: 2
+            maxLength: 40
+          maxItems: 10
+        channel:
+          $ref: '#/components/schemas/ChannelEnum'
+        address:
+          type: string
+          minLength: 1
+          description: An email, the browser's push subscription as JSON, or the Expo
+            token.
+          maxLength: 2000
+        alerts:
+          type: boolean
+          default: true
+          description: 'False: only questions from family.'
+      required:
+      - address
+      - channel
+    Subscribed:
+      type: object
+      properties:
+        token:
+          type: string
+          description: 'Empty for email: the link is sent there.'
+        confirmed:
+          type: boolean
+      required:
+      - confirmed
+      - token
+    SubscriptionState:
+      type: object
+      properties:
+        channel:
+          type: string
+        confirmed:
+          type: boolean
+        stopped:
+          type: boolean
+          default: false
+        scam_types:
+          type: array
+          items:
+            type: string
+        districts:
+          type: array
+          items:
+            type: string
+        keywords:
+          type: array
+          items:
+            type: string
+      required:
+      - channel
+      - confirmed
+      - districts
+      - keywords
+      - scam_types
     ThingToDo:
       type: object
       properties:
@@ -4381,6 +5593,16 @@ components:
       - slug
       - stories
       - summary
+    Urgent:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+      required:
+      - id
+      - title
     WhereEnum:
       enum:
       - phone

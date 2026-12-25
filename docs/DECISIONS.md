@@ -53,3 +53,14 @@
 | 49 | Emergency pages have their own Bangla switch, in the address | It works without scripts, and whatever language the rest of the site uses. |
 | 50 | "Leave this page fast" appears on the blackmail path, with no referrer sent | The next site must not learn where the person was. |
 | 51 | PDF fonts are one joined file per weight | ReportLab could not mix our separate Latin and Bangla files in one line. |
+| 52 | Practice chats and lessons use invented companies ("Demo Wallet") and no number that can be dialled | A copied chat must not accuse anyone or lead to a real phone. |
+| 53 | A trick is named right after your reply, next to the message it was in | You learn from the choice you just made, not from a list at the end. |
+| 54 | Follow with nothing chosen means every alert; an urgent alert for the whole country goes to everyone | People expect the simple case to work. Filters should never hide a national warning. |
+| 55 | Email alerts need a click in the letter; one letter an hour per address; a confirmed address changes only through its own link | Nobody can sign up, flood or edit somebody else. |
+| 56 | Email carries urgent alerts at once and the rest once a week | Daily scam mail would be ignored within a month. |
+| 57 | Browser push goes only to the Google, Mozilla, Microsoft and Apple push services | The browser supplies the address. Without the list, our server could be sent anywhere, including inside its own network. |
+| 58 | Private links carry the code after the # | That part never reaches a server log or the next site. |
+| 59 | The person who wants help sends the guardian invitation; the other accepts; at most 3 guardians | Both say yes, and nobody can appoint themselves to watch a parent. |
+| 60 | Family notifications never show the message; questions are encrypted and deleted after 30 days | A locked phone may be lying on a table. |
+| 61 | A service worker keeps only the emergency page | That page matters most when there is no internet. Saving more would go stale. |
+| 62 | Colours are checked in the browser while editing and again on the server | The preview is quick, but the server decides. |

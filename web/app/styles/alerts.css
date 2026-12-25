@@ -1,0 +1,14 @@
+.alerts { display: grid; gap: 40px 64px; }
+.alerts article { border-top: 1px solid var(--line); padding: 18px 0; scroll-margin-top: 90px; }
+.alerts article:target { background: var(--mark); padding-inline: 14px; }
+.alerts article p { margin: 6px 0; }
+.alerts .follow h2, .alerts .recent h2 { margin-bottom: 18px; }
+.types { columns: 2 240px; margin-top: 14px; }
+.types .check { break-inside: avoid; }
+.by-mail { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; }
+summary { cursor: pointer; font-weight: 600; }
+@media (min-width: 960px) {
+  .alerts { grid-template-columns: minmax(0, 1fr) minmax(0, 460px); }
+  .alerts header { grid-column: 1 / -1; }
+  .alerts .follow { grid-column: 2; grid-row: 2; align-self: start; } .alerts .recent { grid-column: 1; grid-row: 2; }
+}

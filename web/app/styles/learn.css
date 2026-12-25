@@ -1,0 +1,66 @@
+/* Practice chats: an inbox, not a wall of cards */
+.inbox { list-style: none; padding: 0; margin: 34px 0 0; background: var(--sheet); border: 1px solid var(--line); }
+.inbox li { max-width: none; margin: 0; border-top: 1px solid var(--line); }
+.inbox li:first-child { border-top: 0; }
+.inbox a { display: grid; gap: 2px 26px; padding: 15px clamp(16px, 3vw, 26px); text-decoration: none; }
+.inbox a:hover { background: var(--wash); }
+.inbox a:hover strong { text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.inbox strong { font: 700 1.2rem/1.35 var(--display); font-stretch: 112%; }
+@media (min-width: 820px) { .inbox a { grid-template-columns: 130px minmax(0, 290px) minmax(0, 1fr); align-items: baseline; } }
+
+.lessons { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 0 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.lessons li { margin: 0; border-top: 1px solid var(--line); }
+.lessons a { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 14px 0; text-decoration: none; }
+.lessons b, .quiz legend b { font: 750 1.7rem/1 var(--display); color: var(--thread); }
+.lessons strong { display: block; font: 700 1.14rem/1.35 var(--display); }
+.lessons a:hover strong { text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+.poster { display: grid; gap: 30px 60px; align-items: center; }
+.poster > div > p { margin-top: 12px; }
+.poster img { width: min(100%, 330px); height: auto; aspect-ratio: 655 / 926; background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 14px 30px -18px color-mix(in srgb, var(--ink) 60%, transparent); justify-self: center; }
+.pick { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0 0 18px; }
+.pick legend { float: left; width: 100%; }
+.pick label { display: flex; gap: 8px; align-items: center; min-height: 40px; }
+.pick input { margin: 0; }
+.pause { display: grid; gap: 24px 60px; align-items: center; }
+.pause img { display: block; border: 1px solid var(--line); }
+.pause p { margin: 12px 0 18px; }
+@media (min-width: 820px) { .poster { grid-template-columns: 1fr 360px; } .pause { grid-template-columns: 460px 1fr; } }
+
+/* The chat: what they said, what you said, and the trick held up beside it */
+.phone { margin-top: 26px; max-width: 980px; }
+.who { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 10px; max-width: none; }
+.turns { list-style: none; padding: 0; margin: 0; }
+.turns li { display: grid; gap: 10px; max-width: none; margin: 0; padding: 18px 0; }
+.them, .me { max-width: 46ch; width: fit-content; }
+.them p { background: var(--sheet); border: 1px solid var(--line); border-radius: 3px 16px 16px 16px; padding: 10px 16px; margin: 0 0 6px; }
+.me { background: var(--ink); color: var(--sheet); border-radius: 16px 3px 16px 16px; padding: 10px 16px; margin: 0; justify-self: end; }
+.trick { padding-left: 18px; position: relative; line-height: 1.5; }
+.trick::before { content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 6px; background: repeating-linear-gradient(var(--thread) 0 13px, transparent 13px 19px); }
+.trick strong { display: block; color: var(--thread); font-family: var(--display); }
+.answer { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 18px; }
+.answer h2, .over h2 { font-size: 1.3rem; }
+.answer h2:focus, .over h2:focus { outline: none; }
+.answer .btn { justify-content: start; text-align: left; width: fit-content; background: var(--sheet); }
+.answer .btn:hover { background: var(--wash); }
+.over { border-top: 4px solid var(--clear); padding-top: 20px; margin-top: 8px; }
+.over[data-end="lost"] { border-color: var(--high); }
+.over h2 { font-size: 1.7rem; margin-bottom: 10px; }
+.used { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 22px; }
+.used li { margin: 0; border: 1.5px solid var(--thread); color: var(--thread); border-radius: 3px; padding: 2px 10px; font-weight: 600; }
+@media (min-width: 860px) {
+  .turns li, .answer, .over { grid-template-columns: minmax(0, 600px) 1fr; column-gap: 40px; }
+  .answer > *, .turns li > .them, .turns li > .me { grid-column: 1; }
+  .trick { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+}
+
+.lesson .read { font-size: 1.16rem; margin-top: 28px; }
+.quiz { padding: 20px 0; border-top: 1px solid var(--line); margin-top: 20px; }
+.quiz legend { font-weight: 600; font-size: 1.12rem; float: left; width: 100%; margin-bottom: 12px; display: grid; grid-template-columns: 34px 1fr; align-items: baseline; }
+.quiz legend b { font-size: 1.3rem; }
+.quiz .check { clear: both; margin: 0 0 4px 34px; padding: 8px 10px; }
+.quiz [data-mark="right"] { background: color-mix(in srgb, var(--clear) 14%, var(--paper)); }
+.quiz [data-mark="right"]::after { content: "✓"; margin-left: auto; font-weight: 700; }
+.quiz [data-mark="wrong"] { background: color-mix(in srgb, var(--high) 12%, var(--paper)); }
+.quiz [data-mark="wrong"]::after { content: "✕"; margin-left: auto; font-weight: 700; }
+.quiz [role="status"] { margin: 10px 0 0 34px; min-height: 1.6em; }

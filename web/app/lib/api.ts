@@ -6,8 +6,15 @@ export type { Schemas } from "@api";
 let csrf = "";
 export const setCsrf = (value: string) => { csrf = value; };
 
-/** For event handlers and queries in the browser. */
-export const api = createClient({ baseUrl: "", headers: () => (csrf ? { "X-CSRFToken": csrf } : {}) as Record<string, string> });
+let asking: Promise<void> | null = null;
+/** Django sets the CSRF cookie and returns the matching token. */
+export const askCsrf = () => (asking ??= fetch("/api/v1/auth/session/", { credentials: "same-origin" }).then((r) => r.json()).then((s) => setCsrf(s.csrf)).catch(() => {}).finally(() => { asking = null; }));
+
+/** For event handlers and queries in the browser. A write waits for the token, however early it is sent. */
+export const api = createClient({ baseUrl: "", headers: async (method): Promise<Record<string, string>> => {
+  if (method !== "get" && !csrf) await askCsrf();
+  return csrf ? { "X-CSRFToken": csrf } : {};
+} });
 
 /** For loaders on the server: talks to Django directly and passes on who the visitor is. */
 export function serverApi(request: Request) {

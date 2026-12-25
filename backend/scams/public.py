@@ -24,6 +24,7 @@ from core.api import Can, Pages
 from core.models import SiteSetting, audit
 from core.privacy import personal_kinds
 from core.text import extract, normalise
+from engage.models import Lesson, SimulatorScenario
 from stories.api import StoryCard, StoryDetail, public_stories
 from stories.models import AGE_GROUPS, Story
 
@@ -373,8 +374,13 @@ class SiteMapView(APIView):
 
     @extend_schema(responses=PageLink(many=True))
     def get(self, request):
-        pages = [{"path": p, "updated": None} for p in ("/", "/stories", "/library", "/latest", "/cases", "/numbers", "/learn", "/emergency", "/pages/about")]
+        def on(kind):
+            return {"lesson": Lesson, "chat": SimulatorScenario}[kind].objects.filter(published=True).values_list("slug", flat=True)
+        pages = [{"path": p, "updated": None} for p in (
+            "/", "/alerts", "/stories", "/library", "/latest", "/cases", "/numbers", "/learn", "/emergency", "/pages/about")]
         pages += [{"path": f"/library/{s}", "updated": None} for s in ScamType.objects.values_list("slug", flat=True)]
+        pages += [{"path": f"/learn/lesson/{s}", "updated": None} for s in on("lesson")]
+        pages += [{"path": f"/learn/chat/{s}", "updated": None} for s in on("chat")]
         pages += [{"path": f"/stories/{i}", "updated": d and d.date()} for i, d in
                   Story.objects.public().filter(is_sample=False).order_by("-published_at").values_list("public_id", "published_at")[:20000]]
         pages += [{"path": f"/cases/{c.public_id}", "updated": c.updated_at.date()} for c in public_cases()[:20000]]
