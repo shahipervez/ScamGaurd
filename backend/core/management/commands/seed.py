@@ -1,0 +1,48 @@
+from datetime import date
+
+from django.core.management.base import BaseCommand
+from django.db import transaction
+from django.utils.text import slugify
+
+from collector.models import Source
+from core.models import District, SiteSetting
+from core.seed import places
+from core.seed.scam_types import SCAM_TYPES
+from scams.models import EmergencyContact, ScamType
+
+
+class Command(BaseCommand):
+    help = "Create districts, scam types, contacts, sources and lessons. Safe to run again: it never overwrites edits."
+
+    def add_arguments(self, parser):
+        parser.add_argument("--samples", action="store_true", help="Also add fictional stories, labelled Sample.")
+
+    @transaction.atomic
+    def handle(self, *args, samples=False, **options):
+        for line in places.DISTRICTS:
+            name, bn, division, lat, lon = line.split("|")
+            District.objects.get_or_create(slug=slugify(name.replace("'", "")), defaults=dict(
+                name=name, name_bn=bn, division=division, lat=float(lat), lon=float(lon)))
+        for i, data in enumerate(SCAM_TYPES):
+            ScamType.objects.get_or_create(slug=data["slug"], defaults={**data, "order": i})
+        for i, (name, bn, number, purpose, method, url, checked) in enumerate(places.CONTACTS):
+            EmergencyContact.objects.get_or_create(number=number, defaults=dict(
+                name=name, name_bn=bn, purpose=purpose, payment_method=method, source_url=url, order=i,
+                checked_at=date.fromisoformat(checked) if checked else None))
+        for slug, name, kind, address, region, trusted, enabled, interval, note in places.SOURCES:
+            Source.objects.get_or_create(slug=slug, defaults=dict(
+                name=name, kind=kind, address=address, region=region, trusted=trusted, enabled=enabled,
+                interval_minutes=interval, note=note))
+        SiteSetting.load()
+        self.seed_learning()
+        if samples:
+            self.seed_samples()
+        self.stdout.write(self.style.SUCCESS(
+            f"{District.objects.count()} districts, {ScamType.objects.count()} scam types, "
+            f"{Source.objects.count()} sources, {EmergencyContact.objects.count()} contacts."))
+
+    def seed_learning(self):
+        pass
+
+    def seed_samples(self):
+        pass

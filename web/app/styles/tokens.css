@@ -1,0 +1,26 @@
+/* Paper by day, UV lamp by night. Every text colour passes 4.5:1 on --paper and --sheet (tests/test_text.py). */
+:root {
+  --paper: #E6EFEA; --sheet: #F7FAF8; --ink: #17324D; --violet: #5B3F8C; --thread: #B0246B;
+  --high: #A3201B; --careful: #7A4B00; --clear: #1F5E46;
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 22%, var(--paper));
+  --control: color-mix(in srgb, var(--ink) 62%, var(--sheet)); /* form borders need 3:1 */
+  --wash: color-mix(in srgb, var(--ink) 6%, var(--sheet));
+  --mark: color-mix(in srgb, var(--thread) 20%, transparent);
+  --beam: #fff7c9;
+  --beam-blend: multiply;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --paper: #1C1446; --sheet: #2A2060; --ink: #E9E6FA; --violet: #F6E27A; --thread: #FF9CCB;
+  --high: #FFA79C; --careful: #F6E27A; --clear: #8DF5B5;
+  --mark: color-mix(in srgb, #8DF5B5 20%, transparent);
+  --beam: #6a54ff; --beam-blend: screen;
+  color-scheme: dark;
+}
+:root {
+  --display: "Anek Latin", "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+  --body: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --page: 1140px;
+  --gutter: clamp(16px, 4vw, 32px);
+}

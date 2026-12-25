@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+.react-router/
+.expo/
+backend/media/
+backend/private_media/
+backend/staticfiles/
+*.log
+.DS_Store
+.lighthouse/

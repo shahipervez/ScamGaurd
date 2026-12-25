@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest>=8
+pytest-django>=4.11
+pytest-xdist>=3.6
+fakeredis[lua]>=2.30
+pip-audit>=2.9
+ruff>=0.12
