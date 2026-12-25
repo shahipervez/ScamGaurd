@@ -11,7 +11,8 @@ cd backend && pytest -q -n 4
 cd backend && python manage.py spectacular --file ../packages/api-client/openapi.yaml
 cd packages/api-client && npm run generate
 cd web && npm run dev | build | start | typecheck | test
-cd mobile && npx expo start
+cd mobile && npx expo start | npm run typecheck | npm test
+cd mobile && npm run emergency                     # after changing emergency steps; needs the API
 ```
 
 ## Conventions

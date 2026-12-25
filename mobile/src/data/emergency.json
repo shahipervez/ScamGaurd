@@ -1,0 +1,491 @@
+{
+ "choices": [
+  {
+   "slug": "bkash",
+   "label": "bKash",
+   "label_bn": "বিকাশ",
+   "payment_method": "bkash",
+   "steps": [
+    "wallet",
+    "secure",
+    "sim",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "nagad",
+   "label": "Nagad",
+   "label_bn": "নগদ",
+   "payment_method": "nagad",
+   "steps": [
+    "wallet",
+    "secure",
+    "sim",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "rocket",
+   "label": "Rocket",
+   "label_bn": "রকেট",
+   "payment_method": "rocket",
+   "steps": [
+    "wallet",
+    "secure",
+    "sim",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "bank",
+   "label": "Bank transfer",
+   "label_bn": "ব্যাংক ট্রান্সফার",
+   "payment_method": "bank",
+   "steps": [
+    "bank",
+    "secure",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "card",
+   "label": "Card",
+   "label_bn": "কার্ড",
+   "payment_method": "card",
+   "steps": [
+    "card",
+    "secure",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "cash",
+   "label": "Cash",
+   "label_bn": "নগদ টাকা হাতে",
+   "payment_method": "cash",
+   "steps": [
+    "cash",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "crypto",
+   "label": "Crypto",
+   "label_bn": "ক্রিপ্টো",
+   "payment_method": "crypto",
+   "steps": [
+    "crypto",
+    "secure",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "code",
+   "label": "I gave a code or PIN",
+   "label_bn": "কোড বা পিন দিয়েছি",
+   "payment_method": "",
+   "steps": [
+    "wallet",
+    "secure",
+    "sim",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "app",
+   "label": "I installed an app or opened a link",
+   "label_bn": "অ্যাপ ইনস্টল করেছি বা লিংকে ঢুকেছি",
+   "payment_method": "",
+   "steps": [
+    "app",
+    "secure",
+    "sim",
+    "save",
+    "police",
+    "later"
+   ]
+  },
+  {
+   "slug": "threat",
+   "label": "Someone is threatening me",
+   "label_bn": "কেউ হুমকি দিচ্ছে",
+   "payment_method": "threat",
+   "steps": [
+    "stop-pay",
+    "save",
+    "secure",
+    "police",
+    "later"
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "slug": "wallet",
+   "group": "provider",
+   "title": "Call your wallet company now",
+   "title_bn": "এখনই ওয়ালেট কোম্পানিতে ফোন করুন",
+   "do": [
+    {
+     "text": "Dial this number yourself. Do not use a number from an SMS or a Facebook page.",
+     "text_bn": "এই নম্বরে নিজে ডায়াল করুন। এসএমএস বা ফেসবুক পেজের নম্বরে ফোন করবেন না।"
+    },
+    {
+     "text": "Ask them to stop the money. If it has not been taken out yet, they may be able to hold it.",
+     "text_bn": "টাকাটা আটকাতে বলুন। টাকা এখনো তোলা না হলে তারা হয়তো আটকাতে পারবে।"
+    },
+    {
+     "text": "Ask for a complaint number and write it down.",
+     "text_bn": "একটি অভিযোগ নম্বর চেয়ে নিন এবং লিখে রাখুন।"
+    }
+   ],
+   "say": {
+    "text": "I was tricked. I sent [amount] taka from this number at [time]. The transaction ID is [ID]. Please stop the money and give me a complaint number.",
+    "text_bn": "আমি প্রতারিত হয়েছি। এই নম্বর থেকে [সময়]-এ [টাকার পরিমাণ] টাকা পাঠিয়েছি। ট্রানজেকশন আইডি [আইডি]। টাকাটা আটকান এবং আমাকে একটি অভিযোগ নম্বর দিন।"
+   }
+  },
+  {
+   "slug": "bank",
+   "group": "provider",
+   "title": "Call your bank now",
+   "title_bn": "এখনই ব্যাংকে ফোন করুন",
+   "do": [
+    {
+     "text": "Use the number on the back of your card, or on the bank's own website.",
+     "text_bn": "কার্ডের পেছনের নম্বর বা ব্যাংকের নিজের ওয়েবসাইটের নম্বর ব্যবহার করুন।"
+    },
+    {
+     "text": "Ask them to stop the transfer and to tell the bank that received it.",
+     "text_bn": "ট্রান্সফার আটকাতে এবং যে ব্যাংকে টাকা গেছে তাদের জানাতে বলুন।"
+    },
+    {
+     "text": "Ask for a complaint number and write it down.",
+     "text_bn": "একটি অভিযোগ নম্বর চেয়ে নিন এবং লিখে রাখুন।"
+    }
+   ],
+   "say": {
+    "text": "I was tricked. I sent [amount] taka from this number at [time]. The transaction ID is [ID]. Please stop the money and give me a complaint number.",
+    "text_bn": "আমি প্রতারিত হয়েছি। এই নম্বর থেকে [সময়]-এ [টাকার পরিমাণ] টাকা পাঠিয়েছি। ট্রানজেকশন আইডি [আইডি]। টাকাটা আটকান এবং আমাকে একটি অভিযোগ নম্বর দিন।"
+   }
+  },
+  {
+   "slug": "card",
+   "group": "provider",
+   "title": "Block your card now",
+   "title_bn": "এখনই কার্ড বন্ধ করুন",
+   "do": [
+    {
+     "text": "Call the number on the back of the card and ask them to block it.",
+     "text_bn": "কার্ডের পেছনের নম্বরে ফোন করে কার্ড বন্ধ করতে বলুন।"
+    },
+    {
+     "text": "If your bank app can lock the card, lock it while you wait.",
+     "text_bn": "ব্যাংকের অ্যাপে কার্ড লক করা গেলে অপেক্ষার সময় লক করুন।"
+    },
+    {
+     "text": "Say which payments were not yours, and ask how to dispute them.",
+     "text_bn": "কোন লেনদেন আপনার নয় তা বলুন এবং আপত্তি জানানোর নিয়ম জেনে নিন।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "cash",
+   "group": "none",
+   "title": "Write down what you saw",
+   "title_bn": "যা দেখেছেন লিখে ফেলুন",
+   "do": [
+    {
+     "text": "Go somewhere safe first. Do not follow them.",
+     "text_bn": "আগে নিরাপদ জায়গায় যান। তাদের পিছু নেবেন না।"
+    },
+    {
+     "text": "Write the place, the time, what they looked like, and any vehicle number, while you remember.",
+     "text_bn": "মনে থাকতে থাকতে জায়গা, সময়, তাদের চেহারা ও গাড়ির নম্বর লিখে রাখুন।"
+    },
+    {
+     "text": "Ask nearby shops to keep their camera recording.",
+     "text_bn": "আশপাশের দোকানকে ক্যামেরার রেকর্ডিং রেখে দিতে বলুন।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "crypto",
+   "group": "none",
+   "title": "Tell the exchange now",
+   "title_bn": "এখনই এক্সচেঞ্জকে জানান",
+   "do": [
+    {
+     "text": "If you paid from an exchange, open its own app and report the payment to support.",
+     "text_bn": "এক্সচেঞ্জ থেকে টাকা দিলে তাদের নিজের অ্যাপে গিয়ে সাপোর্টে জানান।"
+    },
+    {
+     "text": "Save the wallet address and the transaction hash.",
+     "text_bn": "ওয়ালেট ঠিকানা ও ট্রানজেকশন হ্যাশ সেভ করুন।"
+    },
+    {
+     "text": "Crypto payments usually cannot be reversed. Anyone who promises to get it back for a fee is a second scam.",
+     "text_bn": "ক্রিপ্টো লেনদেন সাধারণত ফেরানো যায় না। ফি নিয়ে ফেরত আনার কথা যে বলে, সে আরেকজন প্রতারক।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "stop-pay",
+   "group": "danger",
+   "title": "Do not pay them",
+   "title_bn": "তাদের টাকা দেবেন না",
+   "do": [
+    {
+     "text": "Paying usually brings a second demand. Stop answering, but do not delete the chat.",
+     "text_bn": "টাকা দিলে সাধারণত আবার চায়। উত্তর দেওয়া বন্ধ করুন, তবে চ্যাট মুছবেন না।"
+    },
+    {
+     "text": "It is not your fault. Tell one person you trust today.",
+     "text_bn": "এটা আপনার দোষ নয়। আজই বিশ্বাস করেন এমন একজনকে বলুন।"
+    },
+    {
+     "text": "If someone may hurt you, or you may hurt yourself, call 999.",
+     "text_bn": "কেউ আপনার ক্ষতি করতে পারে বা আপনি নিজের ক্ষতি করতে পারেন মনে হলে ৯৯৯-এ ফোন করুন।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "app",
+   "group": "provider",
+   "title": "Cut the phone off",
+   "title_bn": "ফোনের সংযোগ কেটে দিন",
+   "do": [
+    {
+     "text": "Turn off mobile data and Wi-Fi so the app cannot send anything more.",
+     "text_bn": "মোবাইল ডেটা ও ওয়াই-ফাই বন্ধ করুন, যাতে অ্যাপটি আর কিছু পাঠাতে না পারে।"
+    },
+    {
+     "text": "Take a picture of the app's name, then remove the app.",
+     "text_bn": "অ্যাপের নামের ছবি তুলে রাখুন, তারপর অ্যাপটি মুছে ফেলুন।"
+    },
+    {
+     "text": "From another phone, call your bank and wallet company and ask them to watch your account.",
+     "text_bn": "অন্য ফোন থেকে ব্যাংক ও ওয়ালেট কোম্পানিকে ফোন করে অ্যাকাউন্টে নজর রাখতে বলুন।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "secure",
+   "group": "none",
+   "title": "Change your PIN and passwords",
+   "title_bn": "পিন ও পাসওয়ার্ড বদলান",
+   "do": [
+    {
+     "text": "Change your wallet PIN first, then your email, then Facebook and WhatsApp.",
+     "text_bn": "আগে ওয়ালেটের পিন, তারপর ইমেইল, তারপর ফেসবুক ও হোয়াটসঅ্যাপের পাসওয়ার্ড বদলান।"
+    },
+    {
+     "text": "Turn on two-step login where you can.",
+     "text_bn": "যেখানে সম্ভব টু-স্টেপ লগইন চালু করুন।"
+    },
+    {
+     "text": "Do not share any new code, even with someone who says they are helping.",
+     "text_bn": "নতুন কোনো কোড কাউকে দেবেন না, সাহায্য করছে বললেও না।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "sim",
+   "group": "none",
+   "title": "Check your SIM",
+   "title_bn": "সিম ঠিক আছে কি না দেখুন",
+   "do": [
+    {
+     "text": "If your phone suddenly has no network, someone may have copied your SIM. Go to your operator's shop with your ID.",
+     "text_bn": "হঠাৎ নেটওয়ার্ক চলে গেলে কেউ হয়তো আপনার সিম তুলে নিয়েছে। পরিচয়পত্র নিয়ে অপারেটরের দোকানে যান।"
+    },
+    {
+     "text": "Remove call forwarding: dial ##002# and press call.",
+     "text_bn": "কল ফরওয়ার্ডিং বন্ধ করুন: ##002# লিখে কল চাপুন।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "save",
+   "group": "none",
+   "title": "Save the proof",
+   "title_bn": "প্রমাণ রেখে দিন",
+   "do": [
+    {
+     "text": "Take screenshots of the messages, their number or page, and the payment SMS.",
+     "text_bn": "মেসেজ, তাদের নম্বর বা পেজ এবং টাকা পাঠানোর এসএমএসের স্ক্রিনশট নিন।"
+    },
+    {
+     "text": "Copy the link of the page or profile. Names can be changed later, links are harder to change.",
+     "text_bn": "পেজ বা প্রোফাইলের লিংক কপি করুন। নাম পরে বদলানো যায়, লিংক বদলানো কঠিন।"
+    },
+    {
+     "text": "Do not delete the chat, and do not warn them.",
+     "text_bn": "চ্যাট মুছবেন না এবং তাদের কিছু জানাবেন না।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "police",
+   "group": "police",
+   "title": "Tell the police",
+   "title_bn": "পুলিশকে জানান",
+   "do": [
+    {
+     "text": "File a general diary (GD) at your police station. You can also ask the cyber police.",
+     "text_bn": "আপনার থানায় সাধারণ ডায়েরি (জিডি) করুন। সাইবার পুলিশের কাছেও যেতে পারেন।"
+    },
+    {
+     "text": "Take your proof and your ID. We can help you write the GD below.",
+     "text_bn": "প্রমাণ ও পরিচয়পত্র সঙ্গে নিন। জিডি লিখতে আমরা নিচে সাহায্য করি।"
+    },
+    {
+     "text": "Keep the GD number. Your bank or wallet company may ask for it.",
+     "text_bn": "জিডি নম্বর রেখে দিন। ব্যাংক বা ওয়ালেট কোম্পানি এটি চাইতে পারে।"
+    }
+   ],
+   "say": null
+  },
+  {
+   "slug": "later",
+   "group": "regulator",
+   "title": "In the next days",
+   "title_bn": "পরের কয়েক দিন",
+   "do": [
+    {
+     "text": "If the bank or wallet company does not help, complain to Bangladesh Bank with your complaint number.",
+     "text_bn": "ব্যাংক বা ওয়ালেট কোম্পানি সাহায্য না করলে অভিযোগ নম্বর দিয়ে বাংলাদেশ ব্যাংকে জানান।"
+    },
+    {
+     "text": "Someone may offer to get your money back for a fee. That is the same scam again.",
+     "text_bn": "কেউ ফি নিয়ে টাকা ফেরত আনার কথা বলতে পারে। সেটা একই প্রতারণা, আবার।"
+    }
+   ],
+   "say": null
+  }
+ ],
+ "contacts": [
+  {
+   "name": "National emergency line",
+   "name_bn": "জাতীয় জরুরি সেবা",
+   "number": "999",
+   "group": "danger",
+   "purpose": "Police, fire and ambulance. Call if you are in danger now.",
+   "purpose_bn": "পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স। এখনই বিপদে থাকলে ফোন করুন।",
+   "payment_method": "",
+   "source_url": "https://fireservice.gov.bd/",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "bKash",
+   "name_bn": "বিকাশ",
+   "number": "16247",
+   "group": "provider",
+   "purpose": "Ask them to stop the payment and secure your account.",
+   "purpose_bn": "টাকা আটকাতে এবং অ্যাকাউন্ট সুরক্ষিত করতে বলুন।",
+   "payment_method": "bkash",
+   "source_url": "https://www.bkash.com/en/customer-service/contact-us",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Nagad",
+   "name_bn": "নগদ",
+   "number": "16167",
+   "group": "provider",
+   "purpose": "Ask them to stop the payment and secure your account.",
+   "purpose_bn": "টাকা আটকাতে এবং অ্যাকাউন্ট সুরক্ষিত করতে বলুন।",
+   "payment_method": "nagad",
+   "source_url": "https://nagad.com.bd/en/contact/",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Rocket",
+   "name_bn": "রকেট",
+   "number": "16216",
+   "group": "provider",
+   "purpose": "Ask them to stop the payment and secure your account.",
+   "purpose_bn": "টাকা আটকাতে এবং অ্যাকাউন্ট সুরক্ষিত করতে বলুন।",
+   "payment_method": "rocket",
+   "source_url": "https://www.dutchbanglabank.com/electronic-banking/debit-cards.html",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "Bangladesh Bank",
+   "name_bn": "বাংলাদেশ ব্যাংক",
+   "number": "16236",
+   "group": "regulator",
+   "purpose": "Complain about a bank or mobile wallet that did not help you.",
+   "purpose_bn": "ব্যাংক বা মোবাইল ওয়ালেট সাহায্য না করলে অভিযোগ করুন।",
+   "payment_method": "",
+   "source_url": "https://www.bb.org.bd/en/index.php",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "CID Cyber Police Centre",
+   "name_bn": "সিআইডি সাইবার পুলিশ সেন্টার",
+   "number": "01320010148",
+   "group": "police",
+   "purpose": "Report online and mobile banking fraud.",
+   "purpose_bn": "অনলাইন ও মোবাইল ব্যাংকিং প্রতারণার অভিযোগ জানান।",
+   "payment_method": "",
+   "source_url": "https://dss.barisal.gov.bd/pages/news/6a4a2e8cdfa702faca0d0010",
+   "checked": "2026-12-25"
+  },
+  {
+   "name": "CID Cyber Police Centre (second line)",
+   "name_bn": "সিআইডি সাইবার পুলিশ সেন্টার (দ্বিতীয় নম্বর)",
+   "number": "01320010146",
+   "group": "police",
+   "purpose": "Report online and mobile banking fraud.",
+   "purpose_bn": "অনলাইন ও মোবাইল ব্যাংকিং প্রতারণার অভিযোগ জানান।",
+   "payment_method": "",
+   "source_url": "",
+   "checked": null
+  },
+  {
+   "name": "CID Cyber Police Centre (third line)",
+   "name_bn": "সিআইডি সাইবার পুলিশ সেন্টার (তৃতীয় নম্বর)",
+   "number": "01320010147",
+   "group": "police",
+   "purpose": "Report online and mobile banking fraud.",
+   "purpose_bn": "অনলাইন ও মোবাইল ব্যাংকিং প্রতারণার অভিযোগ জানান।",
+   "payment_method": "",
+   "source_url": "",
+   "checked": null
+  },
+  {
+   "name": "Police Cyber Support for Women",
+   "name_bn": "পুলিশ সাইবার সাপোর্ট ফর উইমেন",
+   "number": "01320000888",
+   "group": "women",
+   "purpose": "Harassment, fake profiles and blackmail against women. Staffed by women.",
+   "purpose_bn": "নারীদের হয়রানি, ভুয়া প্রোফাইল ও ব্ল্যাকমেইলের অভিযোগ। নারী পুলিশ সদস্যরা কথা বলেন।",
+   "payment_method": "",
+   "source_url": "https://police.portal.gov.bd/pages/static-pages/6922df86933eb65569e228c0",
+   "checked": "2026-12-25"
+  }
+ ]
+}

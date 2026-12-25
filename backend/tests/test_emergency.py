@@ -1,5 +1,6 @@
 import io
 import json
+from pathlib import Path
 
 import pypdfium2
 import pytest
@@ -36,6 +37,12 @@ def test_every_way_of_paying_has_ordered_steps_in_both_languages(api, seeded):
         if c["payment_method"] in ("bkash", "nagad", "rocket"):
             assert [k["number"] for k in d["contacts"] if k["payment_method"] == c["payment_method"]]
     assert all(s["title_bn"] and all(x["text_bn"] for x in s["do"]) for s in d["steps"])
+
+
+def test_the_phone_app_carries_the_same_steps_and_numbers(api, seeded):
+    # If this fails after a change to the steps: cd mobile && npm run emergency
+    kept = json.loads((Path(__file__).parents[2] / "mobile/src/data/emergency.json").read_text("utf8"))
+    assert kept == json.loads(api.get("/api/v1/emergency/").content)
 
 
 def test_contacts_say_when_they_were_checked(api, seeded):

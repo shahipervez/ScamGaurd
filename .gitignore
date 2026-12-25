@@ -15,3 +15,11 @@ backend/staticfiles/
 *.log
 .DS_Store
 .lighthouse/
+mobile/android/
+mobile/ios/
+mobile/expo-env.d.ts
+*.jks
+*.p8
+*.p12
+*.keystore
+google-services.json

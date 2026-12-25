@@ -64,3 +64,10 @@
 | 60 | Family notifications never show the message; questions are encrypted and deleted after 30 days | A locked phone may be lying on a table. |
 | 61 | A service worker keeps only the emergency page | That page matters most when there is no internet. Saving more would go stale. |
 | 62 | Colours are checked in the browser while editing and again on the server | The preview is quick, but the server decides. |
+| 63 | The app reads shared items itself and never uses Expo's `useIncomingShare()` | That helper opens the shared link from the victim's phone, which tells the scammer someone clicked. Our server checks it instead. |
+| 64 | Emergency steps are built into the app, and a test compares them with the server's | They must open with no internet, even on the first run, and must not go out of date unnoticed. |
+| 65 | A shared screenshot is copied to a new JPEG before it is sent | This drops the location and camera details stored inside the picture. |
+| 66 | The QR reader shows what a code says and never opens it. It checks the checksum of payment codes | A sticker placed over a shop's code is a known trick. The person should see the name first. |
+| 67 | The app has no comment or story form; it opens the site for those | Evidence redaction and tracking codes already work there. Two copies would drift apart. |
+| 68 | The app blocks SMS, call log, contacts, location, storage and advertising ID permissions by name | A library could add one later. The build then removes it. |
+| 69 | The app keeps emergency progress for one day, but never for "Someone is threatening me" | The first step is a call, and a phone with little memory may close the app. The threatening person may also use the phone. |
