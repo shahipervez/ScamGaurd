@@ -323,6 +323,75 @@ paths:
               schema:
                 $ref: '#/components/schemas/DeskEvidence'
           description: ''
+  /api/v1/desk/items/:
+    get:
+      operationId: v1_desk_items_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - held
+          - published
+          - rejected
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedDeskItemList'
+          description: ''
+  /api/v1/desk/items/{public_id}/decide/:
+    post:
+      operationId: v1_desk_items_decide_create
+      parameters:
+      - in: path
+        name: public_id
+        schema:
+          type: string
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecideItemRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DecideItemRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DecideItemRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeskItem'
+          description: ''
   /api/v1/desk/queue/:
     get:
       operationId: v1_desk_queue_retrieve
@@ -370,6 +439,100 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/DeskReport'
+          description: ''
+  /api/v1/desk/sources/:
+    get:
+      operationId: v1_desk_sources_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourcesPage'
+          description: ''
+    post:
+      operationId: v1_desk_sources_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceRowRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SourceRowRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SourceRowRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceRow'
+          description: ''
+  /api/v1/desk/sources/{id}/:
+    patch:
+      operationId: v1_desk_sources_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSourceRowRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSourceRowRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSourceRowRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceRow'
+          description: ''
+  /api/v1/desk/sources/{id}/run/:
+    post:
+      operationId: v1_desk_sources_run_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '202':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceRow'
           description: ''
   /api/v1/desk/stories/{public_id}/:
     get:
@@ -526,6 +689,84 @@ paths:
                 items:
                   $ref: '#/components/schemas/District'
           description: ''
+  /api/v1/latest/:
+    get:
+      operationId: v1_latest_list
+      parameters:
+      - in: query
+        name: district
+        schema:
+          type: string
+      - in: query
+        name: kind
+        schema:
+          type: string
+          enum:
+          - news
+          - post
+          - video
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Number of results to return per page.
+        schema:
+          type: integer
+      - in: query
+        name: region
+        schema:
+          type: string
+          enum:
+          - bd
+          - world
+      - in: query
+        name: type
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLatestItemList'
+          description: ''
+  /api/v1/latest/links/:
+    post:
+      operationId: v1_latest_links_create
+      description: A public post someone found. Always read by a moderator. We store
+        the link and one line, never the post.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PastedLinkRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PastedLinkRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PastedLinkRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '202':
+          description: No response body
   /api/v1/scam-types/:
     get:
       operationId: v1_scam_types_list
@@ -942,6 +1183,28 @@ components:
       - in_person
       - other
       type: string
+    Coverage:
+      type: object
+      properties:
+        id:
+          type: string
+        source:
+          type: string
+        title:
+          type: string
+          maxLength: 400
+        url:
+          type: string
+          format: uri
+          maxLength: 800
+        language:
+          type: string
+          maxLength: 8
+      required:
+      - id
+      - source
+      - title
+      - url
     CredentialsRequest:
       type: object
       properties:
@@ -963,6 +1226,35 @@ components:
           type: boolean
       required:
       - approve
+    DecideItemActionEnum:
+      enum:
+      - publish
+      - reject
+      type: string
+    DecideItemRequest:
+      type: object
+      properties:
+        action:
+          $ref: '#/components/schemas/DecideItemActionEnum'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        scam_type:
+          type: string
+          minLength: 1
+          nullable: true
+        district:
+          type: string
+          minLength: 1
+          nullable: true
+        legal_status:
+          $ref: '#/components/schemas/LegalStatusEnum'
+        no_name:
+          type: boolean
+          description: The moderator read the title and it names nobody.
+      required:
+      - action
     DecideStoryActionEnum:
       enum:
       - review
@@ -1050,6 +1342,65 @@ components:
       required:
       - height
       - width
+    DeskItem:
+      type: object
+      properties:
+        id:
+          type: string
+        kind:
+          $ref: '#/components/schemas/KindA33Enum'
+        title:
+          type: string
+          maxLength: 400
+        summary:
+          type: string
+          description: Our own words. Never the article text.
+          maxLength: 400
+        url:
+          type: string
+          format: uri
+          maxLength: 800
+        source:
+          type: string
+        language:
+          type: string
+          maxLength: 8
+        relevance:
+          type: number
+          format: double
+        flags:
+          type: array
+          items:
+            type: string
+        scam_type:
+          type: string
+          default: ''
+        district:
+          type: string
+          default: ''
+        status:
+          $ref: '#/components/schemas/DeskItemStatusEnum'
+        names_person:
+          type: boolean
+          readOnly: true
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - flags
+      - id
+      - kind
+      - names_person
+      - source
+      - title
+      - url
+    DeskItemStatusEnum:
+      enum:
+      - published
+      - held
+      - rejected
+      type: string
     DeskReport:
       type: object
       properties:
@@ -1375,6 +1726,91 @@ components:
       - helped
       - strong
       type: string
+    KindA33Enum:
+      enum:
+      - news
+      - video
+      - post
+      type: string
+    LatestItem:
+      type: object
+      properties:
+        id:
+          type: string
+        kind:
+          $ref: '#/components/schemas/KindA33Enum'
+        title:
+          type: string
+          maxLength: 400
+        summary:
+          type: string
+          description: Our own words. Never the article text.
+          maxLength: 400
+        url:
+          type: string
+          format: uri
+          maxLength: 800
+        source:
+          type: string
+          readOnly: true
+        video:
+          type: string
+          description: YouTube video ID, for the official player.
+        thumbnail_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 800
+          - type: string
+            maxLength: 0
+        language:
+          type: string
+          maxLength: 8
+        published_at:
+          type: string
+          format: date-time
+          nullable: true
+        scam_type:
+          allOf:
+          - $ref: '#/components/schemas/TypeName'
+          nullable: true
+        district:
+          allOf:
+          - $ref: '#/components/schemas/PlaceName'
+          nullable: true
+        case:
+          type: string
+          nullable: true
+        legal_status:
+          type: string
+          default: none
+        legal_source:
+          type: string
+          default: ''
+        also:
+          type: array
+          items:
+            $ref: '#/components/schemas/Coverage'
+          readOnly: true
+          description: The same event in other outlets.
+      required:
+      - also
+      - district
+      - id
+      - kind
+      - scam_type
+      - source
+      - title
+      - url
+      - video
+    LegalStatusEnum:
+      enum:
+      - none
+      - alleged
+      - arrested
+      - charged
+      - convicted
+      type: string
     LevelEnum:
       enum:
       - high
@@ -1635,6 +2071,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Comment'
+    PaginatedDeskItemList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeskItem'
+    PaginatedLatestItemList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LatestItem'
     PaginatedStoryCardList:
       type: object
       required:
@@ -1658,6 +2140,25 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/StoryCard'
+    PastedLinkRequest:
+      type: object
+      properties:
+        url:
+          type: string
+          format: uri
+          minLength: 1
+          maxLength: 800
+        about:
+          type: string
+          minLength: 8
+          description: One line in the sender's own words. A moderator rewrites it.
+          maxLength: 160
+        website:
+          type: string
+          description: Leave empty.
+      required:
+      - about
+      - url
     PatchedDeskStoryRequest:
       type: object
       properties:
@@ -1704,6 +2205,43 @@ components:
           maxItems: 80
         approved:
           type: boolean
+    PatchedSourceRowRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        kind:
+          $ref: '#/components/schemas/SourceRowKindEnum'
+        address:
+          type: string
+          description: Feed URL, channel handle, or search words.
+          maxLength: 500
+        region:
+          $ref: '#/components/schemas/RegionEnum'
+        trusted:
+          type: boolean
+          description: High-relevance items with no personal details publish themselves.
+        enabled:
+          type: boolean
+        interval_minutes:
+          type: integer
+          maximum: 10080
+          minimum: 15
+        daily_limit:
+          type: integer
+          maximum: 96
+          minimum: 1
+          description: Most runs allowed per day.
+        note:
+          type: string
+          maxLength: 300
     PaymentMethod78cEnum:
       enum:
       - bkash
@@ -1716,6 +2254,23 @@ components:
       - other
       - none
       type: string
+    PlaceName:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 40
+        name_bn:
+          type: string
+          maxLength: 40
+      required:
+      - name
+      - name_bn
+      - slug
     PublicImage:
       type: object
       properties:
@@ -1877,6 +2432,19 @@ components:
       - images
       - reports
       - title
+    QuotaRow:
+      type: object
+      properties:
+        service:
+          type: string
+        used:
+          type: integer
+        limit:
+          type: integer
+      required:
+      - limit
+      - service
+      - used
     ReactInputRequest:
       type: object
       properties:
@@ -1927,6 +2495,11 @@ components:
       - spans
       - title
       - why
+    RegionEnum:
+      enum:
+      - bd
+      - world
+      type: string
     RegisterRequest:
       type: object
       properties:
@@ -2011,6 +2584,56 @@ components:
       - moderator
       - admin
       type: string
+    RunRow:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        started_at:
+          type: string
+          format: date-time
+          readOnly: true
+        finished_at:
+          type: string
+          format: date-time
+          nullable: true
+        status:
+          $ref: '#/components/schemas/RunRowStatusEnum'
+        fetched:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        published:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        held:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        duplicates:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        irrelevant:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        message:
+          type: string
+          maxLength: 500
+      required:
+      - id
+      - started_at
+    RunRowStatusEnum:
+      enum:
+      - running
+      - ok
+      - failed
+      - not_connected
+      - quota
+      type: string
     ScamTypeBrief:
       type: object
       properties:
@@ -2034,6 +2657,23 @@ components:
       - name
       - slug
       - summary
+    ServiceRow:
+      type: object
+      properties:
+        name:
+          type: string
+        connected:
+          type: boolean
+        setting:
+          type: string
+        without:
+          type: string
+          description: What still works without it.
+      required:
+      - connected
+      - name
+      - setting
+      - without
     Session:
       type: object
       properties:
@@ -2111,6 +2751,150 @@ components:
       - notice
       - push_key
       - theme
+    SourceRow:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        kind:
+          $ref: '#/components/schemas/SourceRowKindEnum'
+        address:
+          type: string
+          description: Feed URL, channel handle, or search words.
+          maxLength: 500
+        region:
+          $ref: '#/components/schemas/RegionEnum'
+        trusted:
+          type: boolean
+          description: High-relevance items with no personal details publish themselves.
+        enabled:
+          type: boolean
+        interval_minutes:
+          type: integer
+          maximum: 10080
+          minimum: 15
+        daily_limit:
+          type: integer
+          maximum: 96
+          minimum: 1
+          description: Most runs allowed per day.
+        note:
+          type: string
+          maxLength: 300
+        last_run_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        last_ok_at:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+        failures:
+          type: integer
+          readOnly: true
+          description: In a row.
+        health:
+          type: string
+          readOnly: true
+        items:
+          type: integer
+          readOnly: true
+        runs:
+          type: array
+          items:
+            $ref: '#/components/schemas/RunRow'
+          readOnly: true
+      required:
+      - failures
+      - health
+      - id
+      - items
+      - kind
+      - last_ok_at
+      - last_run_at
+      - name
+      - runs
+      - slug
+    SourceRowKindEnum:
+      enum:
+      - rss
+      - news_sitemap
+      - gdelt
+      - youtube_channel
+      - youtube_search
+      - facebook_page
+      - manual
+      type: string
+    SourceRowRequest:
+      type: object
+      properties:
+        slug:
+          type: string
+          minLength: 1
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        kind:
+          $ref: '#/components/schemas/SourceRowKindEnum'
+        address:
+          type: string
+          description: Feed URL, channel handle, or search words.
+          maxLength: 500
+        region:
+          $ref: '#/components/schemas/RegionEnum'
+        trusted:
+          type: boolean
+          description: High-relevance items with no personal details publish themselves.
+        enabled:
+          type: boolean
+        interval_minutes:
+          type: integer
+          maximum: 10080
+          minimum: 15
+        daily_limit:
+          type: integer
+          maximum: 96
+          minimum: 1
+          description: Most runs allowed per day.
+        note:
+          type: string
+          maxLength: 300
+      required:
+      - kind
+      - name
+      - slug
+    SourcesPage:
+      type: object
+      properties:
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceRow'
+        quota:
+          type: array
+          items:
+            $ref: '#/components/schemas/QuotaRow'
+        services:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceRow'
+      required:
+      - quota
+      - services
+      - sources
     StateEnum:
       enum:
       - done
@@ -2414,6 +3198,22 @@ components:
       - code
       - none
       type: string
+    TypeName:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        name_bn:
+          type: string
+          maxLength: 80
+      required:
+      - name
+      - slug
     TypeOption:
       type: object
       properties:

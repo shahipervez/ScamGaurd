@@ -95,7 +95,7 @@ SOURCES = [
     ("dismislab", "Dismislab", "rss", "https://dismislab.com/feed/", "bd", True, True, 180, "Fact-checks and scam research."),
     ("dismislab-en", "Dismislab English", "rss", "https://en.dismislab.com/feed/", "bd", True, True, 180, ""),
     ("bdnews24", "bdnews24.com", "news_sitemap", "https://bdnews24.com/news_sitemap.xml", "bd", True, True, 60, ""),
-    ("jamuna-tv", "Jamuna TV", "news_sitemap", "https://www.jamuna.tv/news_sitemap.xml", "bd", True, True, 60, ""),
+    ("jamuna-tv", "Jamuna TV", "news_sitemap", "https://www.jamuna.tv/news_sitemap.xml", "bd", True, False, 60, "Its bot check refuses our crawler (403). Ask them for access."),
     ("samakal", "Samakal", "news_sitemap", "https://samakal.com/news_sitemap.xml", "bd", True, True, 60, ""),
     ("jugantor", "Jugantor", "news_sitemap", "https://www.jugantor.com/news_sitemap.xml", "bd", True, True, 60, "RSS refuses crawlers; the sitemap allows them."),
     ("ftc", "FTC Consumer Alerts", "rss", "https://consumer.ftc.gov/blog/gd-rss.xml", "world", True, True, 360, ""),
@@ -114,6 +114,6 @@ SOURCES = [
     ("yt-search", "YouTube keyword search", "youtube_search",
      "বিকাশ প্রতারণা|অনলাইন প্রতারণা|telegram task scam bangladesh|ভুয়া চাকরি প্রতারণা|bkash scam|বিদেশ পাঠানোর নামে প্রতারণা|loan app scam bangladesh|মোবাইল ব্যাংকিং প্রতারক",
      "bd", False, True, 120, "One keyword per run, in turn. 12 of the 100 daily searches."),
-    ("facebook-links", "Facebook links people paste", "manual", "", "bd", False, True, 60, "Shown through Meta's oEmbed. Always reviewed."),
+    ("facebook-links", "Links people paste", "manual", "", "bd", False, True, 60, "Shown through Meta's oEmbed. Always reviewed."),
     ("facebook-pages", "Facebook pages", "facebook_page", "", "bd", False, False, 60, "Needs Page Public Content Access from Meta."),
 ]

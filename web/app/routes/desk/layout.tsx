@@ -13,7 +13,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 export const meta = () => [{ title: "Staff | ScamGuard" }, { name: "robots", content: "noindex" }];
 
 /** Tabs a role can use. The API checks the role again on every request. */
-const TABS = [["", "Queue", "moderate"], ["audit", "Audit log", "audit"]] as const;
+const TABS = [["", "Queue", "moderate"], ["news", "News", "moderate"], ["sources", "Sources", "sources"], ["audit", "Audit log", "audit"]] as const;
 export const useAbilities = () => useOutletContext<string[]>();
 
 export default function Desk({ loaderData: { user } }: Route.ComponentProps) {

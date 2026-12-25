@@ -26,7 +26,7 @@ export function useFormat() {
   return {
     number: (n: number) => new Intl.NumberFormat(l10n(locale)).format(n),
     taka: (n: number) => `৳${new Intl.NumberFormat(l10n(locale)).format(n)}`,
-    date: (d: string) => new Intl.DateTimeFormat(tag(locale), { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Dhaka" }).format(new Date(d)),
+    date: (d: string, time = false) => new Intl.DateTimeFormat(tag(locale), { day: "numeric", month: "short", ...(time ? { hour: "numeric", minute: "2-digit" } : { year: "numeric" }), timeZone: "Asia/Dhaka" }).format(new Date(d)),
   };
 }
 const l10n = (l: Locale) => (l === "bn" ? "bn-BD" : "en-IN"); // lakh and crore grouping

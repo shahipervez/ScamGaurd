@@ -202,6 +202,38 @@ export interface paths {
         patch: operations["v1_desk_evidence_partial_update"];
         trace?: never;
     };
+    "/api/v1/desk/items/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_desk_items_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk/items/{public_id}/decide/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_desk_items_decide_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/desk/queue/": {
         parameters: {
             query?: never;
@@ -228,6 +260,54 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["v1_desk_reports_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk/sources/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_desk_sources_retrieve"];
+        put?: never;
+        post: operations["v1_desk_sources_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk/sources/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch: operations["v1_desk_sources_partial_update"];
+        trace?: never;
+    };
+    "/api/v1/desk/sources/{id}/run/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_desk_sources_run_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -310,6 +390,39 @@ export interface paths {
         get: operations["v1_districts_list"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/latest/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_latest_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/latest/links/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description A public post someone found. Always read by a moderator. We store the link and one line, never the post. */
+        post: operations["v1_latest_links_create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -490,12 +603,31 @@ export interface components {
         };
         /** @enum {string} */
         ContactWayEb1Enum: "phone" | "sms" | "facebook" | "messenger" | "whatsapp" | "telegram" | "website" | "in_person" | "other";
+        Coverage: {
+            id: string;
+            source: string;
+            title: string;
+            /** Format: uri */
+            url: string;
+            language?: string;
+        };
         CredentialsRequest: {
             username: string;
             password: string;
         };
         DecideInputRequest: {
             approve: boolean;
+        };
+        /** @enum {string} */
+        DecideItemActionEnum: "publish" | "reject";
+        DecideItemRequest: {
+            action: components["schemas"]["DecideItemActionEnum"];
+            title?: string;
+            scam_type?: string | null;
+            district?: string | null;
+            legal_status?: components["schemas"]["LegalStatusEnum"];
+            /** @description The moderator read the title and it names nobody. */
+            no_name?: boolean;
         };
         /** @enum {string} */
         DecideStoryActionEnum: "review" | "publish" | "ask" | "reject" | "unpublish";
@@ -524,6 +656,30 @@ export interface components {
             text_checked?: boolean;
             approved?: boolean;
         };
+        DeskItem: {
+            id: string;
+            kind: components["schemas"]["KindA33Enum"];
+            title: string;
+            /** @description Our own words. Never the article text. */
+            summary?: string;
+            /** Format: uri */
+            url: string;
+            source: string;
+            language?: string;
+            /** Format: double */
+            relevance?: number;
+            flags: string[];
+            /** @default  */
+            scam_type: string;
+            /** @default  */
+            district: string;
+            status?: components["schemas"]["DeskItemStatusEnum"];
+            readonly names_person: boolean;
+            /** Format: date-time */
+            published_at?: string | null;
+        };
+        /** @enum {string} */
+        DeskItemStatusEnum: "published" | "held" | "rejected";
         DeskReport: {
             readonly id: number;
             kind: string;
@@ -632,6 +788,35 @@ export interface components {
         /** @enum {string} */
         Kind246Enum: "same" | "helped" | "strong";
         /** @enum {string} */
+        KindA33Enum: "news" | "video" | "post";
+        LatestItem: {
+            id: string;
+            kind: components["schemas"]["KindA33Enum"];
+            title: string;
+            /** @description Our own words. Never the article text. */
+            summary?: string;
+            /** Format: uri */
+            url: string;
+            readonly source: string;
+            /** @description YouTube video ID, for the official player. */
+            video: string;
+            thumbnail_url?: string;
+            language?: string;
+            /** Format: date-time */
+            published_at?: string | null;
+            scam_type: components["schemas"]["TypeName"] | null;
+            district: components["schemas"]["PlaceName"] | null;
+            case?: string | null;
+            /** @default none */
+            legal_status: string;
+            /** @default  */
+            legal_source: string;
+            /** @description The same event in other outlets. */
+            readonly also: components["schemas"]["Coverage"][];
+        };
+        /** @enum {string} */
+        LegalStatusEnum: "none" | "alleged" | "arrested" | "charged" | "convicted";
+        /** @enum {string} */
         LevelEnum: "high" | "careful" | "none";
         Me: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
@@ -725,6 +910,36 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["Comment"][];
         };
+        PaginatedDeskItemList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["DeskItem"][];
+        };
+        PaginatedLatestItemList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["LatestItem"][];
+        };
         PaginatedStoryCardList: {
             /** @example 123 */
             count: number;
@@ -740,6 +955,14 @@ export interface components {
             previous?: string | null;
             results: components["schemas"]["StoryCard"][];
         };
+        PastedLinkRequest: {
+            /** Format: uri */
+            url: string;
+            /** @description One line in the sender's own words. A moderator rewrites it. */
+            about: string;
+            /** @description Leave empty. */
+            website?: string;
+        };
         PatchedDeskStoryRequest: {
             public_title?: string;
             public_body?: string;
@@ -754,8 +977,28 @@ export interface components {
             boxes?: unknown[][];
             approved?: boolean;
         };
+        PatchedSourceRowRequest: {
+            slug?: string;
+            name?: string;
+            kind?: components["schemas"]["SourceRowKindEnum"];
+            /** @description Feed URL, channel handle, or search words. */
+            address?: string;
+            region?: components["schemas"]["RegionEnum"];
+            /** @description High-relevance items with no personal details publish themselves. */
+            trusted?: boolean;
+            enabled?: boolean;
+            interval_minutes?: number;
+            /** @description Most runs allowed per day. */
+            daily_limit?: number;
+            note?: string;
+        };
         /** @enum {string} */
         PaymentMethod78cEnum: "bkash" | "nagad" | "rocket" | "bank" | "card" | "cash" | "crypto" | "other" | "none";
+        PlaceName: {
+            slug: string;
+            name: string;
+            name_bn: string;
+        };
         PublicImage: {
             url: string;
             width: number;
@@ -809,6 +1052,11 @@ export interface components {
             /** Format: date-time */
             readonly created_at: string;
         };
+        QuotaRow: {
+            service: string;
+            used: number;
+            limit: number;
+        };
         ReactInputRequest: {
             kind: components["schemas"]["Kind246Enum"];
             on: boolean;
@@ -826,6 +1074,8 @@ export interface components {
             /** @description [start, end] in the returned text, counted in UTF-16 units as JavaScript does. */
             spans: number[][];
         };
+        /** @enum {string} */
+        RegionEnum: "bd" | "world";
         RegisterRequest: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             username: string;
@@ -854,6 +1104,22 @@ export interface components {
         };
         /** @enum {string} */
         RoleEnum: "member" | "analyst" | "editor" | "moderator" | "admin";
+        RunRow: {
+            readonly id: number;
+            /** Format: date-time */
+            readonly started_at: string;
+            /** Format: date-time */
+            finished_at?: string | null;
+            status?: components["schemas"]["RunRowStatusEnum"];
+            fetched?: number;
+            published?: number;
+            held?: number;
+            duplicates?: number;
+            irrelevant?: number;
+            message?: string;
+        };
+        /** @enum {string} */
+        RunRowStatusEnum: "running" | "ok" | "failed" | "not_connected" | "quota";
         ScamTypeBrief: {
             slug: string;
             name: string;
@@ -861,6 +1127,13 @@ export interface components {
             summary: string;
             /** @description Shows the quick-exit button, e.g. blackmail. */
             sensitive?: boolean;
+        };
+        ServiceRow: {
+            name: string;
+            connected: boolean;
+            setting: string;
+            /** @description What still works without it. */
+            without: string;
         };
         Session: {
             user: components["schemas"]["Me"] | null;
@@ -889,6 +1162,53 @@ export interface components {
             };
             /** @description Empty when web push is not connected. */
             push_key: string;
+        };
+        SourceRow: {
+            readonly id: number;
+            slug: string;
+            name: string;
+            kind: components["schemas"]["SourceRowKindEnum"];
+            /** @description Feed URL, channel handle, or search words. */
+            address?: string;
+            region?: components["schemas"]["RegionEnum"];
+            /** @description High-relevance items with no personal details publish themselves. */
+            trusted?: boolean;
+            enabled?: boolean;
+            interval_minutes?: number;
+            /** @description Most runs allowed per day. */
+            daily_limit?: number;
+            note?: string;
+            /** Format: date-time */
+            readonly last_run_at: string | null;
+            /** Format: date-time */
+            readonly last_ok_at: string | null;
+            /** @description In a row. */
+            readonly failures: number;
+            readonly health: string;
+            readonly items: number;
+            readonly runs: components["schemas"]["RunRow"][];
+        };
+        /** @enum {string} */
+        SourceRowKindEnum: "rss" | "news_sitemap" | "gdelt" | "youtube_channel" | "youtube_search" | "facebook_page" | "manual";
+        SourceRowRequest: {
+            slug: string;
+            name: string;
+            kind: components["schemas"]["SourceRowKindEnum"];
+            /** @description Feed URL, channel handle, or search words. */
+            address?: string;
+            region?: components["schemas"]["RegionEnum"];
+            /** @description High-relevance items with no personal details publish themselves. */
+            trusted?: boolean;
+            enabled?: boolean;
+            interval_minutes?: number;
+            /** @description Most runs allowed per day. */
+            daily_limit?: number;
+            note?: string;
+        };
+        SourcesPage: {
+            sources: components["schemas"]["SourceRow"][];
+            quota: components["schemas"]["QuotaRow"][];
+            services: components["schemas"]["ServiceRow"][];
         };
         /** @enum {string} */
         StateEnum: "done" | "failed" | "not_connected" | "skipped";
@@ -981,6 +1301,11 @@ export interface components {
         };
         /** @enum {string} */
         TrickEnum: "trust" | "urgency" | "secrecy" | "fear" | "greed" | "small_yes" | "authority" | "isolation" | "sunk_cost" | "code" | "none";
+        TypeName: {
+            slug: string;
+            name: string;
+            name_bn?: string;
+        };
         TypeOption: {
             slug: string;
             name: string;
@@ -1300,6 +1625,58 @@ export interface operations {
             };
         };
     };
+    v1_desk_items_list: {
+        parameters: {
+            query?: {
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                status?: "held" | "published" | "rejected";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedDeskItemList"];
+                };
+            };
+        };
+    };
+    v1_desk_items_decide_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                public_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DecideItemRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DecideItemRequest"];
+                "multipart/form-data": components["schemas"]["DecideItemRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DeskItem"];
+                };
+            };
+        };
+    };
     v1_desk_queue_retrieve: {
         parameters: {
             query?: never;
@@ -1342,6 +1719,98 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DeskReport"];
+                };
+            };
+        };
+    };
+    v1_desk_sources_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourcesPage"];
+                };
+            };
+        };
+    };
+    v1_desk_sources_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SourceRowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["SourceRowRequest"];
+                "multipart/form-data": components["schemas"]["SourceRowRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceRow"];
+                };
+            };
+        };
+    };
+    v1_desk_sources_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedSourceRowRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedSourceRowRequest"];
+                "multipart/form-data": components["schemas"]["PatchedSourceRowRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceRow"];
+                };
+            };
+        };
+    };
+    v1_desk_sources_run_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceRow"];
                 };
             };
         };
@@ -1483,6 +1952,58 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["District"][];
                 };
+            };
+        };
+    };
+    v1_latest_list: {
+        parameters: {
+            query?: {
+                district?: string;
+                kind?: "news" | "post" | "video";
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                region?: "bd" | "world";
+                type?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedLatestItemList"];
+                };
+            };
+        };
+    };
+    v1_latest_links_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PastedLinkRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PastedLinkRequest"];
+                "multipart/form-data": components["schemas"]["PastedLinkRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

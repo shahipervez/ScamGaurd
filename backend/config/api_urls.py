@@ -2,6 +2,7 @@ from django.urls import path
 
 from accounts import api as accounts
 from checker import api as checker
+from collector import api as collector
 from core import views as core
 from desk import api as desk
 from scams import api as scams
@@ -19,6 +20,9 @@ urlpatterns = [
     path("check/", checker.CheckView.as_view()),
     path("check/<str:public_id>/", checker.SharedCheckView.as_view()),
     path("scam-types/", scams.ScamTypesView.as_view()),
+    path("latest/", collector.LatestView.as_view()),
+    path("latest/links/", collector.PasteLinkView.as_view()),
+    path("latest/<str:public_id>/embed/", collector.embed),
     path("disputes/", scams.DisputesView.as_view()),
     path("stories/", stories.StoriesView.as_view()),
     path("stories/track/", stories.TrackView.as_view()),
@@ -34,5 +38,10 @@ urlpatterns = [
     path("desk/reports/<int:pk>/", desk.DecideReportView.as_view()),
     path("desk/comments/<int:pk>/", desk.DecideCommentView.as_view()),
     path("desk/disputes/<int:pk>/", desk.ResolveDisputeView.as_view()),
+    path("desk/items/", collector.DeskItemsView.as_view()),
+    path("desk/items/<str:public_id>/decide/", collector.DecideItemView.as_view()),
+    path("desk/sources/", collector.SourcesView.as_view()),
+    path("desk/sources/<int:pk>/", collector.SourceView.as_view()),
+    path("desk/sources/<int:pk>/run/", collector.RunNowView.as_view()),
     path("desk/audit/", desk.AuditView.as_view()),
 ]

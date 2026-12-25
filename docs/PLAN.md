@@ -46,7 +46,7 @@ Helps people in Bangladesh recognise a scam before they pay, tell their story if
 - [x] 1 Foundation: repo, Docker, auth, roles, data model, design tokens, app shell, CI
 - [x] 2 Checker with the light-band hero, rules engine, result page
 - [x] 3 Stories, evidence redaction, moderation, disputes, autopsy timeline
-- [ ] 4 Collection engine: news, YouTube, allowed Facebook routes
+- [x] 4 Collection engine: news, YouTube, allowed Facebook routes
 - [ ] 5 Library, cases, map, trends, search, SEO
 - [ ] 6 Emergency mode, GD draft, evidence pack
 - [ ] 7 Simulator, lessons, pause card, guardian, alerts

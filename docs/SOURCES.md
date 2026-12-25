@@ -13,7 +13,7 @@ Every address below was requested on 25 December 2026 with the crawler's own use
 | Dismislab | `https://dismislab.com/feed/` | Works, 10 |
 | Dismislab English | `https://en.dismislab.com/feed/` | Works, 10 |
 | bdnews24 | news sitemap `https://bdnews24.com/news_sitemap.xml` | Works, 193 |
-| Jamuna TV | news sitemap `https://www.jamuna.tv/news_sitemap.xml` | Works, 500 |
+| Jamuna TV | news sitemap `https://www.jamuna.tv/news_sitemap.xml` | Answered with 500 items when tested by hand, but its bot check (Cloudflare) refuses our crawler. We do not work around that. Off |
 | Samakal | news sitemap `https://samakal.com/news_sitemap.xml` | Works, 274 |
 | Jugantor | news sitemap `https://www.jugantor.com/news_sitemap.xml` | Works, 500. RSS returns 403 |
 | FTC consumer alerts | `https://consumer.ftc.gov/blog/gd-rss.xml` | Works, 10. World news |
@@ -25,6 +25,9 @@ Every address below was requested on 25 December 2026 with the crawler's own use
 | Somoy TV | 404 | No feed found. Off |
 | BGD e-GOV CIRT | 404 | No feed found. Off |
 | Scamwatch (Australia) | 403 | Refused. Off |
+| YouTube Data API | channels, uploads lists, `search.list` | Built and tested with recorded answers. **Not connected**: needs a free key |
+| Facebook posts | Meta oEmbed Read | Built. **Not connected**: needs App Review and business verification ([Meta](https://developers.facebook.com/docs/features-reference/meta-oembed-read)) |
+| Facebook pages | Page Public Content Access | Built, off. Needs App Review and business verification ([Meta](https://developers.facebook.com/docs/features-reference/page-public-content-access)) |
 
 ## Emergency contacts
 

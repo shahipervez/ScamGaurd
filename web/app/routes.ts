@@ -7,6 +7,7 @@ export default [
   route("stories", "routes/stories.tsx"),
   route("stories/new", "routes/story-new.tsx"),
   route("stories/:id", "routes/story.tsx"),
+  route("latest", "routes/latest.tsx"),
   route("track", "routes/track.tsx"),
   route("dispute", "routes/dispute.tsx"),
   route("sign-in", "routes/sign-in.tsx"),
@@ -14,6 +15,8 @@ export default [
   route("desk", "routes/desk/layout.tsx", [
     index("routes/desk/queue.tsx"),
     route("stories/:id", "routes/desk/story.tsx"),
+    route("news", "routes/desk/news.tsx"),
+    route("sources", "routes/desk/sources.tsx"),
     route("audit", "routes/desk/audit.tsx"),
   ]),
 ] satisfies RouteConfig;

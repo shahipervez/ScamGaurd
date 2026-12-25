@@ -29,3 +29,11 @@
 | 25 | Faces are found with OpenCV 4, and a moderator must still approve each picture | OpenCV 5 removed this detector. It misses faces turned to the side, so a person always looks. |
 | 26 | The tracking code sits after `#` in the link | Browsers never send that part to a server, so it stays out of logs. |
 | 27 | Saved stories are kept on the device | What someone saves can reveal what happened to them. |
+| 28 | Relevance is scored with word lists, not AI | The same headline always gets the same answer, it costs nothing, and collected text has nothing to give orders to. |
+| 29 | A headline that may name someone is always held | The name filter is loose on purpose: holding a harmless headline costs a click, publishing a name can hurt someone. |
+| 30 | A name is published only with a recognised outlet and an exact legal status | The database refuses a named case without both. |
+| 31 | Jamuna TV is switched off | Its site shows our crawler a bot check. We do not work around bot checks. |
+| 32 | Collection stops at 90% of a daily quota | Leaves room for "Run now". |
+| 33 | Facebook posts open in a sandboxed frame, on request | Meta's script never runs on our page, and nobody is tracked for reading the list. |
+| 34 | YouTube loads only after pressing play | Same reason, and it keeps the page light on slow phones. |
+| 35 | Without the LLM, a news item shows our library's sentence about that kind of scam | It is our own writing and always true of the type. It never pretends to describe the article. |
