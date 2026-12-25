@@ -27,6 +27,20 @@ def test_weak_password_refused(api):
     assert api.post("/api/v1/auth/register/", {"username": "x2", "password": "password"}).status_code == 400
 
 
+def test_guessing_passwords_is_slowed_on_every_door(client, api, make_user):
+    make_user("boss", "admin")
+    for _ in range(15):
+        client.post("/control/login/", {"username": "boss", "password": "wrong"})
+    # Even the right password is refused now, at the staff door and at the API.
+    client.post("/control/login/", {"username": "boss", "password": "a-long-password-1"})
+    assert "_auth_user_id" not in client.session
+    r = api.post("/api/v1/auth/token/", {"username": "boss", "password": "a-long-password-1"}, format="json")
+    assert r.status_code == 429 and "15 minutes" in str(r.data)
+    # Somebody at another address still gets in: a stranger cannot lock the desk out.
+    ok = api.post("/api/v1/auth/token/", {"username": "boss", "password": "a-long-password-1"}, format="json", HTTP_X_FORWARDED_FOR="203.0.113.9")
+    assert ok.status_code == 200
+
+
 def test_token_for_the_phone_app(api, make_user):
     make_user("app")
     token = api.post("/api/v1/auth/token/", {"username": "app", "password": PW}).data["token"]

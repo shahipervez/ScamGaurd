@@ -63,7 +63,7 @@ function Autopsy({ steps }: { steps: Schemas["Step"][] }) {
   const t = useT();
   const c = useColours();
   return (
-    <View accessibilityRole="list">
+    <View>
       {steps.map((s, i) => (
         <View key={i}>
           <View style={{ paddingLeft: 22, paddingBottom: 18, gap: 3 }}><Thread /><T>{s.text}</T>{s.trick !== "none" && <T as="small" tone="muted">{t("The trick:")} <T as="label" style={{ fontSize: 14.5 }}>{t(s.trick_name)}</T></T>}</View>

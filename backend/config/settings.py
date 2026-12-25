@@ -113,6 +113,7 @@ CELERY_BEAT_SCHEDULE = {
 }
 
 AUTH_USER_MODEL = "accounts.User"
+AUTHENTICATION_BACKENDS = ["accounts.guard.SlowDown", "django.contrib.auth.backends.ModelBackend"]
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
     {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 10}},
@@ -195,7 +196,7 @@ CLAMAV_HOST = env("CLAMAV_HOST")
 CLAMAV_PORT = int(env("CLAMAV_PORT", "3310"))
 TESSERACT_CMD = env("TESSERACT_CMD", "tesseract")
 TESSDATA_DIR = env("TESSDATA_DIR")
-CRAWLER_USER_AGENT = env("CRAWLER_USER_AGENT", f"ScamGuardBot/1.0 (+{PUBLIC_URL}/about)")
+CRAWLER_USER_AGENT = env("CRAWLER_USER_AGENT", f"ScamGuardBot/1.0 (+{PUBLIC_URL}/pages/about)")
 LINK_CHECKS_ONLINE = env_bool("LINK_CHECKS_ONLINE", True)
 
 LOGGING = {

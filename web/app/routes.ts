@@ -27,6 +27,7 @@ export default [
   route("track", "routes/track.tsx"),
   route("dispute", "routes/dispute.tsx"),
   route("sign-in", "routes/sign-in.tsx"),
+  route("pages/:slug", "routes/page.tsx"),
   route("account", "routes/account.tsx"),
   route("desk", "routes/desk/layout.tsx", [
     index("routes/desk/queue.tsx"),

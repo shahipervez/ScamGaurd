@@ -70,7 +70,7 @@ export function Months({ cells, title, value, kind = "number", source = "told" }
   const now = at === null ? null : cells[at];
   return (
     <figure className="months" data-source={source}>
-      <figcaption><h4>{title}</h4><p className="small" aria-hidden="true">{now ? <><strong>{words(now)}</strong> {month(now.key, "long")}</> : <span className="muted">{value}</span>}</p></figcaption>
+      <figcaption><h3>{title}</h3><p className="small" aria-hidden="true">{now ? <><strong>{words(now)}</strong> {month(now.key, "long")}</> : <span className="muted">{value}</span>}</p></figcaption>
       <div className="plot" aria-hidden="true" onPointerLeave={() => setAt(null)}>
         <span className="tick" style={{ bottom: "100%" }}>{short(top)}</span><span className="tick" style={{ bottom: "50%" }}>{short(top / 2)}</span><span className="tick" style={{ bottom: 0 }}>{short(0)}</span>
         {cells.map((c, i) => (
@@ -93,7 +93,7 @@ export function Ranked({ rows: all, title, source = "told" }: { rows: { key: str
   const top = Math.max(...rows.map((r) => r.count), 1);
   return (
     <figure className="ranked" data-source={source}>
-      <figcaption><h4>{title}</h4></figcaption>
+      <figcaption><h3>{title}</h3></figcaption>
       <ul>{rows.map((r) => <li key={r.key}><span>{r.label}</span><b className="num">{f.number(r.count)}</b><i style={{ width: `${(r.count / top) * 100}%` }} /></li>)}</ul>
     </figure>
   );

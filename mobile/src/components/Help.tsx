@@ -41,7 +41,7 @@ function Call({ c: line }: { c: Line }) {
   return (
     <View style={{ gap: 5 }}>
       {/* This opens the dialler with the number filled in. The person still presses call. */}
-      <Pressable accessibilityRole="button" accessibilityLabel={`${name}, ${line.number}`} onPress={() => { Linking.openURL(`tel:${line.number}`).catch(() => {}); }} style={({ pressed }) => ({ minHeight: 56, backgroundColor: c.thread, paddingHorizontal: 16, paddingVertical: 10, flexDirection: "row", flexWrap: "wrap", alignItems: "center", alignContent: "center", justifyContent: "space-between", gap: 8, opacity: pressed ? 0.85 : 1, borderRadius: 3 })}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`${name} ${line.number}`} onPress={() => { Linking.openURL(`tel:${line.number}`).catch(() => {}); }} style={({ pressed }) => ({ minHeight: 56, backgroundColor: c.thread, paddingHorizontal: 16, paddingVertical: 10, flexDirection: "row", flexWrap: "wrap", alignItems: "center", alignContent: "center", justifyContent: "space-between", gap: 8, opacity: pressed ? 0.85 : 1, borderRadius: 3 })}>
         <T as="strong" tone="sheet" style={{ flexShrink: 1 }}>{name}</T><T as="h2" tone="sheet">{line.number}</T>
       </Pressable>
       <T as="small" tone="muted">{(bn && line.purpose_bn) || line.purpose} {line.checked ? `${t("Number checked {date} on", { date: f.date(line.checked) })} ${new URL(line.source_url!).hostname.replace(/^www\./, "")}.` : t("We could not confirm this number on an official page yet.")}</T>

@@ -102,6 +102,8 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin:
   .top .sos { display: none; }
   .sos-bar { display: block; position: fixed; inset: auto 0 0; z-index: 25; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
   .sos-bar .btn { width: 100%; }
+  /* Keeps the item in focus above the bar. */
+  html:has(.sos-bar) { scroll-padding-bottom: 96px; }
   body { padding-bottom: 72px; }
 }
 .foot { border-top: 1px solid var(--line); padding: 36px 0 44px; }
@@ -117,3 +119,8 @@ input[type="file"] { max-width: 100%; }
 .site-note.urgent { background: var(--thread); }
 .site-note a { text-decoration-color: currentColor; }
 .tag.urgent { color: var(--high); }
+.page-part { margin-top: 40px; }
+.page-part li { margin-top: 8px; }
+.kept div { padding: 14px 0; border-top: 1px solid var(--line); }
+.kept dt { font-weight: 600; }
+.kept dd { margin: 4px 0 0; }

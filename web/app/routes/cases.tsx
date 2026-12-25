@@ -32,7 +32,7 @@ export default function Cases({ loaderData: { cases, types, page } }: Route.Comp
         <label><span className="label">{t("Status of the person named")}</span><select name="status" defaultValue={params.get("status") ?? ""}><option value="">{t("Any, or nobody named")}</option>{Object.entries(LEGAL).map(([k, v]) => <option key={k} value={k}>{t(v)}</option>)}</select></label>
         <noscript><button className="btn">{t("Show")}</button></noscript>
       </Form>
-      {cases.results.length ? <CaseLines cases={cases.results} /> : <div className="empty"><h2>{t("No cases here yet")}</h2><p>{t("A case appears after a moderator reads the reports about it.")} <Link to="/latest">{t("Read the latest news")}</Link></p></div>}
+      {cases.results.length ? <CaseLines as="h2" cases={cases.results} /> : <div className="empty"><h2>{t("No cases here yet")}</h2><p>{t("A case appears after a moderator reads the reports about it.")} <Link to="/latest">{t("Read the latest news")}</Link></p></div>}
       {(cases.next || page > 1) && <nav className="row pages" aria-label={t("Pages")}>{page > 1 && <Link className="btn" to={at(page - 1)}>{t("Newer")}</Link>}{cases.next && <Link className="btn" to={at(page + 1)}>{t("Older")}</Link>}</nav>}
     </div>
   );

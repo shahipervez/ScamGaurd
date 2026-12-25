@@ -23,7 +23,9 @@ jobs:
       - run: pytest -n auto
       - name: The API schema in the repo is current
         run: python manage.py spectacular --file /tmp/openapi.yaml && diff /tmp/openapi.yaml ../packages/api-client/openapi.yaml
-      - run: pip-audit -r requirements.txt
+      # Pillow's ImageMath flaw has no fixed release yet. We never use ImageMath and only open JPEG, PNG and WebP.
+      # Remove the exception when a fix is out.
+      - run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
   web:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: web } }

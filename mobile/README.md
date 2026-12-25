@@ -12,7 +12,7 @@ npm install
 npx expo start
 ```
 
-Press `w` for a browser, or scan the code with a phone on the same Wi-Fi. "Share to ScamGuard" and phone alerts need a real build, because Expo Go cannot add a share target.
+Press `w` for a browser, or scan the code with a phone on the same Wi-Fi. With Docker, first set `WEB_BIND=0.0.0.0` in `.env`, so the phone can reach the site. "Share to ScamGuard" and phone alerts need a real build, because Expo Go cannot add a share target.
 
 ## Check it
 

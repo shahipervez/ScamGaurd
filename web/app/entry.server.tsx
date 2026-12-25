@@ -16,7 +16,7 @@ function policy(nonce: string) {
     // Vite injects style tags in development. Production styles are files or carry the nonce.
     `style-src 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
     "style-src-attr 'unsafe-inline'",
-    "img-src 'self' data: blob: https:",
+    "img-src 'self' data: blob: https://i.ytimg.com",
     "font-src 'self'",
     `connect-src 'self'${dev ? " ws: wss:" : ""}`,
     "frame-src 'self' https://www.youtube-nocookie.com",

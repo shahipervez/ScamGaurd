@@ -9,7 +9,7 @@ from django.conf import settings
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 Image.MAX_IMAGE_PIXELS = 40_000_000
-FORMATS = {"JPEG", "PNG", "WEBP"}
+FORMATS = ["JPEG", "PNG", "WEBP"]
 
 
 class BadImage(Exception):
@@ -58,19 +58,15 @@ def status():
 def open_image(data: bytes) -> Image.Image:
     """Check that this really is a picture, then rebuild it from pixels so nothing hidden in the file survives."""
     try:
-        with Image.open(io.BytesIO(data)) as probe:
-            if probe.format not in FORMATS:
-                raise BadImage("Use a JPG, PNG or WebP picture.")
+        with Image.open(io.BytesIO(data), formats=FORMATS) as probe:  # other decoders never see the file
             probe.verify()
-        with Image.open(io.BytesIO(data)) as im:
+        with Image.open(io.BytesIO(data), formats=FORMATS) as im:
             im = ImageOps.exif_transpose(im).convert("RGB")
             clean = Image.new("RGB", im.size)
             clean.paste(im)
             return clean
-    except BadImage:
-        raise
     except (UnidentifiedImageError, OSError, ValueError, SyntaxError, Image.DecompressionBombError) as e:
-        raise BadImage("We could not open that picture. Try a screenshot in JPG or PNG.") from e
+        raise BadImage("We could not open that picture. Use a JPG, PNG or WebP file.") from e
 
 
 def read_words(image: Image.Image) -> list[Word]:

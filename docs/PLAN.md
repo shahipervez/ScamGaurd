@@ -51,6 +51,6 @@ Helps people in Bangladesh recognise a scam before they pay, tell their story if
 - [x] 6 Emergency mode, GD draft, evidence pack
 - [x] 7 Simulator, lessons, pause card, guardian, alerts
 - [x] 8 Mobile app
-- [ ] 9 Security, accessibility and speed review; deployment guide; report
+- [x] 9 Security, accessibility and speed review; deployment guide; report
 
 Each phase ends with passing tests, screenshots at 390px and 1440px that were looked at and corrected, and one commit.

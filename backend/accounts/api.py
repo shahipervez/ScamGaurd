@@ -6,10 +6,12 @@ from django.middleware.csrf import get_token
 from drf_spectacular.utils import extend_schema
 from rest_framework import serializers
 from rest_framework.authtoken.models import Token
+from rest_framework.exceptions import Throttled
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .guard import blocked
 from .models import User
 
 
@@ -78,7 +80,7 @@ class RegisterView(APIView):
         s = RegisterSerializer(data=request.data)
         s.is_valid(raise_exception=True)
         user = s.save()
-        login(request, user)
+        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
         request.user = user
         return Response(session_payload(request), status=201)
 
@@ -86,6 +88,8 @@ class RegisterView(APIView):
 def _check(request):
     s = CredentialsSerializer(data=request.data)
     s.is_valid(raise_exception=True)
+    if blocked(request, s.validated_data["username"]):
+        raise Throttled(detail="Too many wrong passwords. Wait 15 minutes and try again.")
     user = authenticate(request, **s.validated_data)
     if not user:
         raise serializers.ValidationError({"detail": "That username and password do not match."})

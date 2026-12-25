@@ -13,7 +13,7 @@ export default function Audit() {
     <>
       <h1>{t("Audit log")}</h1>
       <p className="muted">{t("Every staff decision. It cannot be edited or deleted.")}</p>
-      <div className="scroll"><table><thead><tr><th>{t("When")}</th><th>{t("Who")}</th><th>{t("What")}</th><th>{t("Record")}</th><th>{t("Note")}</th></tr></thead>
+      <div className="scroll" role="region" tabIndex={0} aria-label={t("Record of actions")}><table><thead><tr><th>{t("When")}</th><th>{t("Who")}</th><th>{t("What")}</th><th>{t("Record")}</th><th>{t("Note")}</th></tr></thead>
         <tbody>{q.data?.results.map((r) => <tr key={r.id}><td className="num">{f.date(r.created_at)}</td><td>{r.actor || t("System")}</td><td>{r.action}</td><td>{r.target_type} {r.target_id}</td><td>{r.note}</td></tr>)}</tbody></table></div>
       <div className="row" style={{ marginTop: 16 }}>{page > 1 && <button type="button" className="btn small" onClick={() => setPage(page - 1)}>{t("Newer")}</button>}{q.data?.next && <button type="button" className="btn small" onClick={() => setPage(page + 1)}>{t("Older")}</button>}</div>
     </>

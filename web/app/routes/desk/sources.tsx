@@ -66,7 +66,7 @@ function Row({ s }: { s: Source }) {
           {save.isSuccess && <p role="status" className="small">{t("Saved.")}</p>}
           {(save.isError || run.isError) && <p className="error" role="alert">{errors.join(" ") || t("That did not go through. Try again.")}</p>}
         </form>
-        {s.runs.length > 0 && <div className="scroll"><table><thead><tr><th>{t("Run")}</th><th>{t("Result")}</th><th>{t("Found")}</th><th>{t("New")}</th><th>{t("Held")}</th><th>{t("Seen before")}</th><th>{t("Other news")}</th></tr></thead>
+        {s.runs.length > 0 && <div className="scroll" role="region" tabIndex={0} aria-label={t("Latest runs")}><table><thead><tr><th>{t("Run")}</th><th>{t("Result")}</th><th>{t("Found")}</th><th>{t("New")}</th><th>{t("Held")}</th><th>{t("Seen before")}</th><th>{t("Other news")}</th></tr></thead>
           <tbody>{s.runs.map((r) => <tr key={r.id}><td>{f.date(r.started_at, true)}</td><td>{t(RUN[r.status as string] ?? "")}{r.message && <span className="small muted">. {r.message}</span>}</td>{[r.fetched, r.published, r.held, r.duplicates, r.irrelevant].map((x, i) => <td className="num" key={i}>{f.number(x ?? 0)}</td>)}</tr>)}</tbody></table></div>}
       </div>
     </details>

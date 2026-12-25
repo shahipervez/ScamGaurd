@@ -38,7 +38,7 @@
 .case-lines { list-style: none; padding: 0; margin: 8px 0 20px; }
 .case-lines li { display: grid; gap: 2px 28px; padding: 16px 0; border-top: 1px solid var(--line); margin: 0; max-width: none; }
 .case-lines time { color: var(--violet); font-weight: 600; }
-.case-lines p { margin: 4px 0 0; } .case-lines h3 { font-size: 1.18rem; line-height: 1.35; } .case-lines h3 a { text-decoration: none; } .case-lines h3 a:hover { text-decoration: underline 3px var(--thread); }
+.case-lines p { margin: 4px 0 0; } .case-lines :is(h2, h3) { font-size: 1.18rem; line-height: 1.35; } .case-lines :is(h2, h3) a { text-decoration: none; } .case-lines :is(h2, h3) a:hover { text-decoration: underline 3px var(--thread); }
 @media (min-width: 700px) { .case-lines li { grid-template-columns: 116px minmax(0, 1fr); } }
 .case > section { margin-top: 44px; } .case h1 + .post-meta { margin: 14px 0 22px; } .case .note { margin-bottom: 22px; } .case > .record-links { margin-top: 44px; }
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: 14px 20px; margin: 30px 0; }

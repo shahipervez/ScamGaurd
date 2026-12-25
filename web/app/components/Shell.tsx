@@ -33,7 +33,7 @@ export function Header() {
         </div>
       </header>
       {!pathname.startsWith("/emergency") && (
-        <div className="sos-bar"><Link className="btn alarm" to="/emergency">{t("I was just scammed")}</Link></div>
+        <nav className="sos-bar" aria-label={t("Urgent help")}><Link className="btn alarm" to="/emergency">{t("I was just scammed")}</Link></nav>
       )}
     </>
   );

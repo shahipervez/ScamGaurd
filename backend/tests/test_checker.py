@@ -133,7 +133,7 @@ def test_imitated_brands(host, brand):
 
 
 @pytest.mark.parametrize("host", ["bkash.com", "www.bkash.com", "nagad.com.bd", "robindra.com", "nagar.gov.bd", "prothomalo.com", "microbiology.org",
-                                  "update.com", "okay.com", "upayment.com", "telegraph.co.uk", "drazen.com", "iubat.edu"])
+                                  "update.com", "okay.com", "upayment.com", "telegraph.co.uk", "drazen.com", "iub.edu.bd"])
 def test_ordinary_sites_are_not_imitations(host):
     assert imitated_brand(host) is None
 
@@ -315,6 +315,14 @@ def test_screenshot_without_tesseract_says_so(api, seeded, settings):
     settings.TESSERACT_CMD = "no-such-program"
     r = api.post("/api/v1/check/", {"image": picture()}, format="multipart")
     assert r.status_code == 400 and "not connected" in str(r.data["image"])
+
+
+def test_only_three_picture_decoders_ever_run():
+    for kind in ("TIFF", "GIF", "BMP", "PDF"):
+        buf = io.BytesIO()
+        Image.new("RGB", (40, 40)).save(buf, kind)
+        with pytest.raises(ocr.BadImage):
+            ocr.open_image(buf.getvalue())
 
 
 @pytest.mark.parametrize("data,name", [(b"<svg onload=alert(1)>", "a.png"), (b"\x89PNG\r\n\x1a\nbroken", "a.png"), (b"GIF89a" + b"0" * 50, "a.jpg")])

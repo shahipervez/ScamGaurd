@@ -71,3 +71,10 @@
 | 67 | The app has no comment or story form; it opens the site for those | Evidence redaction and tracking codes already work there. Two copies would drift apart. |
 | 68 | The app blocks SMS, call log, contacts, location, storage and advertising ID permissions by name | A library could add one later. The build then removes it. |
 | 69 | The app keeps emergency progress for one day, but never for "Someone is threatening me" | The first step is a call, and a phone with little memory may close the app. The threatening person may also use the phone. |
+| 70 | 15 wrong passwords in 15 minutes stop an address, and 60 in an hour stop a username, on every sign-in page including `/control` | The API limit alone did not cover Django's own admin page. Counting by username too stops an attack from many addresses. |
+| 71 | Pictures may only be JPEG, PNG or WebP, and only those three decoders ever run | Every extra picture format is extra code that a hostile file can attack. |
+| 72 | CI ignores one Pillow warning, CVE-2026-137940 | It is in ImageMath, which we never call, and there was no fixed release on 25 December 2026. Remove the exception when there is one. |
+| 73 | Policy pages are English drafts in one server file, with the deletion times written in | They are not ready to translate before a lawyer has read them. A test compares the times with the code. |
+| 74 | The site may load outside pictures from `i.ytimg.com` only | YouTube previews are the only outside pictures. A leaked tracking picture from anywhere else is blocked. |
+| 75 | Port 3000 is open to this computer only, unless `WEB_BIND` says otherwise | On a server, a visitor who reaches it directly could skip HTTPS and fake an address. |
+| 76 | Sample stories load by default and stay out with `SAMPLES=0` | A student sees a working site at once. A public server must never show them. |

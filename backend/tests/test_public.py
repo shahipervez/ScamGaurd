@@ -8,7 +8,9 @@ from django.utils import timezone
 
 from collector.models import CollectedItem, Source
 from core.models import District
+from core.tasks import DAYS
 from scams import tasks
+from scams.disputes import REVIEW_TIME
 from scams.models import Case, OfficialStat, ScamType, TrendSummary
 from scams.public import safe_cells
 from stories.models import Story
@@ -180,3 +182,12 @@ def test_site_map_has_real_pages_only(api, seeded):
     paths = [p["path"] for p in api.get("/api/v1/sitemap/").data]
     assert f"/stories/{real.public_id}" in paths and f"/stories/{sample.public_id}" not in paths and f"/cases/{case.public_id}" in paths
     assert "/library/sim-swap" in paths and len(paths) == len(set(paths))
+
+
+def test_privacy_page_repeats_the_real_deletion_days():
+    page = (Path(__file__).parents[2] / "web/app/content/pages.server.ts").read_text("utf8")
+    for key, words in {"checks": "were found, for {} days", "originals": "deleted {} days after the story is published", "unpublished_stories": "all of it is deleted after {} days",
+                       "contacts": "Encrypted. Deleted after {} days", "unconfirmed": "never confirm are deleted after {} days", "family_questions": "Encrypted. Deleted after {} days",
+                       "disputes": "deleted {} days after we close it"}.items():
+        assert words.format(DAYS[key]) in page, key
+    assert f"within {REVIEW_TIME.days} days" in page
