@@ -48,8 +48,18 @@ District shapes come from [geoBoundaries](https://www.geoboundaries.org/) (gbOpe
 | bKash | 16247 | Confirmed on bkash.com |
 | Nagad | 16167 | Confirmed on nagad.com.bd |
 | Bangladesh Bank | 16236 | Confirmed on bb.org.bd |
-| Rocket | 16216 | Appears on dutchbanglabank.com as the Rocket SMS code; helpline use not confirmed |
+| Rocket | 16216 | Printed beside "Contact Us" at the top of dutchbanglabank.com, the bank that runs Rocket (read 2026-12-25). The page does not name Rocket next to it |
 | Police Cyber Support for Women | 01320000888 | Confirmed on police.portal.gov.bd |
 | CID Cyber Police Centre | 01320010148 | Confirmed on a gov.bd page |
 | CID Cyber Police Centre | 01320010146, 01320010147 | **Not confirmed** on an official page |
-| National emergency | 999 | **Not confirmed**: 999.gov.bd did not load |
+| National emergency | 999 | Listed as জরুরি সেবা ৯৯৯ on fireservice.gov.bd (read 2026-12-25). 999.gov.bd itself did not load |
+
+## General diary (GD) form
+
+The parts of our draft follow the one-page form of the Dhaka Metropolitan Police
+(<https://dmp.gov.bd/wp-content/uploads/2016/10/GD-Form.pdf>, read 2026-12-25): officer in charge, station,
+subject, name, NID, father, mother, address, account, signature, mobile. The wording is ours.
+The NID line is always left empty for the person to fill in by hand.
+The online GD portal <https://gd.police.gov.bd/> is linked but did not load for us, so its steps are not described.
+
+`##002#`, which removes call forwarding, is a GSM standard code (3GPP TS 22.030).

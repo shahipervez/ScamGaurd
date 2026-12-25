@@ -22,6 +22,8 @@ app.use((req, res, next) => {
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
   if ((process.env.PUBLIC_URL ?? "").startsWith("https://")) res.setHeader("Strict-Transport-Security", "max-age=31536000");
+  // Someone leaving emergency mode in a hurry must not tell the next site where they were.
+  if (req.path.startsWith("/emergency")) res.setHeader("Referrer-Policy", "no-referrer");
   // Private tracking links must not leak through the Referer header or a shared cache.
   if (req.path.startsWith("/track") || req.path.startsWith("/desk") || req.path.startsWith("/account")) {
     res.setHeader("Referrer-Policy", "no-referrer");

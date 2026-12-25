@@ -45,3 +45,11 @@
 | 41 | A weekly note needs two cases that week, and an admin's approval | One case is not a trend. Without the LLM the draft is plain counts. |
 | 42 | `robots.txt` and `sitemap.xml` are routes | They use the site's own address, and a new case is listed at once. |
 | 43 | Official figures are seeded only after reading them in the published document | Page, publisher and date are kept in SOURCES.md. |
+| 44 | Emergency steps live in one Python file and one API answer | The site, the phone app and later the offline copy all show the same words. Contacts stay in the database, where staff edit them. |
+| 45 | Nothing typed for a GD draft or evidence pack is stored | It holds a name, an address and a story. The PDF is built in memory and sent back. |
+| 46 | We do not ask for an NID, even though the police form does | The draft leaves a line to fill in by hand. |
+| 47 | A person's own words are copied, not translated, into both drafts | A machine translation in a police paper could change a fact. |
+| 48 | Unconfirmed phone numbers are folded away and say so | A wrong number in the first hour costs money. |
+| 49 | Emergency pages have their own Bangla switch, in the address | It works without scripts, and whatever language the rest of the site uses. |
+| 50 | "Leave this page fast" appears on the blackmail path, with no referrer sent | The next site must not learn where the person was. |
+| 51 | PDF fonts are one joined file per weight | ReportLab could not mix our separate Latin and Bangla files in one line. |

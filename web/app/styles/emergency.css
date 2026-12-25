@@ -1,0 +1,42 @@
+/* Emergency mode: one thing at a time, large targets, nothing to admire */
+main:has(> .em, > div > .em) { padding-top: 22px; }
+.em-tools { justify-content: flex-end; margin-bottom: 10px; }
+.em-choices { list-style: none; margin: 28px 0 44px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.em-choices.wide { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); margin-top: 16px; }
+.em-choices li { margin: 0; max-width: none; }
+.em-choices a { display: flex; align-items: center; min-height: 76px; padding: 12px 18px; background: var(--sheet); border: 2px solid var(--control); border-left: 7px solid var(--thread); border-radius: 2px; font: 650 1.16rem/1.3 var(--display); text-decoration: none; }
+.em-choices a:hover { border-color: var(--thread); }
+.em-danger { border-top: 1px solid var(--line); padding-top: 24px; }
+
+.calls { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 14px; max-width: 560px; }
+.calls li { margin: 0; } .calls p { margin: 6px 0 0; }
+.call { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 18px; min-height: 62px; padding: 8px 18px; background: var(--thread); color: var(--sheet); border-radius: 3px; text-decoration: none; font-weight: 600; }
+.unsure { margin: 0 0 16px; } .unsure summary { padding: 10px 0; cursor: pointer; }
+.call:hover { background: color-mix(in srgb, var(--thread) 88%, var(--ink)); }
+.call strong { font: 750 1.55rem/1.1 var(--display); font-stretch: 112%; letter-spacing: .01em; }
+
+/* The security thread is the progress line: pale ahead, woven solid behind */
+.em-steps { list-style: none; counter-reset: step; padding: 0; margin: 34px 0 0; max-width: 720px; }
+.em-steps > li { position: relative; max-width: none; margin: 0; padding: 0 0 44px 46px; }
+.em-steps > li::before { content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(var(--thread) 0 15px, transparent 15px 22px); opacity: .28; }
+.em-steps > li[data-done]::before { opacity: 1; background: var(--thread); }
+.em-steps > li[aria-current]::before { opacity: 1; }
+.em-steps > li[data-done] { padding-bottom: 26px; }
+.em-steps > li { counter-increment: step; }
+.em-steps h2::before { content: counter(step) ". "; }
+:lang(bn) .em-steps h2::before { content: counter(step, bengali) ". "; }
+.em-steps h2 { margin: 0; outline-offset: 6px; scroll-margin-top: 92px; font-size: 1.45rem; }
+.em-steps > li[data-done] h2 { color: var(--muted); font-size: 1.15rem; }
+.em-steps > li:not([data-done], [aria-current]) .call { background: transparent; color: var(--ink); border: 2px solid var(--control); }
+.em-do { margin: 14px 0 18px; font-size: 1.08rem; } .em-do li { margin-bottom: .5em; }
+.em-say { margin: 0 0 20px; padding: 14px 20px; background: var(--sheet); border: 1px solid var(--line); max-width: 560px; }
+.em-say p { margin: 0 0 4px; } .em-say p:last-child { margin: 0; font-size: 1.08rem; }
+.em-after { border-top: 1px solid var(--line); padding-top: 20px; color: var(--muted); max-width: 720px; }
+
+.papers h2 { margin: 44px 0 16px; scroll-margin-top: 92px; }
+.papers form > h2:first-child { margin-top: 32px; }
+.em-draft { margin-bottom: 30px; } .em-draft textarea { background: var(--sheet); line-height: 1.7; } .em-draft .field { margin-bottom: 10px; }
+.em-moments { list-style: none; padding: 0; margin: 14px 0; }
+.em-moments li { max-width: none; display: grid; grid-template-columns: 9.5rem 1fr auto; gap: 12px; align-items: end; margin-bottom: 14px; }
+@media (max-width: 560px) { .em-moments li { grid-template-columns: 1fr; border-left: 6px solid var(--thread); padding-left: 14px; gap: 8px; justify-items: start; } .em-moments label { width: 100%; } }
+@media print { .em-tools, .em-steps button { display: none; } }

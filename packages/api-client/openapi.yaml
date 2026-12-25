@@ -819,6 +819,75 @@ paths:
                 items:
                   $ref: '#/components/schemas/District'
           description: ''
+  /api/v1/emergency/:
+    get:
+      operationId: v1_emergency_retrieve
+      description: Everything emergency mode needs in one answer, so the phone app
+        can keep it for when there is no network.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Emergency'
+          description: ''
+  /api/v1/emergency/draft/:
+    post:
+      operationId: v1_emergency_draft_create
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FactsRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FactsRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FactsRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GdDraft'
+          description: ''
+  /api/v1/emergency/pack/:
+    post:
+      operationId: v1_emergency_pack_create
+      description: A PDF for the police station or the bank. Made in memory and never
+        saved.
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PackRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+          description: ''
   /api/v1/home/:
     get:
       operationId: v1_home_retrieve
@@ -1581,6 +1650,18 @@ components:
           type: string
       required:
       - contact
+    ContactWay539Enum:
+      enum:
+      - phone
+      - sms
+      - facebook
+      - messenger
+      - whatsapp
+      - telegram
+      - website
+      - in_person
+      - other
+      type: string
     ContactWayEb1Enum:
       enum:
       - phone
@@ -2133,6 +2214,133 @@ components:
       - name
       - name_bn
       - slug
+    Emergency:
+      type: object
+      properties:
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencyStep'
+        choices:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmergencyChoice'
+        contacts:
+          type: array
+          items:
+            $ref: '#/components/schemas/HelpLine'
+      required:
+      - choices
+      - contacts
+      - steps
+    EmergencyChoice:
+      type: object
+      properties:
+        slug:
+          type: string
+        label:
+          type: string
+        label_bn:
+          type: string
+        payment_method:
+          type: string
+        steps:
+          type: array
+          items:
+            type: string
+      required:
+      - label
+      - label_bn
+      - payment_method
+      - slug
+      - steps
+    EmergencyStep:
+      type: object
+      properties:
+        slug:
+          type: string
+        group:
+          type: string
+          description: Which contacts belong here.
+        title:
+          type: string
+        title_bn:
+          type: string
+        do:
+          type: array
+          items:
+            $ref: '#/components/schemas/ThingToDo'
+        say:
+          allOf:
+          - $ref: '#/components/schemas/ThingToSay'
+          nullable: true
+      required:
+      - do
+      - group
+      - say
+      - slug
+      - title
+      - title_bn
+    FactsRequest:
+      type: object
+      description: 'All optional: an empty part becomes a dotted line to fill in by
+        hand.'
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        father:
+          type: string
+          maxLength: 100
+        mother:
+          type: string
+          maxLength: 100
+        address:
+          type: string
+          maxLength: 300
+        phone:
+          type: string
+          maxLength: 30
+        station:
+          type: string
+          description: Police station (thana).
+          maxLength: 80
+        district:
+          type: string
+          minLength: 1
+          nullable: true
+        date:
+          type: string
+          format: date
+          nullable: true
+        time:
+          type: string
+          format: time
+          nullable: true
+        contact_way:
+          oneOf:
+          - $ref: '#/components/schemas/ContactWay539Enum'
+          - $ref: '#/components/schemas/BlankEnum'
+        payment_method:
+          oneOf:
+          - $ref: '#/components/schemas/PaymentMethod50aEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        amount:
+          type: integer
+          maximum: 10000000000
+          minimum: 0
+          format: int64
+          nullable: true
+        transaction_ids:
+          type: string
+          maxLength: 300
+        used:
+          type: string
+          description: Numbers, accounts, pages or links they used.
+          maxLength: 600
+        what:
+          type: string
+          maxLength: 6000
     Found:
       type: object
       properties:
@@ -2157,11 +2365,67 @@ components:
       - link
       - facebook
       type: string
-    GroupEnum:
+    GdDraft:
+      type: object
+      properties:
+        en:
+          type: string
+        bn:
+          type: string
+      required:
+      - bn
+      - en
+    HelpLine:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        name_bn:
+          type: string
+          maxLength: 100
+        number:
+          type: string
+          maxLength: 20
+        group:
+          allOf:
+          - $ref: '#/components/schemas/HelpLineGroupEnum'
+          description: The emergency step it is shown in.
+        purpose:
+          type: string
+          maxLength: 200
+        purpose_bn:
+          type: string
+          maxLength: 200
+        payment_method:
+          type: string
+          description: bkash, nagad, rocket, bank, card...
+          maxLength: 20
+        source_url:
+          oneOf:
+          - type: string
+            format: uri
+            maxLength: 400
+          - type: string
+            maxLength: 0
+        checked:
+          type: string
+          format: date
+          nullable: true
+          description: 'When we last saw this number on an official page. Empty: not
+            confirmed yet.'
+      required:
+      - checked
+      - name
+      - number
+      - purpose
+    HelpLineGroupEnum:
       enum:
-      - message
-      - link
-      - reports
+      - danger
+      - provider
+      - police
+      - women
+      - regulator
       type: string
     Home:
       type: object
@@ -2494,30 +2758,6 @@ components:
       - '45_59'
       - 60_plus
       type: string
-    NewStoryContactWayEnum:
-      enum:
-      - phone
-      - sms
-      - facebook
-      - messenger
-      - whatsapp
-      - telegram
-      - website
-      - in_person
-      - other
-      type: string
-    NewStoryPaymentMethodEnum:
-      enum:
-      - bkash
-      - nagad
-      - rocket
-      - bank
-      - card
-      - cash
-      - crypto
-      - other
-      - none
-      type: string
     NewStoryRequest:
       type: object
       properties:
@@ -2535,11 +2775,11 @@ components:
           nullable: true
         contact_way:
           oneOf:
-          - $ref: '#/components/schemas/NewStoryContactWayEnum'
+          - $ref: '#/components/schemas/ContactWay539Enum'
           - $ref: '#/components/schemas/BlankEnum'
         payment_method:
           oneOf:
-          - $ref: '#/components/schemas/NewStoryPaymentMethodEnum'
+          - $ref: '#/components/schemas/PaymentMethod50aEnum'
           - $ref: '#/components/schemas/BlankEnum'
         amount_lost:
           type: integer
@@ -2640,6 +2880,82 @@ components:
       - source_date
       - source_url
       - value
+    PackRequest:
+      type: object
+      description: 'All optional: an empty part becomes a dotted line to fill in by
+        hand.'
+      properties:
+        name:
+          type: string
+          maxLength: 100
+        father:
+          type: string
+          maxLength: 100
+        mother:
+          type: string
+          maxLength: 100
+        address:
+          type: string
+          maxLength: 300
+        phone:
+          type: string
+          maxLength: 30
+        station:
+          type: string
+          description: Police station (thana).
+          maxLength: 80
+        district:
+          type: string
+          minLength: 1
+          nullable: true
+        date:
+          type: string
+          format: date
+          nullable: true
+        time:
+          type: string
+          format: time
+          nullable: true
+        contact_way:
+          oneOf:
+          - $ref: '#/components/schemas/ContactWay539Enum'
+          - $ref: '#/components/schemas/BlankEnum'
+        payment_method:
+          oneOf:
+          - $ref: '#/components/schemas/PaymentMethod50aEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        amount:
+          type: integer
+          maximum: 10000000000
+          minimum: 0
+          format: int64
+          nullable: true
+        transaction_ids:
+          type: string
+          maxLength: 300
+        used:
+          type: string
+          description: Numbers, accounts, pages or links they used.
+          maxLength: 600
+        what:
+          type: string
+          maxLength: 6000
+        timeline:
+          type: string
+          description: 'JSON: [{"when": "...", "text": "..."}]'
+          maxLength: 20000
+        draft_en:
+          type: string
+          maxLength: 12000
+        draft_bn:
+          type: string
+          maxLength: 12000
+        images:
+          type: array
+          items:
+            type: string
+            format: binary
+          maxItems: 8
     PageLink:
       type: object
       properties:
@@ -2923,6 +3239,18 @@ components:
         note:
           type: string
           maxLength: 300
+    PaymentMethod50aEnum:
+      enum:
+      - bkash
+      - nagad
+      - rocket
+      - bank
+      - card
+      - cash
+      - crypto
+      - other
+      - none
+      type: string
     PaymentMethod78cEnum:
       enum:
       - bkash
@@ -3169,7 +3497,7 @@ components:
         why:
           type: string
         group:
-          $ref: '#/components/schemas/GroupEnum'
+          $ref: '#/components/schemas/ReasonGroupEnum'
         spans:
           type: array
           items:
@@ -3186,6 +3514,12 @@ components:
       - spans
       - title
       - why
+    ReasonGroupEnum:
+      enum:
+      - message
+      - link
+      - reports
+      type: string
     RegionEnum:
       enum:
       - bd
@@ -3856,6 +4190,26 @@ components:
           description: The private tracking code. Shown once.
       required:
       - token
+    ThingToDo:
+      type: object
+      properties:
+        text:
+          type: string
+        text_bn:
+          type: string
+      required:
+      - text
+      - text_bn
+    ThingToSay:
+      type: object
+      properties:
+        text:
+          type: string
+        text_bn:
+          type: string
+      required:
+      - text
+      - text_bn
     Token:
       type: object
       properties:

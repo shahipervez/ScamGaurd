@@ -31,7 +31,7 @@ export function Header() {
           <Link className="btn alarm small sos" to="/emergency">{t("I was just scammed")}</Link>
         </div>
       </header>
-      {pathname !== "/emergency" && (
+      {!pathname.startsWith("/emergency") && (
         <div className="sos-bar"><Link className="btn alarm" to="/emergency">{t("I was just scammed")}</Link></div>
       )}
     </>

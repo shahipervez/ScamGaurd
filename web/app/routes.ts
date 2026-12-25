@@ -13,6 +13,8 @@ export default [
   route("cases", "routes/cases.tsx"),
   route("cases/:id", "routes/case.tsx"),
   route("numbers", "routes/numbers.tsx"),
+  route("emergency", "routes/emergency.tsx"),
+  route("emergency/papers", "routes/papers.tsx"),
   route("search", "routes/search.tsx"),
   route("sitemap.xml", "routes/sitemap.ts"),
   route("robots.txt", "routes/robots.ts"),

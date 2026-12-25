@@ -461,6 +461,56 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/emergency/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Everything emergency mode needs in one answer, so the phone app can keep it for when there is no network. */
+        get: operations["v1_emergency_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/emergency/draft/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["v1_emergency_draft_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/emergency/pack/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description A PDF for the police station or the bank. Made in memory and never saved. */
+        post: operations["v1_emergency_pack_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/home/": {
         parameters: {
             query?: never;
@@ -795,6 +845,8 @@ export interface components {
             contact: string;
         };
         /** @enum {string} */
+        ContactWay539Enum: "phone" | "sms" | "facebook" | "messenger" | "whatsapp" | "telegram" | "website" | "in_person" | "other";
+        /** @enum {string} */
         ContactWayEb1Enum: "phone" | "sms" | "facebook" | "messenger" | "whatsapp" | "telegram" | "website" | "in_person" | "other";
         Coverage: {
             id: string;
@@ -978,6 +1030,50 @@ export interface components {
             name: string;
             name_bn: string;
         };
+        Emergency: {
+            steps: components["schemas"]["EmergencyStep"][];
+            choices: components["schemas"]["EmergencyChoice"][];
+            contacts: components["schemas"]["HelpLine"][];
+        };
+        EmergencyChoice: {
+            slug: string;
+            label: string;
+            label_bn: string;
+            payment_method: string;
+            steps: string[];
+        };
+        EmergencyStep: {
+            slug: string;
+            /** @description Which contacts belong here. */
+            group: string;
+            title: string;
+            title_bn: string;
+            do: components["schemas"]["ThingToDo"][];
+            say: components["schemas"]["ThingToSay"] | null;
+        };
+        /** @description All optional: an empty part becomes a dotted line to fill in by hand. */
+        FactsRequest: {
+            name?: string;
+            father?: string;
+            mother?: string;
+            address?: string;
+            phone?: string;
+            /** @description Police station (thana). */
+            station?: string;
+            district?: string | null;
+            /** Format: date */
+            date?: string | null;
+            /** Format: time */
+            time?: string | null;
+            contact_way?: components["schemas"]["ContactWay539Enum"] | components["schemas"]["BlankEnum"];
+            payment_method?: components["schemas"]["PaymentMethod50aEnum"] | components["schemas"]["BlankEnum"];
+            /** Format: int64 */
+            amount?: number | null;
+            transaction_ids?: string;
+            /** @description Numbers, accounts, pages or links they used. */
+            used?: string;
+            what?: string;
+        };
         Found: {
             kind: components["schemas"]["FoundKindEnum"];
             shown: string;
@@ -987,8 +1083,29 @@ export interface components {
         };
         /** @enum {string} */
         FoundKindEnum: "phone" | "link" | "facebook";
+        GdDraft: {
+            en: string;
+            bn: string;
+        };
+        HelpLine: {
+            name: string;
+            name_bn?: string;
+            number: string;
+            /** @description The emergency step it is shown in. */
+            group?: components["schemas"]["HelpLineGroupEnum"];
+            purpose: string;
+            purpose_bn?: string;
+            /** @description bkash, nagad, rocket, bank, card... */
+            payment_method?: string;
+            source_url?: string;
+            /**
+             * Format: date
+             * @description When we last saw this number on an official page. Empty: not confirmed yet.
+             */
+            checked: string | null;
+        };
         /** @enum {string} */
-        GroupEnum: "message" | "link" | "reports";
+        HelpLineGroupEnum: "danger" | "provider" | "police" | "women" | "regulator";
         Home: {
             latest: components["schemas"]["LatestItem"][];
             featured: components["schemas"]["StoryDetail"] | null;
@@ -1091,16 +1208,12 @@ export interface components {
         NewDisputeTargetTypeEnum: "story" | "identifier" | "case" | "item" | "comment";
         /** @enum {string} */
         NewStoryAgeGroupEnum: "under_18" | "18_29" | "30_44" | "45_59" | "60_plus";
-        /** @enum {string} */
-        NewStoryContactWayEnum: "phone" | "sms" | "facebook" | "messenger" | "whatsapp" | "telegram" | "website" | "in_person" | "other";
-        /** @enum {string} */
-        NewStoryPaymentMethodEnum: "bkash" | "nagad" | "rocket" | "bank" | "card" | "cash" | "crypto" | "other" | "none";
         NewStoryRequest: {
             title: string;
             body: string;
             scam_type?: string | null;
-            contact_way?: components["schemas"]["NewStoryContactWayEnum"] | components["schemas"]["BlankEnum"];
-            payment_method?: components["schemas"]["NewStoryPaymentMethodEnum"] | components["schemas"]["BlankEnum"];
+            contact_way?: components["schemas"]["ContactWay539Enum"] | components["schemas"]["BlankEnum"];
+            payment_method?: components["schemas"]["PaymentMethod50aEnum"] | components["schemas"]["BlankEnum"];
             amount_lost?: number | null;
             district?: string | null;
             /** Format: date */
@@ -1133,6 +1246,34 @@ export interface components {
             source_url: string;
             /** Format: date */
             source_date: string;
+        };
+        /** @description All optional: an empty part becomes a dotted line to fill in by hand. */
+        PackRequest: {
+            name?: string;
+            father?: string;
+            mother?: string;
+            address?: string;
+            phone?: string;
+            /** @description Police station (thana). */
+            station?: string;
+            district?: string | null;
+            /** Format: date */
+            date?: string | null;
+            /** Format: time */
+            time?: string | null;
+            contact_way?: components["schemas"]["ContactWay539Enum"] | components["schemas"]["BlankEnum"];
+            payment_method?: components["schemas"]["PaymentMethod50aEnum"] | components["schemas"]["BlankEnum"];
+            /** Format: int64 */
+            amount?: number | null;
+            transaction_ids?: string;
+            /** @description Numbers, accounts, pages or links they used. */
+            used?: string;
+            what?: string;
+            /** @description JSON: [{"when": "...", "text": "..."}] */
+            timeline?: string;
+            draft_en?: string;
+            draft_bn?: string;
+            images?: string[];
         };
         PageLink: {
             path: string;
@@ -1286,6 +1427,8 @@ export interface components {
             note?: string;
         };
         /** @enum {string} */
+        PaymentMethod50aEnum: "bkash" | "nagad" | "rocket" | "bank" | "card" | "cash" | "crypto" | "other" | "none";
+        /** @enum {string} */
         PaymentMethod78cEnum: "bkash" | "nagad" | "rocket" | "bank" | "card" | "cash" | "crypto" | "other" | "none";
         Phrase: {
             text: string;
@@ -1367,10 +1510,12 @@ export interface components {
             code: string;
             title: string;
             why: string;
-            group: components["schemas"]["GroupEnum"];
+            group: components["schemas"]["ReasonGroupEnum"];
             /** @description [start, end] in the returned text, counted in UTF-16 units as JavaScript does. */
             spans: number[][];
         };
+        /** @enum {string} */
+        ReasonGroupEnum: "message" | "link" | "reports";
         /** @enum {string} */
         RegionEnum: "bd" | "world";
         RegisterRequest: {
@@ -1584,6 +1729,14 @@ export interface components {
         StoryReceived: {
             /** @description The private tracking code. Shown once. */
             token: string;
+        };
+        ThingToDo: {
+            text: string;
+            text_bn: string;
+        };
+        ThingToSay: {
+            text: string;
+            text_bn: string;
         };
         Token: {
             token: string;
@@ -2379,6 +2532,73 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["District"][];
+                };
+            };
+        };
+    };
+    v1_emergency_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Emergency"];
+                };
+            };
+        };
+    };
+    v1_emergency_draft_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["FactsRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["FactsRequest"];
+                "multipart/form-data": components["schemas"]["FactsRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GdDraft"];
+                };
+            };
+        };
+    };
+    v1_emergency_pack_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["PackRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
                 };
             };
         };

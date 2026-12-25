@@ -61,8 +61,8 @@ export function createClient(options: ClientOptions) {
       credentials: "same-origin",
     });
     if (res.status === 204) return undefined;
-    const json = (res.headers.get("content-type") ?? "").includes("json");
-    const data = json ? await res.json() : await res.text();
+    const type = res.headers.get("content-type") ?? "";
+    const data = type.includes("json") ? await res.json() : type.includes("pdf") ? await res.blob() : await res.text();
     if (!res.ok) throw new ApiError(res.status, data);
     return data;
   }

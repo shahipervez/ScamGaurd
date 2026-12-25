@@ -6,6 +6,7 @@ from collector import api as collector
 from core import views as core
 from desk import api as desk
 from scams import api as scams
+from scams import emergency
 from scams import public as pages
 from stories import api as stories
 
@@ -21,6 +22,9 @@ urlpatterns = [
     path("check/", checker.CheckView.as_view()),
     path("check/<str:public_id>/", checker.SharedCheckView.as_view()),
     path("scam-types/", scams.ScamTypesView.as_view()),
+    path("emergency/", emergency.EmergencyView.as_view()),
+    path("emergency/draft/", emergency.DraftView.as_view()),
+    path("emergency/pack/", emergency.PackView.as_view()),
     path("home/", pages.HomeView.as_view()),
     path("library/<slug:slug>/", pages.LibraryView.as_view()),
     path("cases/", pages.CasesView.as_view()),

@@ -197,7 +197,11 @@ class EmergencyContact(models.Model):
     name = models.CharField(max_length=100)
     name_bn = models.CharField(max_length=100, blank=True)
     number = models.CharField(max_length=20)
+    group = models.CharField(max_length=10, default="provider", help_text="The emergency step it is shown in.", choices=[
+        ("danger", "In danger now"), ("provider", "Bank or wallet company"),
+        ("police", "Police"), ("women", "Police, for women"), ("regulator", "If they do not help")])
     purpose = models.CharField(max_length=200)
+    purpose_bn = models.CharField(max_length=200, blank=True)
     payment_method = models.CharField(max_length=20, blank=True, help_text="bkash, nagad, rocket, bank, card...")
     source_url = models.URLField(max_length=400, blank=True)
     checked_at = models.DateField(null=True, blank=True, help_text="Empty = not yet confirmed on an official page.")

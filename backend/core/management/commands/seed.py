@@ -25,9 +25,9 @@ class Command(BaseCommand):
                 name=name, name_bn=bn, division=division, lat=float(lat), lon=float(lon)))
         for i, data in enumerate(SCAM_TYPES):
             ScamType.objects.get_or_create(slug=data["slug"], defaults={**data, "order": i})
-        for i, (name, bn, number, purpose, method, url, checked) in enumerate(places.CONTACTS):
+        for i, (name, bn, number, group, purpose, purpose_bn, method, url, checked) in enumerate(places.CONTACTS):
             EmergencyContact.objects.get_or_create(number=number, defaults=dict(
-                name=name, name_bn=bn, purpose=purpose, payment_method=method, source_url=url, order=i,
+                name=name, name_bn=bn, group=group, purpose=purpose, purpose_bn=purpose_bn, payment_method=method, source_url=url, order=i,
                 checked_at=date.fromisoformat(checked) if checked else None))
         for label, value, period, publisher, url, dated in places.OFFICIAL:
             OfficialStat.objects.get_or_create(label=label, period=period, defaults=dict(

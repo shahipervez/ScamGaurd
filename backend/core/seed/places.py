@@ -66,21 +66,23 @@ Tangail|টাঙ্গাইল|Dhaka|24.25|89.92
 Thakurgaon|ঠাকুরগাঁও|Rangpur|26.03|88.46
 """.strip().splitlines()
 
-# name, name_bn, number, purpose, payment_method, source_url, checked
+# name, name_bn, number, group, purpose, purpose_bn, payment_method, source_url, checked. Empty source = not confirmed yet
+PAY = ("Ask them to stop the payment and secure your account.", "টাকা আটকাতে এবং অ্যাকাউন্ট সুরক্ষিত করতে বলুন।")
+CYBER = ("Report online and mobile banking fraud.", "অনলাইন ও মোবাইল ব্যাংকিং প্রতারণার অভিযোগ জানান।")
 CONTACTS = [
-    ("National emergency line", "জাতীয় জরুরি সেবা", "999", "Police, fire and ambulance. Call if you are in danger now.", "", "", None),
-    ("bKash", "বিকাশ", "16247", "Ask them to stop the payment and secure your account.", "bkash",
-     "https://www.bkash.com/en/customer-service/contact-us", "2026-12-25"),
-    ("Nagad", "নগদ", "16167", "Ask them to stop the payment and secure your account.", "nagad",
-     "https://nagad.com.bd/en/contact/", "2026-12-25"),
-    ("Rocket", "রকেট", "16216", "Ask them to stop the payment and secure your account.", "rocket", "", None),
-    ("Bangladesh Bank", "বাংলাদেশ ব্যাংক", "16236", "Complain about a bank or mobile wallet that did not help you.", "",
-     "https://www.bb.org.bd/en/index.php", "2026-12-25"),
-    ("CID Cyber Police Centre", "সিআইডি সাইবার পুলিশ সেন্টার", "01320010148", "Report online and mobile banking fraud.", "",
+    ("National emergency line", "জাতীয় জরুরি সেবা", "999", "danger", "Police, fire and ambulance. Call if you are in danger now.",
+     "পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স। এখনই বিপদে থাকলে ফোন করুন।", "", "https://fireservice.gov.bd/", "2026-12-25"),
+    ("bKash", "বিকাশ", "16247", "provider", *PAY, "bkash", "https://www.bkash.com/en/customer-service/contact-us", "2026-12-25"),
+    ("Nagad", "নগদ", "16167", "provider", *PAY, "nagad", "https://nagad.com.bd/en/contact/", "2026-12-25"),
+    ("Rocket", "রকেট", "16216", "provider", *PAY, "rocket", "https://www.dutchbanglabank.com/electronic-banking/debit-cards.html", "2026-12-25"),
+    ("Bangladesh Bank", "বাংলাদেশ ব্যাংক", "16236", "regulator", "Complain about a bank or mobile wallet that did not help you.",
+     "ব্যাংক বা মোবাইল ওয়ালেট সাহায্য না করলে অভিযোগ করুন।", "", "https://www.bb.org.bd/en/index.php", "2026-12-25"),
+    ("CID Cyber Police Centre", "সিআইডি সাইবার পুলিশ সেন্টার", "01320010148", "police", *CYBER, "",
      "https://dss.barisal.gov.bd/pages/news/6a4a2e8cdfa702faca0d0010", "2026-12-25"),
-    ("CID Cyber Police Centre (second line)", "সিআইডি সাইবার পুলিশ সেন্টার", "01320010146", "Report online and mobile banking fraud.", "", "", None),
-    ("CID Cyber Police Centre (third line)", "সিআইডি সাইবার পুলিশ সেন্টার", "01320010147", "Report online and mobile banking fraud.", "", "", None),
-    ("Police Cyber Support for Women", "পুলিশ সাইবার সাপোর্ট ফর উইমেন", "01320000888", "Harassment, fake profiles and blackmail against women. Staffed by women.", "",
+    ("CID Cyber Police Centre (second line)", "সিআইডি সাইবার পুলিশ সেন্টার (দ্বিতীয় নম্বর)", "01320010146", "police", *CYBER, "", "", None),
+    ("CID Cyber Police Centre (third line)", "সিআইডি সাইবার পুলিশ সেন্টার (তৃতীয় নম্বর)", "01320010147", "police", *CYBER, "", "", None),
+    ("Police Cyber Support for Women", "পুলিশ সাইবার সাপোর্ট ফর উইমেন", "01320000888", "women", "Harassment, fake profiles and blackmail against women. Staffed by women.",
+     "নারীদের হয়রানি, ভুয়া প্রোফাইল ও ব্ল্যাকমেইলের অভিযোগ। নারী পুলিশ সদস্যরা কথা বলেন।", "",
      "https://police.portal.gov.bd/pages/static-pages/6922df86933eb65569e228c0", "2026-12-25"),
 ]
 
