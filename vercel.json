@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "services": {
+    "web": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "web/Dockerfile",
+      "bindings": [{ "type": "service", "service": "backend", "format": "url", "env": "API_URL" }]
+    },
+    "backend": { "root": "backend/", "runtime": "container", "entrypoint": "Dockerfile" }
+  },
+  "rewrites": [{ "source": "/(.*)", "destination": { "service": "web" } }],
+  "schedules": {
+    "collect": { "schedule": "7 */3 * * *", "timezone": "Asia/Dhaka", "root": "backend", "entrypoint": "Dockerfile", "run": ["python", "manage.py", "scheduled", "collect-hourly"] },
+    "refresh-youtube": { "schedule": "20 4 * * *", "timezone": "Asia/Dhaka", "root": "backend", "entrypoint": "Dockerfile", "run": ["python", "manage.py", "scheduled", "refresh-youtube-daily"] },
+    "retention": { "schedule": "40 3 * * *", "timezone": "Asia/Dhaka", "root": "backend", "entrypoint": "Dockerfile", "run": ["python", "manage.py", "scheduled", "retention-daily"] },
+    "trend-drafts": { "schedule": "0 6 * * 6", "timezone": "Asia/Dhaka", "root": "backend", "entrypoint": "Dockerfile", "run": ["python", "manage.py", "scheduled", "trend-drafts-weekly"] },
+    "email-digest": { "schedule": "0 9 * * 0", "timezone": "Asia/Dhaka", "root": "backend", "entrypoint": "Dockerfile", "run": ["python", "manage.py", "scheduled", "email-digest-weekly"] }
+  }
+}

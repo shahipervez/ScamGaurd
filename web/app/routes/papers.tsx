@@ -8,6 +8,7 @@ import { api, ApiError, orNull, serverApi } from "~/lib/api";
 import { useT } from "~/lib/i18n";
 import { CONTACT, PAYMENT } from "~/lib/labels";
 import { seo } from "~/lib/seo";
+import { shrink } from "~/lib/shrink";
 import type { Route } from "./+types/papers";
 
 export const loader = async ({ request }: Route.LoaderArgs) => ({ districts: (await orNull(serverApi(request).get("/api/v1/districts/"))) ?? [] });
@@ -53,8 +54,8 @@ function Papers({ districts }: Route.ComponentProps["loaderData"]) {
     const rows = moments.filter((m) => m.text.trim()).map(({ when, text }) => ({ when, text }));
     if (rows.length) d.set("timeline", JSON.stringify(rows));
     d.set("draft_en", draft!.en); d.set("draft_bn", draft!.bn);
-    files.forEach((f) => d.append("images", f));
     setBusy("pack"); setErrors({});
+    (await shrink(files)).forEach((f) => d.append("images", f));
     try {
       const blob = (await api.post("/api/v1/emergency/pack/", { body: d })) as unknown as Blob;
       const url = URL.createObjectURL(blob);

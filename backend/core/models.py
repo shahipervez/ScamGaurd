@@ -24,6 +24,17 @@ class District(models.Model):
         return self.name
 
 
+class StoredFile(models.Model):
+    """One uploaded file, when files live in the database. See core/files.py."""
+    space = models.CharField(max_length=10)
+    name = models.CharField(max_length=200)
+    data = models.BinaryField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["space", "name"], name="one_file_per_name")]
+
+
 class ThemeSetting(models.Model):
     """The newest active row wins. Older rows stay, so a colour change can be undone."""
     tokens = models.JSONField(default=dict)

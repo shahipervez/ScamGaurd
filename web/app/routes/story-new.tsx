@@ -7,6 +7,7 @@ import { api, ApiError, orNull, serverApi } from "~/lib/api";
 import { useT } from "~/lib/i18n";
 import { AGE, CONTACT, PAYMENT } from "~/lib/labels";
 import { seo } from "~/lib/seo";
+import { shrink } from "~/lib/shrink";
 import type { Route } from "./+types/story-new";
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -49,11 +50,11 @@ export default function NewStory({ loaderData: { types, districts } }: Route.Com
     if (part < 3) { if (check()) go(part + 1); return; }
     const d = new FormData(form.current!);
     d.delete("images");
-    files.forEach((f) => d.append("images", f));
     for (const [k, v] of [...d.entries()]) if (v === "" && k !== "website") d.delete(k);
     if (d.get("agree") !== "true") return setErrors({ agree: t("Please confirm this before you send it.") });
     setBusy(true);
     setErrors({});
+    (await shrink(files)).forEach((f) => d.append("images", f));
     try {
       const r = await api.post("/api/v1/stories/", { body: d });
       moved.current = true;

@@ -3,6 +3,7 @@ import "~/styles/checker.css";
 import { LightSheet } from "~/components/LightSheet";
 import { MoreAbout, NextSteps, Verdict } from "~/components/Verdict";
 import { api, ApiError, type Schemas } from "~/lib/api";
+import { shrink } from "~/lib/shrink";
 import { useT } from "~/lib/i18n";
 
 const EXAMPLE = "প্রিয় গ্রাহক, আপনার বিকাশ একাউন্ট আজ বন্ধ হয়ে যাবে। চালু রাখতে এখনই ওটিপি কোডটি বলুন অথবা এই লিংকে ক্লিক করুন: bkash-kyc.example.top\nকাউকে বলবেন না।";
@@ -44,11 +45,11 @@ export function Checker({ heading = true }: { heading?: boolean }) {
     if (text.trim()) send({ text });
     else { setError(t("Paste a message, number or link first.")); field.current?.focus(); }
   };
-  const image = (file?: File | null) => {
+  const image = async (file?: File | null) => {
     if (!file) return;
     if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) return setError(t("Use a screenshot in JPG, PNG or WebP."));
     const form = new FormData();
-    form.append("image", file);
+    form.append("image", (await shrink([file]))[0]!);
     send(form);
   };
   const paste = (e: ClipboardEvent) => {

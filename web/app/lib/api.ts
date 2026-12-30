@@ -24,7 +24,7 @@ export function serverApi(request: Request) {
   if (cookie) headers.cookie = cookie;
   const ip = request.headers.get("x-forwarded-for");
   if (ip) headers["x-forwarded-for"] = ip;
-  return createClient({ baseUrl: base.replace(/\/$/, ""), headers: () => headers, timeoutMs: 8000 });
+  return createClient({ baseUrl: base.replace(/\/$/, ""), headers: () => headers, timeoutMs: Number(process.env.API_TIMEOUT_MS ?? 8000) });
 }
 
 /** Turn "not found" from the API into a real 404 page, and an outage into a clear 503. */

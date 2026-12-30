@@ -42,8 +42,9 @@ app.get("/healthz", (_req, res) => res.json({ ok: true }));
 function proxy(req, res) {
   const client = API.protocol === "https:" ? https : http;
   const upstream = client.request(
-    { hostname: API.hostname, port: API.port, method: req.method, path: req.originalUrl, timeout: 60_000,
-      headers: { ...req.headers, "x-forwarded-proto": req.headers["x-forwarded-proto"] ?? "http" } },
+    { hostname: API.hostname, port: API.port, method: req.method, path: API.pathname.replace(/\/$/, "") + req.originalUrl, timeout: 60_000,
+      // Over https the other side is a host's own router, which finds Django by this name.
+      headers: { ...req.headers, ...(API.protocol === "https:" && { host: API.host }), "x-forwarded-proto": req.headers["x-forwarded-proto"] ?? "http" } },
     (answer) => { res.writeHead(answer.statusCode ?? 502, answer.headers); answer.pipe(res); },
   );
   upstream.on("timeout", () => upstream.destroy());
