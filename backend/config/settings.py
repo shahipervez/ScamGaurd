@@ -89,9 +89,16 @@ TEMPLATES = [{
 DATABASES = {"default": dj_database_url.parse(
     env("DATABASE_URL", "postgres://scamguard:devpass@127.0.0.1:5432/scamguard"), conn_max_age=60)}
 
+# For hosts without Redis or a lasting disk (Vercel): rate limits, caches and uploaded files live in PostgreSQL.
+KEEP_IN_DATABASE = env_bool("KEEP_IN_DATABASE")
+if KEEP_IN_DATABASE:  # such hosts put a connection pooler in front, which cannot hold cursors open
+    DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
+
 REDIS_URL = env("REDIS_URL")
 if REDIS_URL:
     CACHES = {"default": {"BACKEND": "django.core.cache.backends.redis.RedisCache", "LOCATION": REDIS_URL}}
+elif KEEP_IN_DATABASE:  # `manage.py createcachetable` makes the table
+    CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "cache"}}
 else:
     # Fine for one developer. Production needs Redis so rate limits are shared between processes.
     CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
@@ -157,6 +164,9 @@ STORAGES = {
                 "OPTIONS": {"location": str(PRIVATE_MEDIA_ROOT), "base_url": None}},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
+if KEEP_IN_DATABASE:
+    STORAGES["default"] = {"BACKEND": "core.files.DatabaseStorage"}
+    STORAGES["private"] = {"BACKEND": "core.files.DatabaseStorage", "OPTIONS": {"space": "private"}}
 UPLOAD_MAX_MB = 8
 UPLOAD_MAX_FILES = 6
 DATA_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024

@@ -1,8 +1,8 @@
 import re
 from datetime import timedelta
-from pathlib import Path
 
 from django.conf import settings
+from django.core.files.storage import default_storage
 from django.db import connection
 from django.http import Http404, HttpResponse, JsonResponse
 from django.utils import timezone
@@ -67,7 +67,8 @@ def media(request, path):
     if not re.fullmatch(r"[a-z]+/\d{4}/\d{2}/[0-9a-f]+\.(webp|png)", path):
         raise Http404
     try:  # read whole and closed at once: an open file would block a takedown on Windows
-        data = (Path(settings.MEDIA_ROOT) / path).read_bytes()
+        with default_storage.open(path) as f:
+            data = f.read()
     except OSError:
         raise Http404 from None
     return HttpResponse(data, content_type="image/" + path.rsplit(".", 1)[1], headers={"Cache-Control": "public, max-age=3600"})

@@ -1,0 +1,19 @@
+# Read instead of .gitignore when the project is sent to Vercel.
+.env
+.env.*
+.git
+.venv
+.vercel
+node_modules
+build
+.react-router
+__pycache__
+.pytest_cache
+.ruff_cache
+*.log
+mobile
+docs
+backend/media
+backend/private_media
+backend/staticfiles
+backend/tests

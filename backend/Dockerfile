@@ -7,4 +7,4 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 RUN DEBUG=1 python manage.py collectstatic --noinput && useradd -r app && mkdir -p media private_media && chown -R app media private_media
 USER app
-CMD ["gunicorn", "config.wsgi", "-b", "0.0.0.0:8000", "-w", "2"]
+CMD ["sh", "-c", "exec gunicorn config.wsgi -b 0.0.0.0:${PORT:-8000} -w 2 --timeout 60"]
