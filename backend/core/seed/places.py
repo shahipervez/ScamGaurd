@@ -123,6 +123,7 @@ SOURCES = [
     ("yt-search", "YouTube keyword search", "youtube_search",
      "বিকাশ প্রতারণা|অনলাইন প্রতারণা|telegram task scam bangladesh|ভুয়া চাকরি প্রতারণা|bkash scam|বিদেশ পাঠানোর নামে প্রতারণা|loan app scam bangladesh|মোবাইল ব্যাংকিং প্রতারক",
      "bd", False, True, 120, "One keyword per run, in turn. 12 of the 100 daily searches."),
-    ("facebook-links", "Links people paste", "manual", "", "bd", False, True, 60, "Shown through Meta's oEmbed. Always reviewed."),
+    ("facebook-links", "Links people paste", "manual", "", "bd", False, True, 60, "Shown in Facebook's own post frame. Always reviewed."),
+    ("video-archive", "Videos and posts we looked up", "manual", "", "bd", False, True, 60, "From core/seed/archive.json, through the import_archive command."),
     ("facebook-pages", "Facebook pages", "facebook_page", "", "bd", False, False, 60, "Needs Page Public Content Access from Meta."),
 ]

@@ -2,11 +2,9 @@
 import re
 from urllib.parse import urlsplit
 
-from django.db.models import Exists, OuterRef, Prefetch, Q
-from django.http import Http404, HttpResponse
+from django.db.models import Count, Exists, F, OuterRef, Prefetch, Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
-from django.views.decorators.clickjacking import xframe_options_sameorigin
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import generics, serializers
 from rest_framework.response import Response
@@ -20,7 +18,6 @@ from core.text import language_of, normalise_url, title_key
 from scams.models import LegalStatus, ScamType
 
 from . import quota
-from .adapters import NotConnected, SourceError, oembed
 from .models import CollectedItem, Source, SourceRun
 from .pipeline import attach_case, hide_numbers, url_key
 from .relevance import may_name_a_person
@@ -81,7 +78,8 @@ def latest(items=None):
     at, pk = OuterRef("published_at"), OuterRef("pk")
     newer = visible().filter(case=OuterRef("case")).filter(Q(published_at__gt=at) | Q(published_at=at, pk__gt=pk))
     return ((visible() if items is None else items).filter(Q(case=None) | ~Exists(newer)).select_related("source", "scam_type", "district", "case")
-            .prefetch_related(Prefetch("case__items", visible().select_related("source"), to_attr="shown")))
+            .prefetch_related(Prefetch("case__items", visible().select_related("source"), to_attr="shown"))
+            .order_by(F("published_at").desc(nulls_last=True), "-pk"))
 
 
 class LatestView(generics.ListAPIView):
@@ -102,6 +100,24 @@ class LatestView(generics.ListAPIView):
                                OpenApiParameter("type"), OpenApiParameter("district")])
     def get(self, request, *args, **kwargs):
         return super().get(request, *args, **kwargs)
+
+
+class KindCount(TypeName):
+    count = serializers.IntegerField()
+
+    class Meta(TypeName.Meta):
+        fields = [*TypeName.Meta.fields, "count"]
+
+
+class LatestTypesView(APIView):
+    """The kinds of scam that have videos or posts, most covered first. For the filter."""
+
+    @extend_schema(parameters=[OpenApiParameter("kind", enum=["news", "video", "post"])], responses=KindCount(many=True))
+    def get(self, request):
+        rows = visible().filter(source__region="bd")
+        if request.query_params.get("kind") in {"news", "video", "post"}:
+            rows = rows.filter(kind=request.query_params["kind"])
+        return Response(KindCount(ScamType.objects.filter(items__in=rows).annotate(count=Count("items")).order_by("-count", "name"), many=True).data)
 
 
 POST_HOSTS = re.compile(r"(?:^|\.)(?:facebook\.com|fb\.watch)$")
@@ -143,27 +159,6 @@ class PasteLinkView(APIView):
             external_id=found.group(1) if found else "", channel_name="YouTube" if found else "Facebook", language=language_of(about),
             published_at=timezone.now(), flags=["Pasted by a visitor"], status="held"))
         return Response(status=202)
-
-
-FRAME = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer">
-<style>body{margin:0;font:16px sans-serif}</style>"""
-
-
-@xframe_options_sameorigin
-def embed(request, public_id):
-    """Meta's own embed code, alone in a sandboxed frame so its script never touches our page."""
-    item = visible().filter(public_id=public_id, kind="post").first()
-    if not item:
-        raise Http404
-    try:
-        html = oembed(item.url)
-    except (NotConnected, SourceError):
-        return HttpResponse(status=503)
-    res = HttpResponse(FRAME + html)
-    res["Content-Security-Policy"] = ("sandbox allow-scripts allow-popups; default-src 'none'; "
-                                      "style-src 'unsafe-inline' https://*.facebook.com https://*.fbcdn.net; "
-                                      "script-src 'unsafe-inline' https://connect.facebook.net; frame-src https://www.facebook.com; img-src https: data:")
-    return res
 
 
 # --- Staff ------------------------------------------------------------------------------------------------------

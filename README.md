@@ -40,6 +40,7 @@ docker compose exec backend python manage.py createsuperuser
 Remove the sample stories. Set `SAMPLES=0` in `.env` too, or the next start adds them again:
 
 ```
+docker compose exec backend python manage.py import_archive   # adds the looked-up videos and posts
 docker compose exec backend python manage.py remove_samples
 ```
 
@@ -88,7 +89,7 @@ Everything works without keys. A missing one shows "Not connected" on the staff 
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | Browser alerts | `python manage.py vapid` | Free, made on your computer | Alerts are shown on the site |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHANNEL_ID` | Alerts in a Telegram channel | [@BotFather](https://core.telegram.org/bots#how-do-i-create-a-bot) | Free | Alerts are shown on the site |
 | `EMAIL_HOST` and the other `EMAIL_` settings | Email alerts and weekly digest | Any SMTP account | Depends on the provider | Digests are written, not sent |
-| `META_ACCESS_TOKEN` | Facebook post previews | [Meta App Review](https://developers.facebook.com/docs/features-reference/meta-oembed-read) and business verification | Free after approval | Pasted links open on Facebook |
+| `META_ACCESS_TOKEN` | Used together with the next row | A Meta developer app | Free | Posts still open in Facebook's own frame |
 | `META_PAGE_CONTENT_APPROVED` | Reading public Facebook Pages | [Meta App Review](https://developers.facebook.com/docs/features-reference/page-public-content-access) | Free after approval | People paste links or send screenshots |
 | `VOICE_MODEL` | Voice notes as text in Check a deal | `pip install -r requirements-voice.txt`, then a [faster-whisper](https://github.com/SYSTRAN/faster-whisper) model name such as `small` | Free, on your own server | People type what they heard |
 | `CLAMAV_HOST` | Virus scan of pictures | Run [ClamAV](https://docs.clamav.net/) | Free | Pictures are still rebuilt from pixels |

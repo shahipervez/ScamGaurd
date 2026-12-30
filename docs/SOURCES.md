@@ -26,7 +26,8 @@ Every address below was requested on 25 December 2026 with the crawler's own use
 | BGD e-GOV CIRT | 404 | No feed found. Off |
 | Scamwatch (Australia) | 403 | Refused. Off |
 | YouTube Data API | channels, uploads lists, `search.list` | Built and tested with recorded answers. **Not connected**: needs a free key |
-| Facebook posts | Meta oEmbed Read | Built. **Not connected**: needs App Review and business verification ([Meta](https://developers.facebook.com/docs/features-reference/meta-oembed-read)) |
+| Facebook posts | Facebook's public post frame, opened by a click | Working, no token needed. 21 public posts were looked up by hand. New ones come from pasted links |
+| Older YouTube videos | Looked up by hand, each checked with YouTube | Working. 203 videos in `core/seed/archive.json`, added with `manage.py import_archive` |
 | Facebook pages | Page Public Content Access | Built, off. Needs App Review and business verification ([Meta](https://developers.facebook.com/docs/features-reference/page-public-content-access)) |
 
 ## Official figures

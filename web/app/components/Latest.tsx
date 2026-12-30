@@ -20,14 +20,13 @@ export function Player({ id, title, thumb }: { id: string; title: string; thumb?
   );
 }
 
-/** Meta's own embed, kept apart from our page in a sandboxed frame. */
-function FacebookPost({ item }: { item: Item }) {
+/** Facebook's own post frame. Nothing loads from Facebook until someone asks for the post. */
+export function FacebookPost({ item }: { item: Item }) {
   const t = useT();
-  const [state, setState] = useState<"idle" | "on" | "off">("idle");
-  const show = async () => setState((await fetch(`/api/v1/latest/${item.id}/embed/`).catch(() => null))?.ok ? "on" : "off");
-  if (state === "on") return <iframe className="fb-post" src={`/api/v1/latest/${item.id}/embed/`} title={item.title} sandbox="allow-scripts allow-popups" />;
-  if (state === "off") return <p className="small muted">{t("The post cannot be shown here. Open it on Facebook with the link above.")}</p>;
-  return <button type="button" className="btn small" onClick={show}>{t("Show the post here")}</button>;
+  const [on, setOn] = useState(false);
+  if (!/^https:\/\/(?:[a-z]+\.)?facebook\.com\//.test(item.url)) return null; // a short link cannot be framed
+  if (on) return <iframe className="fb-post" src={`https://www.facebook.com/plugins/${/\/(?:videos|reel)\//.test(item.url) ? "video" : "post"}.php?show_text=true&width=350&href=${encodeURIComponent(item.url)}`} title={item.title} sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" allow="encrypted-media; picture-in-picture; fullscreen" />;
+  return <button type="button" className="player post" onClick={() => setOn(true)}><b>Facebook</b><span>{t("Show the post here")}</span></button>;
 }
 
 export function NewsItem({ item }: { item: Item }) {
@@ -54,8 +53,9 @@ export function NewsItem({ item }: { item: Item }) {
 
 /** Items under the day they were published, like a newspaper file. */
 export function ByDay({ items }: { items: Item[] }) {
+  const t = useT();
   const f = useFormat();
   const days = new Map<string, Item[]>();
-  for (const i of items) { const day = f.date(i.published_at ?? ""); days.set(day, [...(days.get(day) ?? []), i]); }
+  for (const i of items) { const day = i.published_at ? f.date(i.published_at) : t("Date not known"); days.set(day, [...(days.get(day) ?? []), i]); }
   return <>{[...days].map(([day, rows]) => <section className="day" key={day}><h2>{day}</h2><div>{rows.map((i) => <NewsItem key={i.id} item={i} />)}</div></section>)}</>;
 }

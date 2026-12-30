@@ -46,9 +46,10 @@ BRANDS = {
     "whatsapp": ("WhatsApp", {"whatsapp.com", "wa.me", "whatsapp.net"}),
     "telegram": ("Telegram", {"telegram.org", "telegram.me", "t.me"}),
     "google": ("Google", {"google.com", "google.com.bd", "goo.gl", "withgoogle.com", "googleapis.com", "googleusercontent.com"}),
+    "youtube": ("YouTube", {"youtube.com", "youtu.be"}),
 }
 # Anyone can post on these, so "belongs to" would mislead.
-PLATFORMS = {"facebook", "whatsapp", "telegram", "google"}
+PLATFORMS = {"facebook", "whatsapp", "telegram", "google", "youtube"}
 OWN = {d for _, domains in BRANDS.values() for d in domains}
 SHORTENERS = {"bit.ly", "tinyurl.com", "t.co", "goo.gl", "cutt.ly", "is.gd", "v.gd", "rb.gy", "shorturl.at", "t.ly", "ow.ly", "buff.ly",
               "rebrand.ly", "tiny.cc", "s.id", "bl.ink", "lnkd.in", "adf.ly", "shorte.st", "urlz.fr", "l.ead.me", "qr.ae", "surl.li"}
@@ -151,6 +152,12 @@ def imitated_brand(host):
             if len(brand) >= 5 and any(len(t) >= 5 and t not in ORDINARY and _near(t, brand) for t in tokens | joined):
                 return name
     return None
+
+
+def owner_of(url):
+    """(name, platform) when the address belongs to a company we know. On a platform anyone can post."""
+    domain = registrable_domain(urlsplit(url).hostname or "")
+    return next(((name, key in PLATFORMS) for key, (name, domains) in BRANDS.items() if domain in domains), (None, False))
 
 
 def offline(url, raw="", spans=()):
@@ -293,7 +300,8 @@ def check_link(url, raw="", spans=()) -> LinkResult:
     if facebook_page(url):
         result.checks.append(Check("Facebook page", "skipped", "We do not open Facebook pages. We only look for reports about them."))
         return result
-    owner = next((name for key, (name, d) in BRANDS.items() if domain in d and key not in PLATFORMS), None)
+    known, platform = owner_of(url)
+    owner = None if platform else known
     if owner:
         result.facts.append(f"{shown} is {owner}'s own website.")
     if not settings.LINK_CHECKS_ONLINE:

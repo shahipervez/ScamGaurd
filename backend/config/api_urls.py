@@ -50,7 +50,7 @@ urlpatterns = [
     path("sitemap/", pages.SiteMapView.as_view()),
     path("latest/", collector.LatestView.as_view()),
     path("latest/links/", collector.PasteLinkView.as_view()),
-    path("latest/<str:public_id>/embed/", collector.embed),
+    path("latest/types/", collector.LatestTypesView.as_view()),
     path("disputes/", scams.DisputesView.as_view()),
     path("stories/", stories.StoriesView.as_view()),
     path("stories/track/", stories.TrackView.as_view()),

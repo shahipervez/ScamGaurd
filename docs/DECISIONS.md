@@ -89,8 +89,8 @@
 | 85 | AETHER's level and reasons come from the same fixed rules as the checker | One message must never get two different results on one site. |
 | 86 | A model may word AETHER's answer to a general question only, and is dropped when it breaks a rule | It never sees a verdict to change. Its text cannot promise money back, call something genuine or name anyone. |
 | 87 | AETHER says that it is a program, and sends a person in danger to 999 and to people | It looks alive on purpose, so it must not be mistaken for help from a human. |
-| 88 | AETHER's voice uses only voices stored on the device | Some browser voices send the text to a company. |
-| 89 | AETHER is drawn from one 150 KB picture and a small strand map, without a 3D library | The page stays light. Where WebGL is missing, or motion is unwanted, a still picture stands in. |
+| 88 | AETHER's voice was removed (see 101). It used only voices stored on the device | Some browser voices send the text to a company. |
+| 89 | On the home page, AETHER is drawn from one 150 KB picture and a small strand map, without a 3D library | The page stays light. Where WebGL is missing, or motion is unwanted, a still picture stands in. |
 | 90 | Voice notes are read on our own server, or not at all | A private recording should not go to another company. |
 | 91 | Early patterns use shared words and numbers, and only staff see them | A moderator can see why two reports were joined. A pattern is not a finding about anyone. |
 | 92 | The cost example only adds numbers the person typed | We do not know the chance of another request, so we do not pretend to. |
@@ -100,3 +100,7 @@
 | 96 | The Scam Database has cases, stories and kinds of scam. It has no list of people or numbers | A number is looked up one at a time, by exact match, under the same rules as before. |
 | 97 | "What is rising" compares news cases of the last 30 days with a usual month in the 60 days before. Kinds under 5 cases are not compared | A small count jumps by chance. The page also says that more cases can mean more reporting. |
 | 98 | `/numbers` moved to `/research`, and `/check` opens the AI Scam Detector | Old links and installed phones keep working. |
+| 99 | Older videos and Facebook posts are a list looked up by hand (`backend/core/seed/archive.json`), added with `import_archive` | Every video was checked with YouTube and every post was opened before it was listed. We keep the link, title and page name. They are not counted as cases, so no number on the site moves. |
+| 100 | A Facebook post opens in Facebook's own public frame, and only after a click. Posts that name a suspect or show a private address are left out | It needs no token and copies nothing. Facebook learns nothing about a visitor who does not ask for a post. |
+| 101 | AETHER's own page is one box and one answer. The portrait, voice and examples are gone from it | The owner asked for the content only. |
+| 102 | A link on its own gets a plain answer: "looks fake", "may be fake", "own website" or "no sign", never "genuine" for an unknown site | People ask one question about a link. A clean check does not prove a site is honest. |

@@ -7,7 +7,7 @@ import { useRoot } from "~/root";
 /** The shield with one corner folded back: something looked at from behind. */
 const Mark = () => <svg viewBox="0 0 24 28" width="22" height="26" aria-hidden="true"><path d="M2 3.5 12 0v10l10 3.6C21.4 20.4 17.6 25.4 12 28 5.8 25 2 19.6 2 12.5Z" fill="currentColor" /><path d="M14.5 1 22 3.5v7.3l-7.5-2.7Z" fill="currentColor" opacity=".45" /></svg>;
 
-const TOOLS = [["/detector", "AI Detector"], ["/deal", "DealTrace"], ["/database", "Database"], ["/map", "Scam Map"], ["/research", "Research"], ["/report", "Report"], ["/vault", "Vault"], ["/tracker", "Case Tracker"]] as const;
+const TOOLS = [["/detector", "AI Detector"], ["/deal", "DealTrace"], ["/videos", "Videos"], ["/database", "Database"], ["/map", "Scam Map"], ["/research", "Research"], ["/report", "Report"], ["/vault", "Vault"], ["/tracker", "Case Tracker"]] as const;
 
 export function Header() {
   const t = useT();
@@ -67,7 +67,7 @@ function setCookie(name: string, value: string) {
 
 const LINKS: [string, [string, string][]][] = [
   ["Check", [["/detector", "AI Scam Detector"], ["/deal", "DealTrace AI"], ["/lookalike", "Is this page a copy?"], ["/aether", "Ask AETHER"], ["/passport", "Deals you asked about"]]],
-  ["Look up", [["/database", "Scam Database"], ["/library", "Scam library"], ["/map", "Scam Map"], ["/research", "Research Dashboard"], ["/latest", "Latest news"], ["/stories", "Stories"]]],
+  ["Look up", [["/database", "Scam Database"], ["/library", "Scam library"], ["/map", "Scam Map"], ["/research", "Research Dashboard"], ["/videos", "Scam videos and posts"], ["/latest", "Latest news"], ["/stories", "Stories"]]],
   ["Act", [["/report", "Report Center"], ["/vault", "Evidence Vault"], ["/tracker", "Case Tracker"], ["/recover", "Outside Bangladesh"], ["/alerts", "Get alerts"], ["/guardian", "Family guardian"], ["/learn", "Learn"]]],
   ["ScamGuard", [["/pages/about", "About"], ["/pages/moderation", "How we review"], ["/pages/corrections", "Corrections"], ["/pages/privacy", "Privacy"], ["/pages/terms", "Terms"], ["/admin", "Staff"]]],
 ];

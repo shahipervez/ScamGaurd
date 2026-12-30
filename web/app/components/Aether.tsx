@@ -1,4 +1,4 @@
-import { type RefObject, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import map from "~/aether/aether-map.png?url";
 import still from "~/aether/aether-still.webp";
 import portrait from "~/aether/aether.webp?url";
@@ -6,10 +6,9 @@ import type { Frame, Mood, Scene } from "~/aether/scene";
 
 /** What AETHER has found. It colours its light: a pale ember at rest, green, amber or red after a check. */
 export type Found = "rest" | "none" | "careful" | "high" | "help";
-export interface AetherHandle { swallow(from: HTMLElement, text: string): void }
 
 /** The living portrait. It is decoration: a still picture stands in until it wakes, and for good where WebGL is missing. */
-export function Aether({ mood, found, frame, only, ref, className = "" }: { mood: Mood; found: Found; frame: Frame; only?: string; ref?: RefObject<AetherHandle | null>; className?: string }) {
+export function Aether({ mood, found, frame, only, className = "" }: { mood: Mood; found: Found; frame: Frame; only?: string; className?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<Scene | null>(null);
   const [awake, setAwake] = useState(false);
@@ -38,7 +37,6 @@ export function Aether({ mood, found, frame, only, ref, className = "" }: { mood
   }, []);
   useEffect(() => { scene.current?.look({ mood, tint: tint(), strength }); }, [mood, found, awake]);
   useEffect(() => { scene.current?.frame(frame); }, [frame.x, frame.y, frame.zoom, frame.eyes, awake]);
-  useImperativeHandle(ref, () => ({ swallow: (from, text) => { if (canvas.current) scene.current?.swallow(ink(canvas.current, from, text)); } }), []);
 
   return (
     <div className={`aether-body ${className}`} data-awake={awake || undefined} data-found={found} aria-hidden="true">
@@ -46,31 +44,6 @@ export function Aether({ mood, found, frame, only, ref, className = "" }: { mood
       <canvas ref={canvas} />
     </div>
   );
-}
-
-/** The person's own words as points of light, placed where the words are on the screen. */
-function ink(canvas: HTMLCanvasElement, from: HTMLElement, text: string) {
-  const box = from.getBoundingClientRect(), stage = canvas.getBoundingClientRect();
-  const page = document.createElement("canvas");
-  const w = page.width = Math.max(40, Math.min(700, Math.round(box.width))), h = page.height = Math.max(24, Math.min(320, Math.round(box.height)));
-  const pen = page.getContext("2d", { willReadFrequently: true })!;
-  pen.font = `600 17px ${getComputedStyle(from).fontFamily}`;
-  pen.textBaseline = "top";
-  let line = "", y = 10;
-  for (const word of text.replace(/\s+/g, " ").slice(0, 700).split(" ")) {
-    if (line && pen.measureText(`${line} ${word}`).width > w - 24) { pen.fillText(line, 12, y); line = word; y += 25; if (y > h - 20) { line = ""; break; } }
-    else line = line ? `${line} ${word}` : word;
-  }
-  if (line) pen.fillText(line, 12, y);
-  const px = pen.getImageData(0, 0, w, h).data, all: number[] = [];
-  for (let j = 0; j < h; j += 2) for (let i = 0; i < w; i += 2) if (px[(j * w + i) * 4 + 3]! > 110) all.push(i, j);
-  const keep = Math.min(2600, all.length / 2), out = new Float32Array(keep * 2), step = all.length / 2 / Math.max(1, keep);
-  for (let k = 0; k < keep; k++) {
-    const at = Math.floor(k * step) * 2;
-    out[k * 2] = (box.left - stage.left + all[at]!) / stage.width;
-    out[k * 2 + 1] = (box.top - stage.top + all[at + 1]!) / stage.height;
-  }
-  return out;
 }
 
 /** Two eyes in a hood: the small form of AETHER, for buttons and headings. */

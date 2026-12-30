@@ -80,3 +80,25 @@ def test_empty_and_long_input(api, seeded):
     assert api.post("/api/v1/aether/", {"text": "  "}, format="json").status_code == 400
     assert api.post("/api/v1/aether/", {"text": "x" * 6001}, format="json").status_code == 400
     assert mind.reply("\x00" * 5)["kind"] in {"short", "lost"}
+
+
+@pytest.mark.parametrize("link,level,words", [
+    ("https://bkash-kyc.example.top/login", "high", "copies bKash"), ("is this fake? bkash-verify.xyz", "high", "copies bKash"), ("https://www.bkash.com/", "none", "bKash's own website"),
+    ("https://www.facebook.com/some.page", "none", "anyone can post"), ("https://youtu.be/abcdefghijk", "none", "anyone can post"), ("http://203.0.113.5/pay", "careful", "may be fake"),
+    ("https://example.org/about", "none", "no sign that this link is fake"),
+])
+def test_a_link_alone_gets_a_plain_answer(api, seeded, link, level, words):
+    r = ask(api, link)
+    assert (r["kind"], r["level"]) == ("link", level) and words in r["say"]
+    if level == "none":
+        assert "never give" in r["say"] or "before you pay" in r["say"]
+
+
+def test_a_link_answer_in_bangla(api, seeded):
+    r = ask(api, "eyta ki fake? bkash-kyc.example.top")
+    assert r["lang"] == "bn" and "নকল" in r["say"] and "bKash" in r["say"]
+    assert ask(api, "https://www.bkash.com/", lang="bn")["facts"] == ["bkash[.]com হলো bKash-এর নিজের ওয়েবসাইট।"]
+
+
+def test_a_message_with_a_link_is_still_read_as_a_message(api, seeded):
+    assert ask(api, "Your account is blocked, tell us the OTP now: bkash-kyc.example.top")["kind"] == "verdict"

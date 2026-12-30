@@ -14,6 +14,7 @@ export default [
   route("stories/new", "routes/story-new.tsx"),
   route("stories/:id", "routes/story.tsx"),
   route("latest", "routes/latest.tsx"),
+  route("videos", "routes/videos.tsx"),
   route("library", "routes/library.tsx"),
   route("library/:slug", "routes/library-type.tsx"),
   route("cases", "routes/cases.tsx"),

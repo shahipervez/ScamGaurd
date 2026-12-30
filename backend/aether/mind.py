@@ -8,6 +8,7 @@ import json
 import re
 import unicodedata
 
+from checker import links as addresses
 from checker import llm, service
 from checker.api import advice, similar_stories
 from checker.rules import message_signals
@@ -72,6 +73,44 @@ def signs_of(text, signals):
     return out
 
 
+FACTS_BN = [(re.compile(rx), bn) for rx, bn in (
+    (r"(.+) is (.+)'s own website\.", r"\1 হলো \2-এর নিজের ওয়েবসাইট।"),
+    (r"The short link leads to (.+)\.", r"ছোট লিংকটা আসলে যায় \1 ঠিকানায়।"),
+    (r"(.+) was registered (\d+) years ago\..*", r"\1 খোলা হয়েছে \2 বছর আগে। পুরোনো ওয়েবসাইটও খারাপ কাজে লাগানো যায়।"),
+    (r"(.+) is the official number of (.+?)\. .*", r"\1 হলো \2-এর নিজের নম্বর। ফোনে দেখা নম্বর নকল করা যায়, তাই ফোন কেটে নিজে ডায়াল করুন।"))]
+
+
+def fact(text, lang):
+    return next((rx.sub(bn, text) for rx, bn in FACTS_BN if rx.fullmatch(text)), text) if lang == "bn" else text
+
+
+def only_link(text, things):
+    """The address, when a link is all there is to judge. A short question around it, "is this fake?", changes nothing."""
+    if len(things) != 1 or things[0][0] == "phone":
+        return None
+    _, value, a, b = things[0]
+    rest = f"{text[:a]} {text[b:]}"
+    return value if len(rest.strip()) <= 40 and not message_signals(rest) else None
+
+
+def say_link(url, level, signals, lang):
+    """One plain sentence on whether the link looks fake. It never says that a link is genuine beyond whose address it is."""
+    codes = {s.code: s for s in signals}
+    if "lookalike" in codes:
+        brand = next(name for name, _ in addresses.BRANDS.values() if codes["lookalike"].title.endswith(f" {name}"))
+        return pick(SAY["link_copy"], lang, brand=brand)
+    if level == "high":
+        return pick(SAY["link_high"], lang)
+    if "gone" in codes:
+        return pick(SAY["link_gone"], lang)
+    if level == "careful":
+        return pick(SAY["link_careful"], lang)
+    name, platform = addresses.owner_of(url if "://" in url else f"https://{url}")
+    if name:
+        return pick(SAY["link_platform" if platform else "link_own"], lang, brand=name)
+    return pick(SAY["link_none"], lang)
+
+
 def judge(text, lang, source="text"):
     result = service.check(text, source)
     level, signals = result["analysis"].level, result["analysis"].signals
@@ -80,14 +119,17 @@ def judge(text, lang, source="text"):
         say = pick(SAY["high"], lang, n=strong) if strong > 1 else pick(SAY["high_1"], lang)
     else:
         say = pick(SAY[level], lang)
+    url = only_link(text, extract(text))
+    if url:
+        say = say_link(url, level, signals, lang)
     types = result["types"]
     links = [link("/emergency", "I already paid or shared a code", "টাকা বা কোড দিয়ে ফেলেছি", lang)] if level == "high" else []
     if types:
         links.append(link(f"/library/{types[0].slug}", f"How this scam works: {types[0].name}", f"এই প্রতারণা যেভাবে চলে: {types[0].name_bn or types[0].name}", lang))
     links += [link(f"/stories/{s.public_id}", s.public_title, s.public_title, lang) for s in similar_stories(types)[:1]]
-    return answer("verdict", lang, level, say=say, level=level, text=text, signs=signs_of(text, signals), steps=advice(level, types) if lang != "bn" else _steps_bn(level, signals), links=links,
+    return answer("link" if url else "verdict", lang, level, say=say, level=level, text=text, signs=signs_of(text, signals), steps=advice(level, types) if lang != "bn" else _steps_bn(level, signals), links=links,
                   topic=types[0].slug if types else "", check=result["row"].public_id,
-                  facts=[*result["facts"], *([result["explanation"]] if result["explanation"] else [])])
+                  facts=[*(fact(f, lang) for f in result["facts"]), *([result["explanation"]] if result["explanation"] else [])])
 
 
 NOW_BN = {"high": ["টাকা দেবেন না, উত্তর দেবেন না, ক্লিক করবেন না, কোড বলবেন না।", "বিশ্বাসযোগ্য নম্বরে নিজে কোম্পানি বা মানুষটিকে ফোন করুন।", "কিছু করার আগে বিশ্বাস করেন এমন একজনকে দেখান।", "মেসেজটা রেখে দিন। ব্লক করার আগে স্ক্রিনশট নিন।"],
@@ -132,7 +174,7 @@ def topic_of(text):
     return ScamType.objects.filter(slug=slug).first() if slug else None
 
 
-BANGLISH = _rx(r"\b(?:ami|amar|amake|apni|tumi|tara|jabo|korbo|kinbo|kinte|bolse|bolche|disi|dichi|kivabe|kibhabe|keno|kemon|ki|kore|chai)\b")
+BANGLISH = _rx(r"\b(?:eta|eita|eyta|kina|ami|amar|amake|apni|tumi|tara|jabo|korbo|kinbo|kinte|bolse|bolche|disi|dichi|kivabe|kibhabe|keno|kemon|ki|kore|chai)\b")
 
 
 def language(text):

@@ -42,7 +42,7 @@ class AetherLink(serializers.Serializer):
 
 
 class AetherReply(serializers.Serializer):
-    kind = serializers.CharField(help_text="verdict, about, next, paid, threat, hurt, secret, deal, hello, thanks, short or lost.")
+    kind = serializers.CharField(help_text="verdict, link (only a link was given), about, next, paid, threat, hurt, secret, deal, hello, thanks, short or lost.")
     mood = serializers.ChoiceField(["rest", "none", "careful", "high", "help"], help_text="How AETHER looks while it says this.")
     level = serializers.ChoiceField(["high", "careful", "none"], allow_null=True, help_text="Set by fixed rules only.")
     lang = serializers.ChoiceField(["en", "bn"])

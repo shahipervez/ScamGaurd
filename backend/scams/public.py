@@ -378,7 +378,7 @@ class SiteMapView(APIView):
             return {"lesson": Lesson, "chat": SimulatorScenario}[kind].objects.filter(published=True).values_list("slug", flat=True)
         pages = [{"path": p, "updated": None} for p in (
             "/", "/detector", "/deal", "/database", "/map", "/research", "/report", "/vault", "/tracker", "/aether", "/lookalike", "/recover",
-            "/alerts", "/stories", "/library", "/latest", "/cases", "/learn", "/emergency", "/pages/about")]
+            "/alerts", "/stories", "/library", "/latest", "/videos", "/cases", "/learn", "/emergency", "/pages/about")]
         pages += [{"path": f"/library/{s}", "updated": None} for s in ScamType.objects.values_list("slug", flat=True)]
         pages += [{"path": f"/learn/lesson/{s}", "updated": None} for s in on("lesson")]
         pages += [{"path": f"/learn/chat/{s}", "updated": None} for s in on("chat")]

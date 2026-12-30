@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import "~/styles/home.css";
 import { Aether } from "~/components/Aether";
 import { Checker } from "~/components/Checker";
+import { Player } from "~/components/Latest";
 import { Go, Sky } from "~/components/Sky";
 import { Autopsy, useName } from "~/components/Stories";
 import { Bounce, Rush, Slips } from "~/components/Trouble";
@@ -12,12 +13,14 @@ import { seo } from "~/lib/seo";
 import type { Route } from "./+types/home";
 import "~/styles/aether.css";
 import "~/styles/stories.css";
+import "~/styles/latest.css";
 
 // The checker must work even when the rest of the page has nothing to show.
 export const loader = async ({ request }: Route.LoaderArgs) => {
   const api = serverApi(request);
-  const [home, news] = await Promise.all([orNull(api.get("/api/v1/home/")), orNull(api.get("/api/v1/latest/", { query: { page_size: 9 } }))]);
-  return { home, news: news?.results ?? home?.latest ?? [] };
+  const latest = (kind: "news" | "video", page_size: number) => orNull(api.get("/api/v1/latest/", { query: { kind, page_size } }));
+  const [home, news, videos] = await Promise.all([orNull(api.get("/api/v1/home/")), latest("news", 9), latest("video", 6)]);
+  return { home, news: news?.results ?? [], videos };
 };
 export const meta = ({ matches }: Route.MetaArgs) => seo(matches, {
   title: "ScamGuard: check a message, link or number before you pay",
@@ -26,7 +29,7 @@ export const meta = ({ matches }: Route.MetaArgs) => seo(matches, {
 
 const READS = ["Messages", "Links", "Wallet numbers", "Screenshots", "QR codes"] as const;
 
-export default function Home({ loaderData: { home, news } }: Route.ComponentProps) {
+export default function Home({ loaderData: { home, news, videos } }: Route.ComponentProps) {
   const t = useT();
   const f = useFormat();
   const name = useName();
@@ -96,6 +99,17 @@ export default function Home({ loaderData: { home, news } }: Route.ComponentProp
             ))}
           </ul>
           <p className="wrap wire-more"><Link className="btn" to="/latest">{t("All news")}</Link></p>
+        </section>
+      )}
+
+      {!!videos?.results.length && (
+        <section className="wrap home-part" aria-labelledby="videos">
+          <Head id="videos" title={t("Watch how they do it")} text={t("{n} videos about scams in Bangladesh, sorted by kind.", { n: f.number(videos.count) })} />
+          <ul className="reel">{videos.results.map((i) => (
+            <li key={i.id}><Player id={i.video} title={i.title} thumb={i.thumbnail_url} /><h3 lang={i.language === "bn" ? "bn" : undefined}><a href={i.url} rel="noopener nofollow external">{i.title}</a></h3>
+              <p><strong>{i.source}</strong>{i.published_at && f.date(i.published_at)}</p></li>))}
+          </ul>
+          <p className="wire-more"><Link className="btn" to="/videos">{t("All videos and posts")}</Link></p>
         </section>
       )}
 

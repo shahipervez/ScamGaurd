@@ -6,6 +6,7 @@ docker compose up                                  # everything
 cd backend && python manage.py migrate && python manage.py seed --samples
 cd backend && python manage.py runserver 8000
 cd backend && python manage.py collect             # one collection run, no Celery needed
+cd backend && python manage.py import_archive      # looked-up videos and posts, safe to run again
 cd backend && python manage.py remove_samples
 cd backend && pytest -q -n 4
 cd backend && python manage.py spectacular --file ../packages/api-client/openapi.yaml

@@ -1754,6 +1754,35 @@ paths:
       responses:
         '202':
           description: No response body
+  /api/v1/latest/types/:
+    get:
+      operationId: v1_latest_types_list
+      description: The kinds of scam that have videos or posts, most covered first.
+        For the filter.
+      parameters:
+      - in: query
+        name: kind
+        schema:
+          type: string
+          enum:
+          - news
+          - post
+          - video
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/KindCount'
+          description: ''
   /api/v1/learn/:
     get:
       operationId: v1_learn_retrieve
@@ -2239,8 +2268,8 @@ components:
       properties:
         kind:
           type: string
-          description: verdict, about, next, paid, threat, hurt, secret, deal, hello,
-            thanks, short or lost.
+          description: verdict, link (only a link was given), about, next, paid, threat,
+            hurt, secret, deal, hello, thanks, short or lost.
         mood:
           allOf:
           - $ref: '#/components/schemas/MoodEnum'
@@ -3873,6 +3902,25 @@ components:
       - video
       - post
       type: string
+    KindCount:
+      type: object
+      properties:
+        slug:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        name:
+          type: string
+          maxLength: 80
+        name_bn:
+          type: string
+          maxLength: 80
+        count:
+          type: integer
+      required:
+      - count
+      - name
+      - slug
     LangEnum:
       enum:
       - en

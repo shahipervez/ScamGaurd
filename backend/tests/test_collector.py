@@ -1,14 +1,17 @@
 """The collection engine, on recorded answers. Nothing here touches the internet."""
 import json
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
+from django.core.management import call_command
 from django.utils import timezone
 
 from collector import adapters, pipeline, quota, relevance, robots, tasks
 from collector.adapters import Raw
 from collector.models import CollectedItem, QuotaUsage, SeenUrl, Source, SourceRun
 from core.fetcher import FetchError, Page
+from core.privacy import find_personal
 from scams.models import Case
 
 pytestmark = pytest.mark.django_db
@@ -314,11 +317,9 @@ def test_pasted_link_waits_for_a_moderator(feed, api, staff):
     item = CollectedItem.objects.get()
     assert item.status == "held" and "01712345678" not in item.title
     assert api.get("/api/v1/latest/").json()["results"] == []
-    assert api.get(f"/api/v1/latest/{item.public_id}/embed/").status_code == 404
     done = staff().post(f"/api/v1/desk/items/{item.public_id}/decide/", {"action": "publish", "title": "A fake job page"}, format="json")
     assert done.status_code == 200
     assert [r["title"] for r in api.get("/api/v1/latest/").json()["results"]] == ["A fake job page"]
-    assert api.get(f"/api/v1/latest/{item.public_id}/embed/").status_code == 503  # Meta is not connected
 
 
 @pytest.mark.parametrize("url", ["https://evil.example/facebook.com/posts/1", "https://facebook.com.evil.example/p/1", "javascript:alert(1)", "https://facebook.com/"])
@@ -326,13 +327,34 @@ def test_other_links_are_not_taken(api, db, url):
     assert api.post("/api/v1/latest/links/", {"url": url, "about": "something long enough"}).status_code == 400
 
 
-def test_embed_is_sandboxed(web, feed, settings, api):
-    settings.META_ACCESS_TOKEN = "t"
-    web.pages["https://graph.facebook.com/oembed_post"] = json.dumps({"html": "<div class='fb-post'></div><script>1</script>"})
-    CollectedItem.objects.create(source=feed("p", "manual"), kind="post", title="t", title_key="t", url="https://facebook.com/a/posts/1", url_key="k", status="published",
-                                 published_at=timezone.now(), public_id="abc")
-    res = api.get("/api/v1/latest/abc/embed/")
-    assert res.status_code == 200 and "sandbox allow-scripts" in res["Content-Security-Policy"] and "allow-same-origin" not in res["Content-Security-Policy"]
+# --- The archive ------------------------------------------------------------------------------------------------
+
+def test_archive_is_added_once_and_leaves_staff_changes_alone(seeded, api):
+    call_command("import_archive")
+    n = CollectedItem.objects.count()
+    item = CollectedItem.objects.filter(kind="video").first()
+    CollectedItem.objects.filter(pk=item.pk).update(hidden=True, title="Changed by staff")
+    call_command("import_archive")
+    item.refresh_from_db()
+    assert CollectedItem.objects.count() == n > 200 and item.hidden and item.title == "Changed by staff"
+    assert not CollectedItem.objects.exclude(case=None).exists()  # an old video is not a new case, so no count on the site moves
+
+
+def test_archive_list_and_filter(seeded, api):
+    call_command("import_archive")
+    posts = api.get("/api/v1/latest/", {"kind": "post", "page_size": 50}).json()["results"]
+    dates = [p["published_at"] for p in posts]
+    assert dates[0] and not dates[-1] and dates == sorted(dates, key=lambda d: d or "", reverse=True)  # an unknown date never comes first
+    kinds = api.get("/api/v1/latest/types/", {"kind": "video"}).json()
+    top = kinds[0]
+    assert top["count"] == api.get("/api/v1/latest/", {"kind": "video", "type": top["slug"]}).json()["count"] >= kinds[-1]["count"] > 0
+
+
+def test_archive_rows_are_unique_and_hold_no_contact_details():
+    data = json.loads(Path("core/seed/archive.json").read_text())
+    rows = data["videos"] + data["posts"]
+    assert len({r.get("id") or r["url"] for r in rows}) == len(rows)
+    assert not [r["title"] for r in rows if {k for k, *_ in find_personal(r["title"], links=True)} - {"person"}]  # "সরকার" is a surname and the government
 
 
 # --- Staff ------------------------------------------------------------------------------------------------------

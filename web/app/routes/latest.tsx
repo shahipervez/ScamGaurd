@@ -73,7 +73,7 @@ function PasteLink() {
     }
   };
   return (
-    <section className="section paste">
+    <section className="section paste" id="send">
       <div><h2>{t("Seen a scam post?")}</h2><p>{t("Paste the link of a public Facebook post or YouTube video. A moderator looks at it first. We keep the link, not the post.")}</p></div>
       {state === "sent" ? <p className="note" role="status">{t("Thank you. A moderator will look at it.")}</p> : (
         <form onSubmit={submit}>

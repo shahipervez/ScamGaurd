@@ -1008,6 +1008,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/latest/types/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The kinds of scam that have videos or posts, most covered first. For the filter. */
+        get: operations["v1_latest_types_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/learn/": {
         parameters: {
             query?: never;
@@ -1273,7 +1290,7 @@ export interface components {
             label: string;
         };
         AetherReply: {
-            /** @description verdict, about, next, paid, threat, hurt, secret, deal, hello, thanks, short or lost. */
+            /** @description verdict, link (only a link was given), about, next, paid, threat, hurt, secret, deal, hello, thanks, short or lost. */
             kind: string;
             /** @description How AETHER looks while it says this. */
             mood: components["schemas"]["MoodEnum"];
@@ -1837,6 +1854,12 @@ export interface components {
         Kind374Enum: "listing" | "chat" | "voice" | "invoice" | "payment" | "qr";
         /** @enum {string} */
         KindA33Enum: "news" | "video" | "post";
+        KindCount: {
+            slug: string;
+            name: string;
+            name_bn?: string;
+            count: number;
+        };
         /** @enum {string} */
         LangEnum: "en" | "bn";
         LatestItem: {
@@ -4549,6 +4572,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    v1_latest_types_list: {
+        parameters: {
+            query?: {
+                kind?: "news" | "post" | "video";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["KindCount"][];
+                };
             };
         };
     };

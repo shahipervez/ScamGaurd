@@ -4,7 +4,6 @@ import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
-from hashlib import sha256
 from html import unescape
 from urllib.parse import urlencode, urljoin
 
@@ -222,17 +221,6 @@ def read_facebook_page(source):
     rows = graph(f"{source.address.strip('/')}/feed", fields="message,permalink_url,created_time", limit=25).get("data", [])
     return [Raw(title=clean(r.get("message"), 160), url=r.get("permalink_url", ""), published_at=when(r.get("created_time")),
                 hint=clean(r.get("message"), 1200), kind="post", channel=source.name) for r in rows if r.get("message")]
-
-
-def oembed(url):
-    """Meta's own embed code for one public post, kept for a day."""
-    key = "oembed:" + sha256(url.encode()).hexdigest()
-    html = cache.get(key)
-    if html is None:
-        kind = "oembed_video" if re.search(r"/(?:videos?|watch|reel)\b|fb\.watch", url) else "oembed_post"
-        html = graph(kind, url=url, omitscript="false", maxwidth=500).get("html", "")
-        cache.set(key, html, 86400)
-    return html
 
 
 READERS = {"rss": read_rss, "news_sitemap": read_news_sitemap, "gdelt": read_gdelt, "youtube_channel": read_youtube_channel,
