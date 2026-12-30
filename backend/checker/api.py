@@ -108,14 +108,7 @@ class CheckView(APIView):
         text, source = s.validated_data.get("text", ""), "text"
         if s.validated_data.get("image"):
             source = "image"
-            if ocr.status()[0] == "not_connected":
-                raise serializers.ValidationError({"image": "Reading screenshots is not connected on this server yet. Type or paste the words instead."})
-            try:
-                text = ocr.read_text(ocr.open_image(s.validated_data["image"].read()))
-            except ocr.BadImage as e:
-                raise serializers.ValidationError({"image": str(e)}) from e
-            if len(text.strip()) < 4:
-                raise serializers.ValidationError({"image": "We could not read any words in that picture. Try a clearer one, or paste the text."})
+            text = ocr.read_upload(s.validated_data["image"])
         result = check(text[:6000], source)
         text = text[:6000].strip()
         at = utf16(text)

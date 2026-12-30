@@ -13,3 +13,9 @@ export const ANSWER: Record<string, string> = { fake: "Fake. Do not pay.", genui
 export const TRICK: Record<string, string> = {
   trust: "Borrowed trust", urgency: "Rushed you", secrecy: "Asked for secrecy", fear: "Used fear", greed: "Promised easy money", small_yes: "Started small", authority: "Pretended to be official",
   isolation: "Kept you from checking", sunk_cost: "One more payment", code: "Asked for a code" };
+/** The pieces of a deal, and what they promise. */
+export const PIECE: Record<string, string> = { listing: "The post", chat: "The chat", voice: "Voice note", invoice: "The invoice", payment: "The payment request", qr: "The QR code" };
+export const PROMISE: Record<string, string> = {
+  price: "Price", delivery_fee: "Delivery charge", advance: "Advance", extra_fee: "Extra charge", total: "Amount asked", pay_when: "When you pay", delivery_time: "Delivery time", warranty: "Warranty", returns: "Returns",
+  storage: "Storage", condition: "New or used", original: "Original or copy", colour: "Colour", size: "Size", model: "Model", shop: "Name", wallet: "Wallet", account_type: "Account", payee: "Payment number", link: "Website" };
+export const OPINION: Record<string, string> = { stop: "Do not pay", ask: "Ask first", fine: "Looks fine to me" };

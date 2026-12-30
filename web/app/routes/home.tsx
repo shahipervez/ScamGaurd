@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import "~/styles/home.css";
+import { Aether } from "~/components/Aether";
 import { DistrictMap } from "~/components/Charts";
 import { Checker } from "~/components/Checker";
 import { NewsItem } from "~/components/Latest";
@@ -8,6 +9,7 @@ import { orNull, serverApi } from "~/lib/api";
 import { useFormat, useT } from "~/lib/i18n";
 import { seo } from "~/lib/seo";
 import type { Route } from "./+types/home";
+import "~/styles/aether.css";
 import "~/styles/latest.css";
 import "~/styles/stories.css";
 
@@ -26,6 +28,14 @@ export default function Home({ loaderData: { home } }: Route.ComponentProps) {
   return (
     <div className="wrap home">
       <Checker />
+      <section className="meet void" aria-labelledby="meet">
+        <Aether mood="rest" found="rest" only="(min-width: 760px)" frame={{ x: 0.72, y: 0.5, zoom: 0.72, eyes: true }} />
+        <div>
+          <h2 id="meet">AETHER</h2>
+          <p>{t("It reads what they sent you and draws the trick out of it, word by word, in Bangla and English.")}</p>
+          <p className="row"><Link className="btn solid" to="/aether">{t("Ask AETHER")}</Link><Link className="btn" to="/deal">{t("Check a whole deal")}</Link></p>
+        </div>
+      </section>
       {!!home?.latest.length && (
         <section className="section" aria-labelledby="new">
           <div className="section-head"><h2 id="new">{t("New scams in the news")}</h2><Link to="/latest">{t("All news")}</Link></div>

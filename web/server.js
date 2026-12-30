@@ -25,7 +25,7 @@ app.use((req, res, next) => {
   // Someone leaving emergency mode in a hurry must not tell the next site where they were.
   if (req.path.startsWith("/emergency")) res.setHeader("Referrer-Policy", "no-referrer");
   // Private tracking links must not leak through the Referer header or a shared cache.
-  if (req.path.startsWith("/track") || req.path.startsWith("/desk") || req.path.startsWith("/guardian") || req.path === "/alerts/manage" || req.path.startsWith("/account")) {
+  if (req.path.startsWith("/track") || req.path.startsWith("/desk") || req.path.startsWith("/guardian") || req.path.startsWith("/passport") || req.path === "/alerts/manage" || req.path.startsWith("/account")) {
     res.setHeader("Referrer-Policy", "no-referrer");
     res.setHeader("Cache-Control", "private, no-store");
     res.setHeader("X-Robots-Tag", "noindex");

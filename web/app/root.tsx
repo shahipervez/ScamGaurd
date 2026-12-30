@@ -7,7 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type ReactNode, useEffect, useState } from "react";
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useRouteLoaderData, type ShouldRevalidateFunctionArgs } from "react-router";
 import type { Route } from "./+types/root";
-import { Footer, Header } from "./components/Shell";
+import { AskAether, Footer, Header } from "./components/Shell";
 import { askCsrf, orNull, serverApi } from "./lib/api";
 import { type Locale, LocaleProvider, translate } from "./lib/i18n";
 import { useNonce } from "./lib/nonce";
@@ -82,6 +82,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
     <QueryClientProvider client={client}>
       <Header />
       <main id="main" tabIndex={-1}><Outlet /></main>
+      <AskAether />
       <Footer />
     </QueryClientProvider>
   );

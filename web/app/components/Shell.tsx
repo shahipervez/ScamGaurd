@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { useT } from "~/lib/i18n";
+import { Eyes } from "~/components/Aether";
 import { useRoot } from "~/root";
 
 export function Header() {
@@ -22,10 +23,12 @@ export function Header() {
           </button>
           <nav className="nav" id="nav" data-open={open} aria-label={t("Main")}>
             <NavLink to="/" end>{t("Check")}</NavLink>
+            <NavLink to="/deal">{t("Check a deal")}</NavLink>
+            <NavLink to="/aether" className="nav-aether"><Eyes size={26} />AETHER</NavLink>
             <NavLink to="/stories">{t("Stories")}</NavLink>
-            <NavLink to="/library">{t("Scam library")}</NavLink>
+            <NavLink to="/library">{t("Library")}</NavLink>
             <NavLink to="/latest">{t("Latest")}</NavLink>
-            <NavLink to="/numbers">{t("Map and numbers")}</NavLink>
+            <NavLink to="/numbers">{t("Map")}</NavLink>
             <NavLink to="/learn">{t("Learn")}</NavLink>
             <NavLink to={root?.user ? "/account" : "/sign-in"}>{root?.user ? t("Account") : t("Sign in")}</NavLink>
           </nav>
@@ -37,6 +40,14 @@ export function Header() {
       )}
     </>
   );
+}
+
+/** AETHER waits in the corner of every page, except its own, the emergency steps and the staff area. */
+export function AskAether() {
+  const t = useT();
+  const { pathname } = useLocation();
+  if (/^\/(aether|emergency|desk|sign-in|recover)/.test(pathname)) return null;
+  return <Link className="ask-aether" to="/aether"><Eyes size={60} /><span>{t("Ask AETHER")}</span></Link>;
 }
 
 function setCookie(name: string, value: string) {
@@ -61,6 +72,9 @@ export function Footer() {
           <Link to="/search">{t("Search")}</Link>
           <Link to="/alerts">{t("Get alerts")}</Link>
           <Link to="/guardian">{t("Family guardian")}</Link>
+          <Link to="/lookalike">{t("Is this page a copy?")}</Link>
+          <Link to="/passport">{t("Deals you asked about")}</Link>
+          <Link to="/recover">{t("Outside Bangladesh")}</Link>
           <Link to="/pages/about">{t("About")}</Link>
           <Link to="/pages/moderation">{t("How we review")}</Link>
           <Link to="/pages/corrections">{t("Corrections")}</Link>

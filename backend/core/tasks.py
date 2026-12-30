@@ -6,6 +6,7 @@ from django.utils import timezone
 
 from checker.models import CheckResult
 from collector.models import SeenUrl, SourceRun
+from deals.models import SharedCase
 from engage.models import GuardianPair, GuardianQuestion, Subscription
 from scams.models import Dispute, IdentifierReport
 from stories.models import Comment, Story
@@ -36,5 +37,6 @@ def apply_retention():
     SourceRun.objects.filter(started_at__lt=before("runs")).delete()
     SeenUrl.objects.filter(seen_at__lt=before("seen")).delete()
     GuardianQuestion.objects.filter(created_at__lt=before("family_questions")).delete()
+    SharedCase.objects.filter(expires_at__lt=now).delete()
     GuardianPair.objects.filter(accepted_at=None, invited_until__lt=now).delete()
     Subscription.objects.filter(confirmed=False, created_at__lt=before("unconfirmed")).delete()

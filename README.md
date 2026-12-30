@@ -4,6 +4,8 @@ Check a message before you pay. See what happened to others. Know what to do in 
 
 A website, a phone app and a collector of scam news for Bangladesh.
 
+![AETHER turns red and draws the words that gave a scam away out of its core](docs/screenshots/aether-high-1440.png)
+
 ![The checker marks the exact words that look like a scam](docs/screenshots/result-1440.png)
 
 ## Start it
@@ -75,6 +77,7 @@ Everything works without keys. A missing one shows "Not connected" on the staff 
 | `EMAIL_HOST` and the other `EMAIL_` settings | Email alerts and weekly digest | Any SMTP account | Depends on the provider | Digests are written, not sent |
 | `META_ACCESS_TOKEN` | Facebook post previews | [Meta App Review](https://developers.facebook.com/docs/features-reference/meta-oembed-read) and business verification | Free after approval | Pasted links open on Facebook |
 | `META_PAGE_CONTENT_APPROVED` | Reading public Facebook Pages | [Meta App Review](https://developers.facebook.com/docs/features-reference/page-public-content-access) | Free after approval | People paste links or send screenshots |
+| `VOICE_MODEL` | Voice notes as text in Check a deal | `pip install -r requirements-voice.txt`, then a [faster-whisper](https://github.com/SYSTRAN/faster-whisper) model name such as `small` | Free, on your own server | People type what they heard |
 | `CLAMAV_HOST` | Virus scan of pictures | Run [ClamAV](https://docs.clamav.net/) | Free | Pictures are still rebuilt from pixels |
 
 To try Claude on your own computer you can sign in instead of making a key. A server needs a key.
@@ -101,11 +104,14 @@ The tests that protect people: `test_leaks.py` (private data never becomes publi
 | Folder | What |
 |---|---|
 | `backend/checker` | Rules, link checks, reading screenshots |
+| `backend/deals` | Comparing a whole deal, QR codes, lookalike pages, voice notes, private links |
+| `backend/aether` | AETHER: what it answers and why |
 | `backend/stories` | Stories, covering private details, comments |
 | `backend/scams` | Scam library, cases, numbers, map, emergency papers, disputes |
 | `backend/collector` | News collection and sources |
 | `backend/engage` | Lessons, chats, alerts, family guardian |
 | `backend/desk` | Staff area |
+| `web/app/aether` | AETHER's portrait, strand map and WebGL scene |
 | `web` | The site. React with server rendering |
 | `mobile` | The phone app. Expo |
 | `packages/api-client` | Typed API client, made from the API schema |

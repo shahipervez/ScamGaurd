@@ -1,6 +1,7 @@
 """Every outside service, whether it is connected, and what works without it."""
 from django.conf import settings
 
+from deals import speech
 from engage import deliver
 
 
@@ -13,6 +14,7 @@ def status():
         ("Facebook pages", s.META_ACCESS_TOKEN and s.META_PAGE_CONTENT_APPROVED, "META_PAGE_CONTENT_APPROVED", "People can paste links and send screenshots."),
         ("Claude", s.ANTHROPIC_API_KEY, "ANTHROPIC_API_KEY", "The checker's own rules and plain summaries."),
         ("Google Safe Browsing", s.SAFE_BROWSING_API_KEY, "SAFE_BROWSING_API_KEY", "Site age, lookalike and redirect checks."),
+        ("Voice notes", speech.connected(), "VOICE_MODEL", "People type what they heard. Nothing is sent to another company either way."),
         ("ClamAV virus scan", s.CLAMAV_HOST, "CLAMAV_HOST", "Pictures are still rebuilt from pixels, which drops hidden code."),
         ("Web push", alerts["web"], "VAPID_PRIVATE_KEY", "Alerts still show on the site."),
         ("Telegram", alerts["telegram"], "TELEGRAM_BOT_TOKEN", "Alerts still show on the site."),

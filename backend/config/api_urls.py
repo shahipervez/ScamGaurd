@@ -1,9 +1,11 @@
 from django.urls import path
 
 from accounts import api as accounts
+from aether import api as aether
 from checker import api as checker
 from collector import api as collector
 from core import views as core
+from deals import api as deals
 from desk import api as desk
 from desk import look
 from engage import alerts, family, learn
@@ -23,6 +25,18 @@ urlpatterns = [
     path("auth/account/", accounts.AccountView.as_view()),
     path("check/", checker.CheckView.as_view()),
     path("check/<str:public_id>/", checker.SharedCheckView.as_view()),
+    path("aether/", aether.AetherView.as_view()),
+    path("deals/compare/", deals.CompareView.as_view()),
+    path("deals/read/", deals.ReadView.as_view()),
+    path("deals/qr/", deals.QrView.as_view()),
+    path("deals/voice/", deals.VoiceView.as_view()),
+    path("deals/lookalike/", deals.LookalikeView.as_view()),
+    path("deals/share/", deals.ShareView.as_view()),
+    path("deals/shared/", deals.SharedView.as_view()),
+    path("deals/shared/note/", deals.SharedNoteView.as_view()),
+    path("deals/mine/", deals.MineView.as_view()),
+    path("deals/close/", deals.CloseView.as_view()),
+    path("recovery/", deals.RecoveryView.as_view()),
     path("scam-types/", scams.ScamTypesView.as_view()),
     path("emergency/", emergency.EmergencyView.as_view()),
     path("emergency/draft/", emergency.DraftView.as_view()),
@@ -75,6 +89,7 @@ urlpatterns = [
     path("desk/sources/", collector.SourcesView.as_view()),
     path("desk/sources/<int:pk>/", collector.SourceView.as_view()),
     path("desk/sources/<int:pk>/run/", collector.RunNowView.as_view()),
+    path("desk/patterns/", deals.PatternsView.as_view()),
     path("desk/trends/", pages.DeskTrendsView.as_view()),
     path("desk/trends/<int:pk>/", pages.DeskTrendView.as_view()),
     path("desk/audit/", desk.AuditView.as_view()),

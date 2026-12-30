@@ -78,3 +78,19 @@
 | 74 | The site may load outside pictures from `i.ytimg.com` only | YouTube previews are the only outside pictures. A leaked tracking picture from anywhere else is blocked. |
 | 75 | Port 3000 is open to this computer only, unless `WEB_BIND` says otherwise | On a server, a visitor who reaches it directly could skip HTTPS and fake an address. |
 | 76 | Sample stories load by default and stay out with `SAMPLES=0` | A student sees a working site at once. A public server must never show them. |
+| 77 | The deal check compares promises. It gives no score | A number looks more certain than the evidence is. "1 year" next to "6 months" can be checked by anyone. |
+| 78 | Every promise keeps the line it came from | A reader can make a mistake. The person sees the original words and can correct the text. |
+| 79 | What the buyer writes in a chat is left out | "900 taka?" is a question. Counting it as a promise would invent a price change. |
+| 80 | A different account name is shown with "this alone proves nothing" | Many small honest shops use the owner's own wallet. |
+| 81 | Amounts are matched against every sum of price, fees and advance | A seller who adds a delivery charge that was agreed must not be flagged. |
+| 82 | A shared deal is covered on the server, then encrypted | The browser is not trusted to hide a number. Whole messages are never included. |
+| 83 | Two codes for a shared deal: one to look, one to close | The person who gets the link must not be able to end it or see when it was opened. |
+| 84 | Opening a shared deal is a POST | The code travels in the body, so it never stands in a server log. |
+| 85 | AETHER's level and reasons come from the same fixed rules as the checker | One message must never get two different results on one site. |
+| 86 | A model may word AETHER's answer to a general question only, and is dropped when it breaks a rule | It never sees a verdict to change. Its text cannot promise money back, call something genuine or name anyone. |
+| 87 | AETHER says that it is a program, and sends a person in danger to 999 and to people | It looks alive on purpose, so it must not be mistaken for help from a human. |
+| 88 | AETHER's voice uses only voices stored on the device | Some browser voices send the text to a company. |
+| 89 | AETHER is drawn from one 150 KB picture and a small strand map, without a 3D library | The page stays light. Where WebGL is missing, or motion is unwanted, a still picture stands in. |
+| 90 | Voice notes are read on our own server, or not at all | A private recording should not go to another company. |
+| 91 | Early patterns use shared words and numbers, and only staff see them | A moderator can see why two reports were joined. A pattern is not a finding about anyone. |
+| 92 | The cost example only adds numbers the person typed | We do not know the chance of another request, so we do not pretend to. |

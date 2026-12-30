@@ -1,0 +1,2 @@
+# Optional: reading voice notes on your own server. See VOICE_MODEL in .env.example.
+faster-whisper>=1.1

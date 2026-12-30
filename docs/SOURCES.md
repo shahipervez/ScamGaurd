@@ -75,3 +75,20 @@ The online GD portal <https://gd.police.gov.bd/> is linked but did not load for 
 
 Web push was tested end to end with Microsoft Edge on this computer: sign-up, sending and the notice on screen.
 Not tested with a real account: email, Telegram and phone push.
+
+## Places to report outside Bangladesh
+
+Used on `/recover`, from `backend/core/seed/recovery.py`. Looked up on 31 December 2026 through web search and page reads. **Open each one again before launch.**
+
+| Country | Shown | Read at |
+|---|---|---|
+| India | cybercrime.gov.in, 1930, Sanchar Saathi | sancharsaathi.gov.in documents |
+| Malaysia | 997, Semak Mule | malaysia.gov.my, Bank Negara Malaysia booklet |
+| Saudi Arabia | SMS to 330330, my.gov.sa | cst.gov.sa for 330330; my.gov.sa was named by a secondary guide and not opened |
+| United Arab Emirates | The government's own list | u.ae |
+| Singapore | ScamShield, 1799 | scamshield.gov.sg |
+| United Kingdom | Report Fraud, 0300 123 2040, 101 in Scotland | gov.uk, reportfraud.police.uk |
+| United States | ic3.gov, reportfraud.ftc.gov | ic3.gov. The FTC page showed a government shutdown notice |
+| Australia | Scamwatch | scamwatch.gov.au |
+
+AETHER's portrait was supplied by the project owner, who must hold the right to publish it.

@@ -8,3 +8,15 @@
   .featured { grid-template-columns: 340px minmax(0, 1fr); } .featured header { position: sticky; top: 100px; align-self: start; }
   .near { grid-template-columns: 340px minmax(0, 560px); }
 }
+.meet { position: relative; overflow: hidden; margin-top: clamp(48px, 7vw, 84px); min-height: 460px; display: grid; align-items: center; border-radius: 4px; isolation: isolate; }
+.meet > div:last-child { position: relative; padding: clamp(24px, 5vw, 64px); max-width: 520px; }
+.meet > div:last-child::before { content: ""; position: absolute; inset: -200px -90px -200px 0; z-index: -1; background: linear-gradient(to right, var(--void) 45%, transparent); }
+.meet h2 { white-space: nowrap; font-size: clamp(3rem, 6vw, 4.5rem); font-stretch: 125%; font-weight: 800; line-height: 1; }
+.meet p { font-size: 1.2rem; color: var(--star-dim); margin: 14px 0 24px; }
+.meet .btn.solid { background: var(--aether-rest); border-color: var(--aether-rest); color: var(--void); }
+.meet .aether-body img { object-fit: contain; object-position: 100% 50%; mask-image: linear-gradient(to left, #000 30%, transparent 62%); }
+@media (max-width: 759px) {
+  .meet { align-items: end; min-height: 600px; }
+  .meet .aether-body img { object-fit: cover; object-position: 50% 0; height: 390px; mask-image: linear-gradient(#000 60%, transparent); }
+  .meet > div:last-child::before { inset: -40px 0 0; background: linear-gradient(transparent, var(--void) 90px); }
+}

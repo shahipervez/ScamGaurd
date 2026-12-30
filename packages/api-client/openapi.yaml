@@ -3,6 +3,31 @@ info:
   title: ScamGuard API
   version: 1.0.0
 paths:
+  /api/v1/aether/:
+    post:
+      operationId: v1_aether_create
+      description: Talk to AETHER. Nothing said here is stored.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AetherInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AetherInputRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AetherReply'
+          description: ''
   /api/v1/alerts/:
     get:
       operationId: v1_alerts_retrieve
@@ -353,6 +378,293 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SharedResult'
+          description: ''
+  /api/v1/deals/close/:
+    post:
+      operationId: v1_deals_close_create
+      description: End the link now and delete everything behind it.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OwnerInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OwnerInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OwnerInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/deals/compare/:
+    post:
+      operationId: v1_deals_compare_create
+      description: Compare every piece of a deal. Nothing is stored.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DealInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DealInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DealInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DealResult'
+          description: ''
+  /api/v1/deals/lookalike/:
+    post:
+      operationId: v1_deals_lookalike_create
+      description: Compare a page with the one the person knows is real. Nothing is
+        stored and nobody is called fake.
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LookalikeInputRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LookalikeInputRequest'
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LookalikeOutput'
+          description: ''
+  /api/v1/deals/mine/:
+    post:
+      operationId: v1_deals_mine_create
+      description: 'The owner''s view: answers, and when the link was opened.'
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OwnerInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OwnerInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OwnerInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyDeal'
+          description: ''
+  /api/v1/deals/qr/:
+    post:
+      operationId: v1_deals_qr_create
+      description: Read a QR code from a picture. It is never opened and nothing is
+        paid.
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/QrInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QrOutput'
+          description: ''
+  /api/v1/deals/read/:
+    post:
+      operationId: v1_deals_read_create
+      description: The words in a screenshot, so the person can correct them before
+        comparing. The picture is not stored.
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ReadInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadOutput'
+          description: ''
+  /api/v1/deals/share/:
+    post:
+      operationId: v1_deals_share_create
+      description: Make an evidence passport. The server covers private details itself;
+        it does not trust the browser to do it.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShareInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ShareInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ShareInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ShareOutput'
+          description: ''
+  /api/v1/deals/shared/:
+    post:
+      operationId: v1_deals_shared_create
+      description: Open a passport. The code comes in the body, so it never stands
+        in a server log.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CodeInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CodeInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CodeInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedDeal'
+          description: ''
+  /api/v1/deals/shared/note/:
+    post:
+      operationId: v1_deals_shared_note_create
+      description: A trusted person's second opinion.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseNoteInputRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CaseNoteInputRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CaseNoteInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SharedDeal'
+          description: ''
+  /api/v1/deals/voice/:
+    get:
+      operationId: v1_deals_voice_retrieve
+      description: A voice note as text, made on this server. The recording is not
+        stored.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoiceState'
+          description: ''
+    post:
+      operationId: v1_deals_voice_create
+      description: A voice note as text, made on this server. The recording is not
+        stored.
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VoiceInputRequest'
+        required: true
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoiceOutput'
           description: ''
   /api/v1/desk/alerts/:
     get:
@@ -768,6 +1080,21 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Look'
+          description: ''
+  /api/v1/desk/patterns/:
+    get:
+      operationId: v1_desk_patterns_retrieve
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Patterns'
           description: ''
   /api/v1/desk/queue/:
     get:
@@ -1558,6 +1885,23 @@ paths:
               schema:
                 $ref: '#/components/schemas/Numbers'
           description: ''
+  /api/v1/recovery/:
+    get:
+      operationId: v1_recovery_retrieve
+      description: What to do after paying, by country, payment and kind of scam.
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Recovery'
+          description: ''
   /api/v1/scam-types/:
     get:
       operationId: v1_scam_types_list
@@ -1858,6 +2202,105 @@ paths:
           description: ''
 components:
   schemas:
+    AetherInputRequest:
+      type: object
+      properties:
+        text:
+          type: string
+          maxLength: 6000
+        image:
+          type: string
+          format: binary
+          description: 'A screenshot: JPG, PNG or WebP.'
+        lang:
+          description: 'Empty: the language of the message.'
+          oneOf:
+          - $ref: '#/components/schemas/LangEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        topic:
+          description: The topic of the last answer, so that "what now?" makes sense.
+          oneOf:
+          - type: string
+            pattern: ^[-a-zA-Z0-9_]+$
+          - type: string
+            maxLength: 0
+    AetherLink:
+      type: object
+      properties:
+        to:
+          type: string
+        label:
+          type: string
+      required:
+      - label
+      - to
+    AetherReply:
+      type: object
+      properties:
+        kind:
+          type: string
+          description: verdict, about, next, paid, threat, hurt, secret, deal, hello,
+            thanks, short or lost.
+        mood:
+          allOf:
+          - $ref: '#/components/schemas/MoodEnum'
+          description: How AETHER looks while it says this.
+        level:
+          nullable: true
+          description: Set by fixed rules only.
+          oneOf:
+          - $ref: '#/components/schemas/AetherReplyLevelEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        lang:
+          $ref: '#/components/schemas/LangEnum'
+        say:
+          type: string
+        text:
+          type: string
+          description: The message that was read. Not stored.
+        signs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sign'
+        steps:
+          type: array
+          items:
+            type: string
+        facts:
+          type: array
+          items:
+            type: string
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/AetherLink'
+        topic:
+          type: string
+        check:
+          type: string
+          nullable: true
+          description: ID of the shareable result.
+        written_by:
+          $ref: '#/components/schemas/WrittenByEnum'
+      required:
+      - check
+      - kind
+      - lang
+      - level
+      - links
+      - mood
+      - say
+      - signs
+      - steps
+      - text
+      - topic
+      - written_by
+    AetherReplyLevelEnum:
+      enum:
+      - high
+      - careful
+      - none
+      type: string
     AlertsPage:
       type: object
       properties:
@@ -1930,6 +2373,16 @@ components:
     BlankEnum:
       enum:
       - ''
+    BothLanguages:
+      type: object
+      properties:
+        text:
+          type: string
+        text_bn:
+          type: string
+      required:
+      - text
+      - text_bn
     CaseCard:
       type: object
       properties:
@@ -2025,6 +2478,58 @@ components:
       - scam_type
       - title
       - updated_at
+    CaseLog:
+      type: object
+      properties:
+        at:
+          type: string
+          format: date-time
+        what:
+          $ref: '#/components/schemas/WhatEnum'
+      required:
+      - at
+      - what
+    CaseNoteInputRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 40
+        about:
+          type: string
+          maxLength: 40
+        mark:
+          $ref: '#/components/schemas/MarkEnum'
+        name:
+          type: string
+          maxLength: 40
+        text:
+          type: string
+          maxLength: 300
+      required:
+      - code
+      - mark
+    CaseNoteOut:
+      type: object
+      properties:
+        about:
+          type: string
+        mark:
+          $ref: '#/components/schemas/MarkEnum'
+        name:
+          type: string
+        text:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - about
+      - created_at
+      - mark
+      - name
+      - text
     Cell:
       type: object
       properties:
@@ -2106,7 +2611,7 @@ components:
         name:
           type: string
         state:
-          $ref: '#/components/schemas/StateEnum'
+          $ref: '#/components/schemas/CheckLineStateEnum'
         note:
           type: string
         about:
@@ -2116,13 +2621,20 @@ components:
       - name
       - note
       - state
+    CheckLineStateEnum:
+      enum:
+      - done
+      - failed
+      - not_connected
+      - skipped
+      type: string
     CheckOutput:
       type: object
       properties:
         id:
           type: string
         level:
-          $ref: '#/components/schemas/LevelEnum'
+          $ref: '#/components/schemas/Level7b9Enum'
         reasons:
           type: array
           items:
@@ -2173,6 +2685,15 @@ components:
       - similar
       - text
       - what_to_do
+    CodeInputRequest:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 40
+      required:
+      - code
     Comment:
       type: object
       properties:
@@ -2308,6 +2829,78 @@ components:
       required:
       - password
       - username
+    DealInputRequest:
+      type: object
+      properties:
+        pieces:
+          type: array
+          items:
+            $ref: '#/components/schemas/PieceRequest'
+        me:
+          type: string
+          description: Your own name in the chat, so your questions are not read as
+            the seller's promises.
+          maxLength: 40
+      required:
+      - pieces
+    DealResult:
+      type: object
+      properties:
+        ledger:
+          type: array
+          items:
+            $ref: '#/components/schemas/LedgerRow'
+        tricks:
+          type: array
+          items:
+            $ref: '#/components/schemas/DealTrick'
+        pieces:
+          type: array
+          items:
+            $ref: '#/components/schemas/Kind374Enum'
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        speakers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DealSpeaker'
+      required:
+      - findings
+      - ledger
+      - pieces
+      - speakers
+      - tricks
+    DealSpeaker:
+      type: object
+      properties:
+        name:
+          type: string
+        buyer:
+          type: boolean
+      required:
+      - buyer
+      - name
+    DealTrick:
+      type: object
+      properties:
+        code:
+          type: string
+        title:
+          type: string
+        why:
+          type: string
+        piece:
+          $ref: '#/components/schemas/Kind374Enum'
+        quote:
+          type: string
+      required:
+      - code
+      - piece
+      - quote
+      - title
+      - why
     DecideInputRequest:
       type: object
       properties:
@@ -3054,6 +3647,51 @@ components:
       - to_answer
       - waiting
       - wards
+    Finding:
+      type: object
+      properties:
+        code:
+          type: string
+        field:
+          type: string
+        status:
+          allOf:
+          - $ref: '#/components/schemas/FindingStatusEnum'
+          description: A mismatch is a difference. It is not proof of fraud.
+        title:
+          type: string
+        why:
+          type: string
+        ask:
+          type: string
+          description: A question for the seller.
+        title_bn:
+          type: string
+        why_bn:
+          type: string
+        ask_bn:
+          type: string
+        seen:
+          type: array
+          items:
+            $ref: '#/components/schemas/Seen'
+      required:
+      - ask
+      - ask_bn
+      - code
+      - field
+      - seen
+      - status
+      - title
+      - title_bn
+      - why
+      - why_bn
+    FindingStatusEnum:
+      enum:
+      - mismatched
+      - matched
+      - unknown
+      type: string
     Found:
       type: object
       properties:
@@ -3173,6 +3811,13 @@ components:
           readOnly: true
       required:
       - updated_at
+    HoursEnum:
+      enum:
+      - 1
+      - 24
+      - 72
+      - 168
+      type: integer
     Invitation:
       type: object
       properties:
@@ -3213,11 +3858,25 @@ components:
       - helped
       - strong
       type: string
+    Kind374Enum:
+      enum:
+      - listing
+      - chat
+      - voice
+      - invoice
+      - payment
+      - qr
+      type: string
     KindA33Enum:
       enum:
       - news
       - video
       - post
+      type: string
+    LangEnum:
+      enum:
+      - en
+      - bn
       type: string
     LatestItem:
       type: object
@@ -3309,6 +3968,18 @@ components:
       - chats
       - lessons
       - posters
+    LedgerRow:
+      type: object
+      properties:
+        field:
+          type: string
+        moments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Moment'
+      required:
+      - field
+      - moments
     LegalStatusEnum:
       enum:
       - none
@@ -3375,7 +4046,7 @@ components:
       - quiz
       - slug
       - title
-    LevelEnum:
+    Level7b9Enum:
       enum:
       - high
       - careful
@@ -3499,6 +4170,91 @@ components:
               maxLength: 7
       required:
       - theme
+    LookalikeInputRequest:
+      type: object
+      properties:
+        known_name:
+          type: string
+          maxLength: 80
+        shown_name:
+          type: string
+          maxLength: 80
+        known_url:
+          type: string
+          maxLength: 600
+        shown_url:
+          type: string
+          maxLength: 600
+        known_logo:
+          type: string
+          format: binary
+        shown_logo:
+          type: string
+          format: binary
+    LookalikeOutput:
+      type: object
+      properties:
+        result:
+          $ref: '#/components/schemas/ResultEnum'
+        rows:
+          type: array
+          items:
+            $ref: '#/components/schemas/LookalikeRow'
+      required:
+      - result
+      - rows
+    LookalikeRow:
+      type: object
+      properties:
+        code:
+          type: string
+        state:
+          $ref: '#/components/schemas/LookalikeRowStateEnum'
+        title:
+          type: string
+        title_bn:
+          type: string
+        why:
+          type: string
+        why_bn:
+          type: string
+        known:
+          type: string
+        shown:
+          type: string
+        known_marks:
+          type: array
+          items:
+            type: array
+            items:
+              type: integer
+          description: '[start, end] of the letters that differ.'
+        shown_marks:
+          type: array
+          items:
+            type: array
+            items:
+              type: integer
+          description: '[start, end] of the letters that differ.'
+      required:
+      - code
+      - known
+      - known_marks
+      - shown
+      - shown_marks
+      - state
+      - title
+      - title_bn
+      - why
+      - why_bn
+    LookalikeRowStateEnum:
+      enum:
+      - same
+      - close
+      - different
+      - unsure
+      - note
+      type: string
     ManageInputActionEnum:
       enum:
       - read
@@ -3535,6 +4291,12 @@ components:
       required:
       - action
       - token
+    MarkEnum:
+      enum:
+      - stop
+      - ask
+      - fine
+      type: string
     Me:
       type: object
       properties:
@@ -3606,6 +4368,89 @@ components:
       - helped
       - strong
       type: string
+    Moment:
+      type: object
+      properties:
+        piece:
+          $ref: '#/components/schemas/Kind374Enum'
+        shown:
+          type: string
+        quote:
+          type: string
+          description: The exact line it came from.
+        when:
+          type: string
+        speaker:
+          type: string
+        changed:
+          type: boolean
+        worse:
+          type: boolean
+          description: The change is worse for the buyer.
+      required:
+      - changed
+      - piece
+      - quote
+      - shown
+      - speaker
+      - when
+      - worse
+    MoodEnum:
+      enum:
+      - rest
+      - none
+      - careful
+      - high
+      - help
+      type: string
+    MyDeal:
+      type: object
+      properties:
+        ledger:
+          type: array
+          items:
+            $ref: '#/components/schemas/LedgerRow'
+        tricks:
+          type: array
+          items:
+            $ref: '#/components/schemas/DealTrick'
+        title:
+          type: string
+        note:
+          type: string
+        pieces:
+          type: array
+          items:
+            $ref: '#/components/schemas/Kind374Enum'
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseNoteOut'
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+        log:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseLog'
+      required:
+      - created_at
+      - expires_at
+      - findings
+      - ledger
+      - log
+      - note
+      - notes
+      - pieces
+      - title
+      - tricks
     Named:
       type: object
       properties:
@@ -3768,6 +4613,9 @@ components:
       - agree
       - body
       - title
+    NullEnum:
+      enum:
+      - null
     Numbers:
       type: object
       properties:
@@ -3812,6 +4660,15 @@ components:
       - source_date
       - source_url
       - value
+    OwnerInputRequest:
+      type: object
+      properties:
+        owner:
+          type: string
+          minLength: 1
+          maxLength: 40
+      required:
+      - owner
     PackRequest:
       type: object
       description: 'All optional: an empty part becomes a dotted line to fill in by
@@ -4226,6 +5083,83 @@ components:
         note:
           type: string
           maxLength: 300
+    Pattern:
+      type: object
+      properties:
+        reports:
+          type: integer
+        people:
+          type: integer
+          description: Different senders.
+        this_week:
+          type: integer
+        districts:
+          type: integer
+        first:
+          type: string
+          format: date-time
+        last:
+          type: string
+          format: date-time
+        scam_type:
+          type: string
+        shared:
+          type: array
+          items:
+            type: string
+          description: Numbers (masked) and sites that stand in more than one report.
+        words:
+          type: array
+          items:
+            type: string
+        tricks:
+          type: array
+          items:
+            type: string
+        stories:
+          type: array
+          items:
+            $ref: '#/components/schemas/PatternStory'
+      required:
+      - districts
+      - first
+      - last
+      - people
+      - reports
+      - scam_type
+      - shared
+      - stories
+      - this_week
+      - tricks
+      - words
+    PatternStory:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        status:
+          type: string
+        is_sample:
+          type: boolean
+      required:
+      - id
+      - is_sample
+      - status
+      - title
+    Patterns:
+      type: object
+      properties:
+        days:
+          type: integer
+        patterns:
+          type: array
+          items:
+            $ref: '#/components/schemas/Pattern'
+      required:
+      - days
+      - patterns
     PaymentMethod50aEnum:
       enum:
       - bkash
@@ -4260,6 +5194,28 @@ components:
       required:
       - meaning
       - text
+    PieceRequest:
+      type: object
+      properties:
+        kind:
+          $ref: '#/components/schemas/Kind374Enum'
+        text:
+          type: string
+          maxLength: 12000
+        name:
+          type: string
+          description: Shop name on the page, or the name the wallet app shows.
+          maxLength: 80
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,9}(?:\.\d{0,2})?$
+          nullable: true
+        payee:
+          type: string
+          maxLength: 20
+      required:
+      - kind
     PlaceName:
       type: object
       properties:
@@ -4321,6 +5277,65 @@ components:
       - height
       - url
       - width
+    QrInputRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+      required:
+      - image
+    QrOutput:
+      type: object
+      properties:
+        warnings:
+          type: array
+          items:
+            $ref: '#/components/schemas/QrWarning'
+        kind:
+          $ref: '#/components/schemas/QrOutputKindEnum'
+        text:
+          type: string
+          description: What the code holds. It was not opened.
+        name:
+          type: string
+        city:
+          type: string
+        amount:
+          type: number
+          format: double
+          nullable: true
+        payee:
+          type: string
+        checksum:
+          type: boolean
+          nullable: true
+          description: 'Payment codes only: whether the code''s own check adds up.'
+      required:
+      - amount
+      - checksum
+      - city
+      - kind
+      - name
+      - payee
+      - text
+      - warnings
+    QrOutputKindEnum:
+      enum:
+      - payment
+      - link
+      - text
+      type: string
+    QrWarning:
+      type: object
+      properties:
+        title:
+          type: string
+        why:
+          type: string
+      required:
+      - title
+      - why
     Question:
       type: object
       properties:
@@ -4563,6 +5578,21 @@ components:
       - helped
       - same
       - strong
+    ReadInputRequest:
+      type: object
+      properties:
+        image:
+          type: string
+          format: binary
+      required:
+      - image
+    ReadOutput:
+      type: object
+      properties:
+        text:
+          type: string
+      required:
+      - text
     Reason:
       type: object
       properties:
@@ -4596,6 +5626,56 @@ components:
       - link
       - reports
       type: string
+    Recovery:
+      type: object
+      properties:
+        checked:
+          type: string
+          format: date
+          description: When the addresses were last looked at.
+        countries:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecoveryCountry'
+        first:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/BothLanguages'
+        keep:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              $ref: '#/components/schemas/BothLanguages'
+        market:
+          $ref: '#/components/schemas/BothLanguages'
+        warning:
+          $ref: '#/components/schemas/BothLanguages'
+      required:
+      - checked
+      - countries
+      - first
+      - keep
+      - market
+      - warning
+    RecoveryCountry:
+      type: object
+      properties:
+        offices:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportingOffice'
+        code:
+          type: string
+        name:
+          type: string
+        name_bn:
+          type: string
+      required:
+      - code
+      - name
+      - name_bn
+      - offices
     RegionEnum:
       enum:
       - bd
@@ -4659,6 +5739,25 @@ components:
       - link
       - facebook
       type: string
+    ReportingOffice:
+      type: object
+      properties:
+        name:
+          type: string
+        url:
+          type: string
+        number:
+          type: string
+        about:
+          type: string
+        about_bn:
+          type: string
+      required:
+      - about
+      - about_bn
+      - name
+      - number
+      - url
     ResolveInputActionEnum:
       enum:
       - credible
@@ -4677,6 +5776,14 @@ components:
           type: boolean
       required:
       - action
+    ResultEnum:
+      enum:
+      - same_page
+      - looks_alike
+      - partly
+      - different
+      - not_enough
+      type: string
     RoleEnum:
       enum:
       - member
@@ -4846,6 +5953,23 @@ components:
       - query
       - stories
       - types
+    Seen:
+      type: object
+      properties:
+        piece:
+          $ref: '#/components/schemas/Kind374Enum'
+        shown:
+          type: string
+        quote:
+          type: string
+          description: The exact line it came from.
+        when:
+          type: string
+      required:
+      - piece
+      - quote
+      - shown
+      - when
     ServiceRow:
       type: object
       properties:
@@ -4875,13 +5999,100 @@ components:
       required:
       - csrf
       - user
+    ShareInputRequest:
+      type: object
+      properties:
+        pieces:
+          type: array
+          items:
+            $ref: '#/components/schemas/PieceRequest'
+        me:
+          type: string
+          description: Your own name in the chat, so your questions are not read as
+            the seller's promises.
+          maxLength: 40
+        title:
+          type: string
+          maxLength: 100
+        note:
+          type: string
+          maxLength: 500
+        quotes:
+          type: boolean
+          default: false
+          description: Include the short lines from the chat, with private details
+            covered.
+        hours:
+          allOf:
+          - $ref: '#/components/schemas/HoursEnum'
+          default: 24
+      required:
+      - pieces
+    ShareOutput:
+      type: object
+      properties:
+        code:
+          type: string
+        owner:
+          type: string
+          description: Keep it on this device. It opens the owner's view.
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - code
+      - expires_at
+      - owner
+    SharedDeal:
+      type: object
+      properties:
+        ledger:
+          type: array
+          items:
+            $ref: '#/components/schemas/LedgerRow'
+        tricks:
+          type: array
+          items:
+            $ref: '#/components/schemas/DealTrick'
+        title:
+          type: string
+        note:
+          type: string
+        pieces:
+          type: array
+          items:
+            $ref: '#/components/schemas/Kind374Enum'
+        findings:
+          type: array
+          items:
+            $ref: '#/components/schemas/Finding'
+        notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/CaseNoteOut'
+        created_at:
+          type: string
+          format: date-time
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - created_at
+      - expires_at
+      - findings
+      - ledger
+      - note
+      - notes
+      - pieces
+      - title
+      - tricks
     SharedResult:
       type: object
       properties:
         id:
           type: string
         level:
-          $ref: '#/components/schemas/LevelEnum'
+          $ref: '#/components/schemas/Level7b9Enum'
         reasons:
           type: array
           items:
@@ -4905,6 +6116,47 @@ components:
       - scam_types
       - similar
       - what_to_do
+    Sign:
+      type: object
+      properties:
+        code:
+          type: string
+        strong:
+          type: boolean
+        quote:
+          type: string
+          description: The exact words in the message.
+        spans:
+          type: array
+          items:
+            type: array
+            items:
+              type: integer
+            maxItems: 2
+            minItems: 2
+        title:
+          type: string
+        why:
+          type: string
+        next:
+          type: string
+        title_bn:
+          type: string
+        why_bn:
+          type: string
+        next_bn:
+          type: string
+      required:
+      - code
+      - next
+      - next_bn
+      - quote
+      - spans
+      - strong
+      - title
+      - title_bn
+      - why
+      - why_bn
     SimilarStory:
       type: object
       properties:
@@ -5090,13 +6342,6 @@ components:
       - quota
       - services
       - sources
-    StateEnum:
-      enum:
-      - done
-      - failed
-      - not_connected
-      - skipped
-      type: string
     Status66dEnum:
       enum:
       - received
@@ -5603,12 +6848,60 @@ components:
       required:
       - id
       - title
+    VoiceInputRequest:
+      type: object
+      properties:
+        sound:
+          type: string
+          format: binary
+        agree:
+          type: boolean
+          description: The person may use this recording.
+      required:
+      - agree
+      - sound
+    VoiceOutput:
+      type: object
+      properties:
+        text:
+          type: string
+        language:
+          type: string
+        unsure:
+          type: array
+          items:
+            type: array
+            items:
+              type: integer
+          description: '[start, end] of words that may be wrong.'
+      required:
+      - language
+      - text
+      - unsure
+    VoiceState:
+      type: object
+      properties:
+        connected:
+          type: boolean
+      required:
+      - connected
+    WhatEnum:
+      enum:
+      - made
+      - opened
+      - answered
+      type: string
     WhereEnum:
       enum:
       - phone
       - online
       - money
       - street
+      type: string
+    WrittenByEnum:
+      enum:
+      - rules
+      - ai
       type: string
   securitySchemes:
     cookieAuth:

@@ -89,7 +89,7 @@ input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin:
 .menu-btn { display: none; }
 .site-note { background: var(--ink); color: var(--sheet); padding: 8px 0; font-weight: 500; }
 .site-note p { margin: 0; max-width: none; }
-@media (max-width: 1060px) {
+@media (max-width: 1180px) {
   .menu-btn { display: inline-flex; margin-left: auto; }
   .nav { display: none; }
   .nav[data-open="true"] { display: grid; position: absolute; inset: 100% 0 auto; background: var(--sheet); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 18px; margin: 0; }
@@ -124,3 +124,18 @@ input[type="file"] { max-width: 100%; }
 .kept div { padding: 14px 0; border-top: 1px solid var(--line); }
 .kept dt { font-weight: 600; }
 .kept dd { margin: 4px 0 0; }
+
+/* AETHER's small form */
+.eyes { flex: none; overflow: visible; }
+.eyes-sky { fill: var(--void-2); stroke: var(--star-line); }
+.eyes-hood { fill: #1B2036; stroke: #46557A; stroke-width: .8; }
+.eyes-dark { fill: #02040A; }
+.eyes-lit { fill: var(--aether-rest); filter: drop-shadow(0 0 2.2px var(--aether-rest)); transform-origin: 24px 23px; animation: blink 6.5s infinite; }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.06); } }
+.nav .nav-aether { display: inline-flex; align-items: center; gap: 6px; font: 750 1rem/1 var(--display); font-stretch: 118%; }
+.ask-aether { position: fixed; right: 22px; bottom: 22px; z-index: 24; display: grid; border-radius: 50%; }
+.ask-aether span { position: absolute; right: 70px; top: 50%; translate: 0 -50%; white-space: nowrap; background: var(--void); color: var(--star); font-weight: 600; padding: 6px 13px; border-radius: 9px; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.ask-aether:hover span, .ask-aether:focus-visible span { opacity: 1; }
+.ask-aether .eyes-sky { filter: drop-shadow(0 3px 9px rgb(6 10 20 / .4)); }
+@media (max-width: 700px) { .ask-aether { right: 14px; bottom: calc(78px + env(safe-area-inset-bottom)); } .ask-aether svg { width: 52px; height: 52px; } }
+@media print { .ask-aether { display: none; } }

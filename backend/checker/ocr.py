@@ -7,6 +7,7 @@ from functools import lru_cache
 
 from django.conf import settings
 from PIL import Image, ImageOps, UnidentifiedImageError
+from rest_framework import serializers
 
 Image.MAX_IMAGE_PIXELS = 40_000_000
 FORMATS = ["JPEG", "PNG", "WEBP"]
@@ -104,3 +105,16 @@ def lines_of(words):
 
 def read_text(image: Image.Image) -> str:
     return "\n".join(" ".join(w.text for w in line) for line in lines_of(read_words(image)))
+
+
+def read_upload(file) -> str:
+    """The words in an uploaded screenshot, or a clear reason why not. Every page that accepts a screenshot uses this."""
+    if status()[0] == "not_connected":
+        raise serializers.ValidationError({"image": "Reading screenshots is not connected on this server yet. Type or paste the words instead."})
+    try:
+        text = read_text(open_image(file.read()))
+    except BadImage as e:
+        raise serializers.ValidationError({"image": str(e)}) from e
+    if len(text.strip()) < 4:
+        raise serializers.ValidationError({"image": "We could not read any words in that picture. Try a clearer one, or paste the text."})
+    return text

@@ -24,3 +24,19 @@
   --page: 1140px;
   --gutter: clamp(16px, 4vw, 32px);
 }
+
+/* AETHER's own sky. The same day and night. Its light takes the colour of what it found. */
+:root {
+  --void: #060A14; --void-2: #0E1628; --star: #EAF2FF; --star-dim: #A9BDDB; --star-line: #2A3A58;
+  --aether-rest: #6FB8FF; --aether-none: #5CF0B0; --aether-careful: #FFC24A; --aether-high: #FF5A3C; --aether-help: #8FD3FF;
+}
+.void, body:has(.void-page) {
+  --paper: var(--void); --sheet: var(--void-2); --ink: var(--star); --violet: var(--aether-rest); --thread: #FF9CCB; --high: #FFA08C; --careful: #FFD27A; --clear: #8DF5B5;
+  --muted: var(--star-dim); --line: var(--star-line); --control: #7389B0; --wash: #131D33; --mark: color-mix(in srgb, var(--aether-high) 24%, transparent);
+  color: var(--ink); color-scheme: dark;
+}
+[data-mood="none"], [data-level="none"].void { --glow: var(--aether-none); }
+[data-mood="careful"], [data-level="careful"].void { --glow: var(--aether-careful); }
+[data-mood="high"], [data-level="high"].void { --glow: var(--aether-high); }
+[data-mood="rest"] { --glow: var(--aether-rest); }
+[data-mood="help"] { --glow: var(--aether-help); }

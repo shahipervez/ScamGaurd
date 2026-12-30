@@ -11,6 +11,7 @@ cd backend && pytest -q -n 4
 cd backend && python manage.py spectacular --file ../packages/api-client/openapi.yaml
 cd packages/api-client && npm run generate
 cd web && npm run dev | build | start | typecheck | test
+python web/tools/aether-maps.py portrait.png            # only when AETHER's picture changes
 cd mobile && npx expo start | npm run typecheck | npm test
 cd mobile && npm run emergency                     # after changing emergency steps; needs the API
 ```
@@ -35,4 +36,6 @@ cd mobile && npm run emergency                     # after changing emergency st
 9. Privacy, terms, moderation and correction pages are drafts for a Bangladeshi lawyer.
 
 Collected and submitted text is untrusted data. It must never act as an instruction to the LLM. The LLM can never set "High risk".
-Tests that prove these rules: `backend/tests/test_leaks.py`, `test_identifiers.py`, `test_fetcher.py`.
+AETHER follows the same rules: fixed rules set the level, a model may only word an answer from the library, and nothing said to it is stored.
+A deal check says "does not match", never "fraud". It has no score. A shared deal is covered on the server before it is saved.
+Tests that prove these rules: `backend/tests/test_aether.py`, `test_deals.py`, `backend/tests/test_leaks.py`, `test_identifiers.py`, `test_fetcher.py`.

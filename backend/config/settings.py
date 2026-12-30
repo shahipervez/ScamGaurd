@@ -62,7 +62,7 @@ INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes", "django.contrib.sessions",
     "django.contrib.messages", "django.contrib.staticfiles", "django.contrib.postgres",
     "rest_framework", "rest_framework.authtoken", "drf_spectacular", "corsheaders",
-    "core", "accounts", "scams", "checker", "stories", "collector", "engage", "desk",
+    "core", "accounts", "scams", "checker", "stories", "collector", "engage", "desk", "deals", "aether",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -134,7 +134,7 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "default": "240/min", "check": "30/min", "submit": "6/hour", "react": "60/min",
         "comment": "10/hour", "dispute": "10/hour", "auth": "20/hour", "pack": "10/hour",
-        "subscribe": "10/hour", "family": "30/hour",
+        "subscribe": "10/hour", "family": "30/hour", "deal": "40/min", "voice": "12/hour", "share": "20/hour", "case": "120/hour",
     },
 }
 SPECTACULAR_SETTINGS = {
@@ -196,6 +196,8 @@ CLAMAV_HOST = env("CLAMAV_HOST")
 CLAMAV_PORT = int(env("CLAMAV_PORT", "3310"))
 TESSERACT_CMD = env("TESSERACT_CMD", "tesseract")
 TESSDATA_DIR = env("TESSDATA_DIR")
+# Voice notes are read on this server. The name of a faster-whisper model, such as "small". Empty means "Not connected".
+VOICE_MODEL = env("VOICE_MODEL")
 CRAWLER_USER_AGENT = env("CRAWLER_USER_AGENT", f"ScamGuardBot/1.0 (+{PUBLIC_URL}/pages/about)")
 LINK_CHECKS_ONLINE = env_bool("LINK_CHECKS_ONLINE", True)
 

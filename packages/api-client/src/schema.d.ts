@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/api/v1/aether/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Talk to AETHER. Nothing said here is stored. */
+        post: operations["v1_aether_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/alerts/": {
         parameters: {
             query?: never;
@@ -236,6 +253,177 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/deals/close/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description End the link now and delete everything behind it. */
+        post: operations["v1_deals_close_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/compare/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Compare every piece of a deal. Nothing is stored. */
+        post: operations["v1_deals_compare_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/lookalike/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Compare a page with the one the person knows is real. Nothing is stored and nobody is called fake. */
+        post: operations["v1_deals_lookalike_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/mine/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The owner's view: answers, and when the link was opened. */
+        post: operations["v1_deals_mine_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/qr/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Read a QR code from a picture. It is never opened and nothing is paid. */
+        post: operations["v1_deals_qr_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/read/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description The words in a screenshot, so the person can correct them before comparing. The picture is not stored. */
+        post: operations["v1_deals_read_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/share/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Make an evidence passport. The server covers private details itself; it does not trust the browser to do it. */
+        post: operations["v1_deals_share_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/shared/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Open a passport. The code comes in the body, so it never stands in a server log. */
+        post: operations["v1_deals_shared_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/shared/note/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description A trusted person's second opinion. */
+        post: operations["v1_deals_shared_note_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/deals/voice/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description A voice note as text, made on this server. The recording is not stored. */
+        get: operations["v1_deals_voice_retrieve"];
+        put?: never;
+        /** @description A voice note as text, made on this server. The recording is not stored. */
+        post: operations["v1_deals_voice_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/desk/alerts/": {
         parameters: {
             query?: never;
@@ -406,6 +594,22 @@ export interface paths {
         get: operations["v1_desk_look_retrieve"];
         put?: never;
         post: operations["v1_desk_look_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/desk/patterns/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["v1_desk_patterns_retrieve"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -884,6 +1088,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/recovery/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description What to do after paying, by country, payment and kind of scam. */
+        get: operations["v1_recovery_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/scam-types/": {
         parameters: {
             query?: never;
@@ -1035,6 +1256,44 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AetherInputRequest: {
+            text?: string;
+            /**
+             * Format: binary
+             * @description A screenshot: JPG, PNG or WebP.
+             */
+            image?: string;
+            /** @description Empty: the language of the message. */
+            lang?: components["schemas"]["LangEnum"] | components["schemas"]["BlankEnum"];
+            /** @description The topic of the last answer, so that "what now?" makes sense. */
+            topic?: string;
+        };
+        AetherLink: {
+            to: string;
+            label: string;
+        };
+        AetherReply: {
+            /** @description verdict, about, next, paid, threat, hurt, secret, deal, hello, thanks, short or lost. */
+            kind: string;
+            /** @description How AETHER looks while it says this. */
+            mood: components["schemas"]["MoodEnum"];
+            /** @description Set by fixed rules only. */
+            level: (components["schemas"]["AetherReplyLevelEnum"] | components["schemas"]["NullEnum"]) | null;
+            lang: components["schemas"]["LangEnum"];
+            say: string;
+            /** @description The message that was read. Not stored. */
+            text: string;
+            signs: components["schemas"]["Sign"][];
+            steps: string[];
+            facts?: string[];
+            links: components["schemas"]["AetherLink"][];
+            topic: string;
+            /** @description ID of the shareable result. */
+            check: string | null;
+            written_by: components["schemas"]["WrittenByEnum"];
+        };
+        /** @enum {string} */
+        AetherReplyLevelEnum: "high" | "careful" | "none";
         AlertsPage: {
             channels: components["schemas"]["Channels"];
             alerts: components["schemas"]["PublicAlert"][];
@@ -1061,6 +1320,10 @@ export interface components {
         };
         /** @enum {unknown} */
         BlankEnum: "";
+        BothLanguages: {
+            text: string;
+            text_bn: string;
+        };
         CaseCard: {
             id: string;
             title: string;
@@ -1088,6 +1351,26 @@ export interface components {
             readonly updated_at: string;
             coverage: components["schemas"]["Coverage"][];
             readonly related: components["schemas"]["CaseCard"][];
+        };
+        CaseLog: {
+            /** Format: date-time */
+            at: string;
+            what: components["schemas"]["WhatEnum"];
+        };
+        CaseNoteInputRequest: {
+            code: string;
+            about?: string;
+            mark: components["schemas"]["MarkEnum"];
+            name?: string;
+            text?: string;
+        };
+        CaseNoteOut: {
+            about: string;
+            mark: components["schemas"]["MarkEnum"];
+            name: string;
+            text: string;
+            /** Format: date-time */
+            created_at: string;
         };
         Cell: {
             key: string;
@@ -1126,13 +1409,15 @@ export interface components {
         };
         CheckLine: {
             name: string;
-            state: components["schemas"]["StateEnum"];
+            state: components["schemas"]["CheckLineStateEnum"];
             note: string;
             about: string;
         };
+        /** @enum {string} */
+        CheckLineStateEnum: "done" | "failed" | "not_connected" | "skipped";
         CheckOutput: {
             id: string;
-            level: components["schemas"]["LevelEnum"];
+            level: components["schemas"]["Level7b9Enum"];
             reasons: components["schemas"]["Reason"][];
             what_to_do: string[];
             scam_types: components["schemas"]["ScamTypeBrief"][];
@@ -1145,6 +1430,9 @@ export interface components {
             checks: components["schemas"]["CheckLine"][];
             /** @description Optional wording from an AI model. It never affects the level. */
             explanation: string;
+        };
+        CodeInputRequest: {
+            code: string;
         };
         Comment: {
             readonly id: number;
@@ -1187,6 +1475,29 @@ export interface components {
         CredentialsRequest: {
             username: string;
             password: string;
+        };
+        DealInputRequest: {
+            pieces: components["schemas"]["PieceRequest"][];
+            /** @description Your own name in the chat, so your questions are not read as the seller's promises. */
+            me?: string;
+        };
+        DealResult: {
+            ledger: components["schemas"]["LedgerRow"][];
+            tricks: components["schemas"]["DealTrick"][];
+            pieces: components["schemas"]["Kind374Enum"][];
+            findings: components["schemas"]["Finding"][];
+            speakers: components["schemas"]["DealSpeaker"][];
+        };
+        DealSpeaker: {
+            name: string;
+            buyer: boolean;
+        };
+        DealTrick: {
+            code: string;
+            title: string;
+            why: string;
+            piece: components["schemas"]["Kind374Enum"];
+            quote: string;
         };
         DecideInputRequest: {
             approve: boolean;
@@ -1441,6 +1752,22 @@ export interface components {
             /** @description At least one of my devices or emails gets told about questions. */
             notified: boolean;
         };
+        Finding: {
+            code: string;
+            field: string;
+            /** @description A mismatch is a difference. It is not proof of fraud. */
+            status: components["schemas"]["FindingStatusEnum"];
+            title: string;
+            why: string;
+            /** @description A question for the seller. */
+            ask: string;
+            title_bn: string;
+            why_bn: string;
+            ask_bn: string;
+            seen: components["schemas"]["Seen"][];
+        };
+        /** @enum {string} */
+        FindingStatusEnum: "mismatched" | "matched" | "unknown";
         Found: {
             kind: components["schemas"]["FoundKindEnum"];
             shown: string;
@@ -1485,6 +1812,8 @@ export interface components {
             /** Format: date-time */
             readonly updated_at: string;
         };
+        /** @enum {integer} */
+        HoursEnum: 1 | 24 | 72 | 168;
         Invitation: {
             code: string;
             /** Format: date-time */
@@ -1505,7 +1834,11 @@ export interface components {
         /** @enum {string} */
         Kind246Enum: "same" | "helped" | "strong";
         /** @enum {string} */
+        Kind374Enum: "listing" | "chat" | "voice" | "invoice" | "payment" | "qr";
+        /** @enum {string} */
         KindA33Enum: "news" | "video" | "post";
+        /** @enum {string} */
+        LangEnum: "en" | "bn";
         LatestItem: {
             id: string;
             kind: components["schemas"]["KindA33Enum"];
@@ -1536,6 +1869,10 @@ export interface components {
             chats: components["schemas"]["ScenarioLine"][];
             posters: string[];
         };
+        LedgerRow: {
+            field: string;
+            moments: components["schemas"]["Moment"][];
+        };
         /** @enum {string} */
         LegalStatusEnum: "none" | "alleged" | "arrested" | "charged" | "convicted";
         LessonLine: {
@@ -1554,7 +1891,7 @@ export interface components {
             readonly next: components["schemas"]["LessonLine"] | null;
         };
         /** @enum {string} */
-        LevelEnum: "high" | "careful" | "none";
+        Level7b9Enum: "high" | "careful" | "none";
         LibraryPage: {
             slug: string;
             name: string;
@@ -1596,6 +1933,36 @@ export interface components {
                 };
             };
         };
+        LookalikeInputRequest: {
+            known_name?: string;
+            shown_name?: string;
+            known_url?: string;
+            shown_url?: string;
+            /** Format: binary */
+            known_logo?: string;
+            /** Format: binary */
+            shown_logo?: string;
+        };
+        LookalikeOutput: {
+            result: components["schemas"]["ResultEnum"];
+            rows: components["schemas"]["LookalikeRow"][];
+        };
+        LookalikeRow: {
+            code: string;
+            state: components["schemas"]["LookalikeRowStateEnum"];
+            title: string;
+            title_bn: string;
+            why: string;
+            why_bn: string;
+            known: string;
+            shown: string;
+            /** @description [start, end] of the letters that differ. */
+            known_marks: number[][];
+            /** @description [start, end] of the letters that differ. */
+            shown_marks: number[][];
+        };
+        /** @enum {string} */
+        LookalikeRowStateEnum: "same" | "close" | "different" | "unsure" | "note";
         /** @enum {string} */
         ManageInputActionEnum: "read" | "confirm" | "save" | "stop";
         ManageInputRequest: {
@@ -1605,6 +1972,8 @@ export interface components {
             token: string;
             action: components["schemas"]["ManageInputActionEnum"];
         };
+        /** @enum {string} */
+        MarkEnum: "stop" | "ask" | "fine";
         Me: {
             /** @description Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only. */
             readonly username: string;
@@ -1627,6 +1996,33 @@ export interface components {
         };
         /** @enum {string} */
         MineEnum: "same" | "helped" | "strong";
+        Moment: {
+            piece: components["schemas"]["Kind374Enum"];
+            shown: string;
+            /** @description The exact line it came from. */
+            quote: string;
+            when: string;
+            speaker: string;
+            changed: boolean;
+            /** @description The change is worse for the buyer. */
+            worse: boolean;
+        };
+        /** @enum {string} */
+        MoodEnum: "rest" | "none" | "careful" | "high" | "help";
+        MyDeal: {
+            ledger: components["schemas"]["LedgerRow"][];
+            tricks: components["schemas"]["DealTrick"][];
+            title: string;
+            note: string;
+            pieces: components["schemas"]["Kind374Enum"][];
+            findings: components["schemas"]["Finding"][];
+            notes: components["schemas"]["CaseNoteOut"][];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at: string;
+            log: components["schemas"]["CaseLog"][];
+        };
         Named: {
             slug: string;
             name: string;
@@ -1680,6 +2076,8 @@ export interface components {
             /** @description Leave empty. People never see this field. */
             website?: string;
         };
+        /** @enum {unknown} */
+        NullEnum: null;
         Numbers: {
             community: components["schemas"]["Community"];
             media: components["schemas"]["Media"];
@@ -1694,6 +2092,9 @@ export interface components {
             source_url: string;
             /** Format: date */
             source_date: string;
+        };
+        OwnerInputRequest: {
+            owner: string;
         };
         /** @description All optional: an empty part becomes a dotted line to fill in by hand. */
         PackRequest: {
@@ -1901,6 +2302,33 @@ export interface components {
             daily_limit?: number;
             note?: string;
         };
+        Pattern: {
+            reports: number;
+            /** @description Different senders. */
+            people: number;
+            this_week: number;
+            districts: number;
+            /** Format: date-time */
+            first: string;
+            /** Format: date-time */
+            last: string;
+            scam_type: string;
+            /** @description Numbers (masked) and sites that stand in more than one report. */
+            shared: string[];
+            words: string[];
+            tricks: string[];
+            stories: components["schemas"]["PatternStory"][];
+        };
+        PatternStory: {
+            id: string;
+            title: string;
+            status: string;
+            is_sample: boolean;
+        };
+        Patterns: {
+            days: number;
+            patterns: components["schemas"]["Pattern"][];
+        };
         /** @enum {string} */
         PaymentMethod50aEnum: "bkash" | "nagad" | "rocket" | "bank" | "card" | "cash" | "crypto" | "other" | "none";
         /** @enum {string} */
@@ -1908,6 +2336,15 @@ export interface components {
         Phrase: {
             text: string;
             meaning: string;
+        };
+        PieceRequest: {
+            kind: components["schemas"]["Kind374Enum"];
+            text?: string;
+            /** @description Shop name on the page, or the name the wallet app shows. */
+            name?: string;
+            /** Format: decimal */
+            amount?: string | null;
+            payee?: string;
         };
         PlaceName: {
             slug: string;
@@ -1928,6 +2365,29 @@ export interface components {
             url: string;
             width: number;
             height: number;
+        };
+        QrInputRequest: {
+            /** Format: binary */
+            image: string;
+        };
+        QrOutput: {
+            warnings: components["schemas"]["QrWarning"][];
+            kind: components["schemas"]["QrOutputKindEnum"];
+            /** @description What the code holds. It was not opened. */
+            text: string;
+            name: string;
+            city: string;
+            /** Format: double */
+            amount: number | null;
+            payee: string;
+            /** @description Payment codes only: whether the code's own check adds up. */
+            checksum: boolean | null;
+        };
+        /** @enum {string} */
+        QrOutputKindEnum: "payment" | "link" | "text";
+        QrWarning: {
+            title: string;
+            why: string;
         };
         Question: {
             readonly id: number;
@@ -2012,6 +2472,13 @@ export interface components {
             helped: number;
             strong: number;
         };
+        ReadInputRequest: {
+            /** Format: binary */
+            image: string;
+        };
+        ReadOutput: {
+            text: string;
+        };
         Reason: {
             code: string;
             title: string;
@@ -2022,6 +2489,28 @@ export interface components {
         };
         /** @enum {string} */
         ReasonGroupEnum: "message" | "link" | "reports";
+        Recovery: {
+            /**
+             * Format: date
+             * @description When the addresses were last looked at.
+             */
+            checked: string;
+            countries: components["schemas"]["RecoveryCountry"][];
+            first: {
+                [key: string]: components["schemas"]["BothLanguages"];
+            };
+            keep: {
+                [key: string]: components["schemas"]["BothLanguages"][];
+            };
+            market: components["schemas"]["BothLanguages"];
+            warning: components["schemas"]["BothLanguages"];
+        };
+        RecoveryCountry: {
+            offices: components["schemas"]["ReportingOffice"][];
+            code: string;
+            name: string;
+            name_bn: string;
+        };
         /** @enum {string} */
         RegionEnum: "bd" | "world";
         RegisterRequest: {
@@ -2043,6 +2532,13 @@ export interface components {
         };
         /** @enum {string} */
         ReportedThingKindEnum: "phone" | "link" | "facebook";
+        ReportingOffice: {
+            name: string;
+            url: string;
+            number: string;
+            about: string;
+            about_bn: string;
+        };
         /** @enum {string} */
         ResolveInputActionEnum: "credible" | "uphold" | "reject";
         ResolveInputRequest: {
@@ -2050,6 +2546,8 @@ export interface components {
             note?: string;
             publish_reply?: boolean;
         };
+        /** @enum {string} */
+        ResultEnum: "same_page" | "looks_alike" | "partly" | "different" | "not_enough";
         /** @enum {string} */
         RoleEnum: "member" | "analyst" | "editor" | "moderator" | "admin";
         RunRow: {
@@ -2103,6 +2601,13 @@ export interface components {
             cases: components["schemas"]["CaseCard"][];
             news: components["schemas"]["LatestItem"][];
         };
+        Seen: {
+            piece: components["schemas"]["Kind374Enum"];
+            shown: string;
+            /** @description The exact line it came from. */
+            quote: string;
+            when: string;
+        };
         ServiceRow: {
             name: string;
             connected: boolean;
@@ -2114,13 +2619,60 @@ export interface components {
             user: components["schemas"]["Me"] | null;
             csrf: string;
         };
+        ShareInputRequest: {
+            pieces: components["schemas"]["PieceRequest"][];
+            /** @description Your own name in the chat, so your questions are not read as the seller's promises. */
+            me?: string;
+            title?: string;
+            note?: string;
+            /**
+             * @description Include the short lines from the chat, with private details covered.
+             * @default false
+             */
+            quotes: boolean;
+            /** @default 24 */
+            hours: components["schemas"]["HoursEnum"];
+        };
+        ShareOutput: {
+            code: string;
+            /** @description Keep it on this device. It opens the owner's view. */
+            owner: string;
+            /** Format: date-time */
+            expires_at: string;
+        };
+        SharedDeal: {
+            ledger: components["schemas"]["LedgerRow"][];
+            tricks: components["schemas"]["DealTrick"][];
+            title: string;
+            note: string;
+            pieces: components["schemas"]["Kind374Enum"][];
+            findings: components["schemas"]["Finding"][];
+            notes: components["schemas"]["CaseNoteOut"][];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            expires_at: string;
+        };
         SharedResult: {
             id: string;
-            level: components["schemas"]["LevelEnum"];
+            level: components["schemas"]["Level7b9Enum"];
             reasons: components["schemas"]["Reason"][];
             what_to_do: string[];
             scam_types: components["schemas"]["ScamTypeBrief"][];
             similar: components["schemas"]["SimilarStory"][];
+        };
+        Sign: {
+            code: string;
+            strong: boolean;
+            /** @description The exact words in the message. */
+            quote: string;
+            spans: number[][];
+            title: string;
+            why: string;
+            next: string;
+            title_bn: string;
+            why_bn: string;
+            next_bn: string;
         };
         SimilarStory: {
             id: string;
@@ -2187,8 +2739,6 @@ export interface components {
             quota: components["schemas"]["QuotaRow"][];
             services: components["schemas"]["ServiceRow"][];
         };
-        /** @enum {string} */
-        StateEnum: "done" | "failed" | "not_connected" | "skipped";
         /** @enum {string} */
         Status66dEnum: "received" | "in_review" | "needs_info" | "published" | "rejected" | "withdrawn";
         Step: {
@@ -2352,8 +2902,27 @@ export interface components {
             id: string;
             title: string;
         };
+        VoiceInputRequest: {
+            /** Format: binary */
+            sound: string;
+            /** @description The person may use this recording. */
+            agree: boolean;
+        };
+        VoiceOutput: {
+            text: string;
+            language: string;
+            /** @description [start, end] of words that may be wrong. */
+            unsure: number[][];
+        };
+        VoiceState: {
+            connected: boolean;
+        };
+        /** @enum {string} */
+        WhatEnum: "made" | "opened" | "answered";
         /** @enum {string} */
         WhereEnum: "phone" | "online" | "money" | "street";
+        /** @enum {string} */
+        WrittenByEnum: "rules" | "ai";
     };
     responses: never;
     parameters: never;
@@ -2363,6 +2932,30 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    v1_aether_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AetherInputRequest"];
+                "multipart/form-data": components["schemas"]["AetherInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AetherReply"];
+                };
+            };
+        };
+    };
     v1_alerts_retrieve: {
         parameters: {
             query?: never;
@@ -2691,6 +3284,267 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SharedResult"];
+                };
+            };
+        };
+    };
+    v1_deals_close_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnerInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OwnerInputRequest"];
+                "multipart/form-data": components["schemas"]["OwnerInputRequest"];
+            };
+        };
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    v1_deals_compare_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DealInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DealInputRequest"];
+                "multipart/form-data": components["schemas"]["DealInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DealResult"];
+                };
+            };
+        };
+    };
+    v1_deals_lookalike_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": components["schemas"]["LookalikeInputRequest"];
+                "application/json": components["schemas"]["LookalikeInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LookalikeOutput"];
+                };
+            };
+        };
+    };
+    v1_deals_mine_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OwnerInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["OwnerInputRequest"];
+                "multipart/form-data": components["schemas"]["OwnerInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MyDeal"];
+                };
+            };
+        };
+    };
+    v1_deals_qr_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["QrInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QrOutput"];
+                };
+            };
+        };
+    };
+    v1_deals_read_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["ReadInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReadOutput"];
+                };
+            };
+        };
+    };
+    v1_deals_share_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShareInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["ShareInputRequest"];
+                "multipart/form-data": components["schemas"]["ShareInputRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ShareOutput"];
+                };
+            };
+        };
+    };
+    v1_deals_shared_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CodeInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CodeInputRequest"];
+                "multipart/form-data": components["schemas"]["CodeInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedDeal"];
+                };
+            };
+        };
+    };
+    v1_deals_shared_note_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CaseNoteInputRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["CaseNoteInputRequest"];
+                "multipart/form-data": components["schemas"]["CaseNoteInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SharedDeal"];
+                };
+            };
+        };
+    };
+    v1_deals_voice_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceState"];
+                };
+            };
+        };
+    };
+    v1_deals_voice_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": components["schemas"]["VoiceInputRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["VoiceOutput"];
                 };
             };
         };
@@ -3073,6 +3927,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Look"];
+                };
+            };
+        };
+    };
+    v1_desk_patterns_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Patterns"];
                 };
             };
         };
@@ -3781,6 +4654,25 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["Numbers"];
+                };
+            };
+        };
+    };
+    v1_recovery_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Recovery"];
                 };
             };
         };
