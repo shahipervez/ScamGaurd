@@ -23,3 +23,5 @@ mobile/expo-env.d.ts
 *.p12
 *.keystore
 google-services.json
+.vercel
+.env.local
