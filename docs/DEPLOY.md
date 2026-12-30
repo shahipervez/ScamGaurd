@@ -82,6 +82,17 @@ Delete backups after 30 days. The privacy page promises that private things are 
 docker compose exec -T db pg_restore -U scamguard -d scamguard --clean < scamguard.dump
 ```
 
+## The copy on Vercel
+
+The public site at scamguard-bd.vercel.app runs from `vercel.json`: two containers (web and backend), five schedules and a Neon database. It is not connected to GitHub, so a push changes nothing there. To put a new version up, from the top folder:
+
+```
+npx vercel link --project scamguard-bd
+npx vercel deploy --prod
+```
+
+Containers there do not run database changes. Run `python manage.py migrate` against the live database **before** the deploy, and `python manage.py seed` after it if the library, contacts or districts changed. Keep `SAMPLES=0`. To go back, promote the earlier deployment in Vercel. The new tables do not disturb the older version.
+
 ## Update
 
 ```

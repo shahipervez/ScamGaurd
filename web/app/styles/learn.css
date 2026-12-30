@@ -5,14 +5,14 @@
 .inbox a { display: grid; gap: 2px 26px; padding: 15px clamp(16px, 3vw, 26px); text-decoration: none; }
 .inbox a:hover { background: var(--wash); }
 .inbox a:hover strong { text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.inbox strong { font: 700 1.2rem/1.35 var(--display); font-stretch: 112%; }
+.inbox strong { font: 560 1.2rem/1.35 var(--display); font-stretch: 112%; }
 @media (min-width: 820px) { .inbox a { grid-template-columns: 130px minmax(0, 290px) minmax(0, 1fr); align-items: baseline; } }
 
 .lessons { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 0 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .lessons li { margin: 0; border-top: 1px solid var(--line); }
 .lessons a { display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 14px 0; text-decoration: none; }
-.lessons b, .quiz legend b { font: 750 1.7rem/1 var(--display); color: var(--thread); }
-.lessons strong { display: block; font: 700 1.14rem/1.35 var(--display); }
+.lessons b, .quiz legend b { font: 560 1.7rem/1 var(--display); color: var(--thread); }
+.lessons strong { display: block; font: 560 1.14rem/1.35 var(--display); }
 .lessons a:hover strong { text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
 .poster { display: grid; gap: 30px 60px; align-items: center; }

@@ -44,7 +44,7 @@ function Colours() {
   const client = useQueryClient();
   const q = useQuery({ queryKey: ["look"], queryFn: () => api.get("/api/v1/desk/look/") });
   const [draft, setDraft] = useState<Record<string, Record<string, string>> | null>(null);
-  const [mode, setMode] = useState("light");
+  const [mode, setMode] = useState("dark");
   const theme = draft ?? q.data?.theme;
   const save = useMutation({ mutationFn: () => api.post("/api/v1/desk/look/", { body: { theme: theme! } }), onSuccess: async (data) => { client.setQueryData(["look"], data); setDraft(null); await again.revalidate(); } });
   if (!theme || !q.data) return <p>{t("Loading...")}</p>;
@@ -57,7 +57,7 @@ function Colours() {
       <h2>{t("Colours")}</h2>
       <p className="muted">{t("A pair of colours that is hard to read cannot be saved. Text needs a contrast of 4.5 to 1.")}</p>
       <fieldset className="row" style={{ marginBottom: 18 }}><legend className="sr">{t("Which set")}</legend>
-        {[["light", "Paper"], ["dark", "UV lamp"]].map(([m, label]) => <label key={m} className="row"><input type="radio" name="mode" checked={mode === m} onChange={() => setMode(m!)} /> {t(label!)}</label>)}</fieldset>
+        {[["dark", "On screen"], ["light", "On printed paper"]].map(([m, label]) => <label key={m} className="row"><input type="radio" name="mode" checked={mode === m} onChange={() => setMode(m!)} /> {t(label!)}</label>)}</fieldset>
       <div className="desk-two">
         <div className="swatches">
           {Object.keys(q.data.original.light!).map((name) => (
@@ -72,7 +72,7 @@ function Colours() {
           <p className="row"><span className="btn solid small">{t("Check it")}</span><span className="btn alarm small">{t("I was just scammed")}</span></p>
         </div>
       </div>
-      <div role="status">{failing.length > 0 && <div className="note bad"><p><strong>{t("Too hard to read:")}</strong></p><ul>{failing.map((p) => <li key={p.mode + p.text + p.ground}>{t(p.mode === "light" ? "Paper" : "UV lamp")}: {t(USE[p.text]!)} / {t(USE[p.ground]!)}: {p.ratio ? `${p.ratio} : 1` : t("not a colour code")}</li>)}</ul></div>}</div>
+      <div role="status">{failing.length > 0 && <div className="note bad"><p><strong>{t("Too hard to read:")}</strong></p><ul>{failing.map((p) => <li key={p.mode + p.text + p.ground}>{t(p.mode === "light" ? "On printed paper" : "On screen")}: {t(USE[p.text]!)} / {t(USE[p.ground]!)}: {p.ratio ? `${p.ratio} : 1` : t("not a colour code")}</li>)}</ul></div>}</div>
       <div className="row" style={{ marginTop: 18 }}>
         <button type="button" className="btn small solid" disabled={!draft || failing.length > 0 || save.isPending} onClick={() => save.mutate()}>{t("Use these colours")}</button>
         <button type="button" className="btn small" onClick={() => { save.reset(); setDraft(q.data.original); }}>{t("Bring back the original")}</button>

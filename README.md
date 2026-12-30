@@ -4,9 +4,22 @@ Check a message before you pay. See what happened to others. Know what to do in 
 
 A website, a phone app and a collector of scam news for Bangladesh.
 
-![AETHER turns red and draws the words that gave a scam away out of its core](docs/screenshots/aether-high-1440.png)
+![The home page: paste a message and check it](docs/screenshots/home-red.jpg)
 
-![The checker marks the exact words that look like a scam](docs/screenshots/result-1440.png)
+![The AI Scam Detector marks the exact words that look like a scam](docs/screenshots/detector-red.jpg)
+
+| Page | Address | What it does |
+|---|---|---|
+| Home | `/` | Check a message, link, number or screenshot |
+| AI Scam Detector | `/detector` | The same check for text, a link, a screenshot or a QR code |
+| DealTrace AI | `/deal` | Compares the post, the chat and the payment request |
+| Scam Database | `/database` | Cases in the news, stories and kinds of scam |
+| Scam Map | `/map` | What is reported in each district |
+| Report Center | `/report` | Tell a story, write a GD draft, correct a mistake |
+| Evidence Vault | `/vault` | Proof locked on your own device |
+| Case Tracker | `/tracker` | Your complaint to the wallet, police and cyber unit, step by step |
+| Admin Dashboard | `/admin` | Staff only: what is waiting for a person |
+| Research Dashboard | `/research` | What is rising, and all the numbers |
 
 ## Start it
 

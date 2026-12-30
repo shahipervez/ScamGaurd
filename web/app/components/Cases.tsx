@@ -6,7 +6,7 @@ import { useFormat, useT } from "~/lib/i18n";
 import { LEGAL } from "~/lib/labels";
 
 /** One ruled line per event: when, what, who reported it. */
-export function CaseLines({ cases, as: Title = "h3" }: { cases: Schemas["CaseCard"][]; as?: "h2" | "h3" }) {
+export function CaseLines({ cases, as: Title = "h3" }: { cases: Schemas["CaseCard"][]; as?: "h2" | "h3" | "h4" }) {
   const t = useT();
   const f = useFormat();
   const name = useName();

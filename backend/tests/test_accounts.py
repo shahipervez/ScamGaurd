@@ -104,5 +104,5 @@ def test_seed_twice_changes_nothing(seeded):
 
 
 def test_theme_and_districts(api, seeded):
-    assert api.get("/api/v1/site/").data["theme"]["light"]["paper"] == "#E6EFEA"
+    assert api.get("/api/v1/site/").data["theme"]["dark"]["paper"] == "#080506"
     assert len(api.get("/api/v1/districts/").data) == 64

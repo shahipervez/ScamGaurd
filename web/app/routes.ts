@@ -2,7 +2,8 @@ import { index, route, type RouteConfig } from "@react-router/dev/routes";
 
 export default [
   index("routes/home.tsx"),
-  route("check", "routes/check.tsx"),
+  route("detector", "routes/detector.tsx"),
+  route("check", "routes/detector.tsx", { id: "check" }), // printed on posters and shared cards
   route("check/:id", "routes/shared-check.tsx"),
   route("aether", "routes/aether.tsx"),
   route("deal", "routes/deal.tsx"),
@@ -17,7 +18,14 @@ export default [
   route("library/:slug", "routes/library-type.tsx"),
   route("cases", "routes/cases.tsx"),
   route("cases/:id", "routes/case.tsx"),
-  route("numbers", "routes/numbers.tsx"),
+  route("database", "routes/database.tsx"),
+  route("map", "routes/map.tsx"),
+  route("research", "routes/research.tsx"),
+  route("numbers", "routes/moved.ts", { id: "numbers" }), // now two pages: /research and /map
+  route("report", "routes/report.tsx"),
+  route("vault", "routes/vault.tsx"),
+  route("tracker", "routes/tracker.tsx"),
+  route("admin", "routes/moved.ts", { id: "admin" }),
   route("emergency", "routes/emergency.tsx"),
   route("emergency/papers", "routes/papers.tsx"),
   route("learn", "routes/learn.tsx"),
@@ -35,7 +43,8 @@ export default [
   route("pages/:slug", "routes/page.tsx"),
   route("account", "routes/account.tsx"),
   route("desk", "routes/desk/layout.tsx", [
-    index("routes/desk/queue.tsx"),
+    index("routes/desk/overview.tsx"),
+    route("queue", "routes/desk/queue.tsx"),
     route("stories/:id", "routes/desk/story.tsx"),
     route("news", "routes/desk/news.tsx"),
     route("sources", "routes/desk/sources.tsx"),

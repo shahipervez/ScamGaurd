@@ -40,7 +40,7 @@ function Editor({ story }: { story: Story }) {
   const problems = (error?.data as { detail?: string[] } | undefined)?.detail;
   return (
     <div className="desk-story">
-      <p><Link to="/desk">{t("Back to the queue")}</Link></p>
+      <p><Link to="/desk/queue">{t("Back to the queue")}</Link></p>
       <div className="section-head"><h1>{story.private_title}</h1><span className="tag state">{t(({ received: "New", in_review: "In review", needs_info: "Waiting for the writer", published: "Published", rejected: "Not published", withdrawn: "Withdrawn" } as Record<string, string>)[story.status as string] ?? "")}</span></div>
       {story.flags.length > 0 && <div className="flags">{story.flags.map((x) => <span className="tag" key={x}>{x}</span>)}</div>}
       <div className="desk-two">

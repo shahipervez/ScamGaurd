@@ -8,6 +8,7 @@ import { useT } from "~/lib/i18n";
 import { AGE, CONTACT, PAYMENT } from "~/lib/labels";
 import { seo } from "~/lib/seo";
 import { shrink } from "~/lib/shrink";
+import { kept } from "~/lib/tracker";
 import type { Route } from "./+types/story-new";
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -120,6 +121,7 @@ export default function NewStory({ loaderData: { types, districts } }: Route.Com
 function Received({ token, head }: { token: string; head: React.Ref<HTMLHeadingElement> }) {
   const t = useT();
   const [copied, setCopied] = useState(false);
+  const [followed, setFollowed] = useState(false);
   const url = `${location.origin}/track#${token}`;
   return (
     <div className="wrap narrow stack">
@@ -131,6 +133,7 @@ function Received({ token, head }: { token: string; head: React.Ref<HTMLHeadingE
         <div className="row" style={{ marginTop: 14 }}>
           <button type="button" className="btn solid" onClick={() => navigator.clipboard.writeText(url).then(() => setCopied(true))}>{copied ? t("Copied") : t("Copy the link")}</button>
           <a className="btn" href={url}>{t("Open it")}</a>
+          {followed ? <Link to="/tracker">{t("Kept. Open the Case Tracker")}</Link> : <button type="button" className="btn" onClick={() => setFollowed(kept.saveCodes([{ code: token, title: "" }, ...kept.codes()]))}>{t("Keep it on this device")}</button>}
         </div>
       </div>
       <p className="note warn">{t("We show it only once and cannot send it again. Anyone with the link can see the status and withdraw the story, so keep it to yourself.")}</p>

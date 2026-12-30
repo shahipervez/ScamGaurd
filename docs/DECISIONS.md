@@ -94,3 +94,9 @@
 | 90 | Voice notes are read on our own server, or not at all | A private recording should not go to another company. |
 | 91 | Early patterns use shared words and numbers, and only staff see them | A moderator can see why two reports were joined. A pattern is not a finding about anyone. |
 | 92 | The cost example only adds numbers the person typed | We do not know the chance of another request, so we do not pretend to. |
+| 93 | The site is black and red, on every page, with no light version. Printed pages stay black on white | One look, chosen by the owner. Every pair of colours is still tested for contrast. |
+| 94 | The Evidence Vault locks files in the browser with a passphrase (PBKDF2, then AES-GCM) and keeps them on the device | We cannot read, lose or be asked for what we never have. A forgotten passphrase cannot be reset, and the page says so. |
+| 95 | The Case Tracker is a notebook on the device. The person marks each step | No police station, bank or wallet sends us updates, so we do not show a status we cannot know. |
+| 96 | The Scam Database has cases, stories and kinds of scam. It has no list of people or numbers | A number is looked up one at a time, by exact match, under the same rules as before. |
+| 97 | "What is rising" compares news cases of the last 30 days with a usual month in the 60 days before. Kinds under 5 cases are not compared | A small count jumps by chance. The page also says that more cases can mean more reporting. |
+| 98 | `/numbers` moved to `/research`, and `/check` opens the AI Scam Detector | Old links and installed phones keep working. |

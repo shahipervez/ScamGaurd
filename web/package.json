@@ -15,6 +15,7 @@
     "i18n": "node scripts/i18n.js"
   },
   "dependencies": {
+    "@fontsource-variable/mona-sans": "^6.0.2",
     "@fontsource/hind-siliguri": "^5.3.1",
     "@react-router/express": "^8.5.5",
     "@react-router/node": "^8.5.5",

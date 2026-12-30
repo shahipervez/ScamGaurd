@@ -1,38 +1,42 @@
-/* Paper by day, UV lamp by night. Every text colour passes 4.5:1 on --paper and --sheet (tests/test_text.py). */
+/* Black and red. Light ink on black on every screen; the light set is only for paper, so a printed page does not waste ink.
+   Every text colour passes 4.5:1 on --paper and --sheet (tests/test_text.py, tests/contrast.test.ts). The same values are in backend/core/contrast.py. */
 :root {
-  --paper: #E6EFEA; --sheet: #F7FAF8; --ink: #17324D; --violet: #5B3F8C; --thread: #B0246B;
-  --high: #A3201B; --careful: #7A4B00; --clear: #1F5E46;
-  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
-  --line: color-mix(in srgb, var(--ink) 22%, var(--paper));
-  --control: color-mix(in srgb, var(--ink) 62%, var(--sheet)); /* form borders need 3:1 */
+  --paper: #080506; --sheet: #140D0E; --ink: #F8F1EF; --violet: #FF8A78; --thread: #FF4336;
+  --high: #FF6A5C; --careful: #FFC65C; --clear: #7FE0A8;
+  --muted: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 15%, var(--paper));
+  --control: color-mix(in srgb, var(--ink) 44%, var(--sheet)); /* form borders need 3:1 */
   --wash: color-mix(in srgb, var(--ink) 6%, var(--sheet));
-  --mark: color-mix(in srgb, var(--thread) 20%, transparent);
-  --beam: #fff7c9;
-  --beam-blend: multiply;
-  color-scheme: light;
-}
-:root[data-theme="dark"] {
-  --paper: #1C1446; --sheet: #2A2060; --ink: #E9E6FA; --violet: #F6E27A; --thread: #FF9CCB;
-  --high: #FFA79C; --careful: #F6E27A; --clear: #8DF5B5;
-  --mark: color-mix(in srgb, #8DF5B5 20%, transparent);
-  --beam: #3d2fb4; --beam-blend: screen;
+  --mark: color-mix(in srgb, var(--thread) 34%, transparent);
+  --beam: #5C120C; --beam-blend: screen;
+  /* The sky behind the horizon, on the home page and before the footer */
+  --sky-top: #1A0706; --sky-mid: #5E120D; --sky-low: #C22A1D;
+  --radius: 5px;
   color-scheme: dark;
 }
+@media print {
+  :root {
+    --paper: #FBF6F5; --sheet: #FFFFFF; --ink: #1D0F0E; --violet: #8E1F16; --thread: #C2190F;
+    --high: #A3201B; --careful: #7A4B00; --clear: #1F5E46;
+    --mark: color-mix(in srgb, var(--thread) 20%, transparent); --beam: transparent; --beam-blend: multiply;
+    color-scheme: light;
+  }
+}
 :root {
-  --display: "Anek Latin", "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
-  --body: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
-  --page: 1140px;
+  --display: "Mona Sans Variable", "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+  --body: "Mona Sans Variable", "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  --page: 1180px;
   --gutter: clamp(16px, 4vw, 32px);
 }
 
-/* AETHER's own sky. The same day and night. Its light takes the colour of what it found. */
+/* AETHER's own sky. At rest its light is a pale ember, so that red still means danger. */
 :root {
-  --void: #060A14; --void-2: #0E1628; --star: #EAF2FF; --star-dim: #A9BDDB; --star-line: #2A3A58;
-  --aether-rest: #6FB8FF; --aether-none: #5CF0B0; --aether-careful: #FFC24A; --aether-high: #FF5A3C; --aether-help: #8FD3FF;
+  --void: #060304; --void-2: #150C0D; --star: #FBF1EF; --star-dim: #C6B0AC; --star-line: #3B2423;
+  --aether-rest: #FFC9B8; --aether-none: #5CF0B0; --aether-careful: #FFC24A; --aether-high: #FF3B2A; --aether-help: #FFE3DA;
 }
 .void, body:has(.void-page) {
-  --paper: var(--void); --sheet: var(--void-2); --ink: var(--star); --violet: var(--aether-rest); --thread: #FF9CCB; --high: #FFA08C; --careful: #FFD27A; --clear: #8DF5B5;
-  --muted: var(--star-dim); --line: var(--star-line); --control: #7389B0; --wash: #131D33; --mark: color-mix(in srgb, var(--aether-high) 24%, transparent);
+  --paper: var(--void); --sheet: var(--void-2); --ink: var(--star); --violet: var(--aether-rest); --high: #FFA08C; --careful: #FFD27A; --clear: #8DF5B5;
+  --muted: var(--star-dim); --line: var(--star-line); --control: #9A7F7A; --wash: #1D1112; --mark: color-mix(in srgb, var(--aether-high) 24%, transparent);
   color: var(--ink); color-scheme: dark;
 }
 [data-mood="none"], [data-level="none"].void { --glow: var(--aether-none); }

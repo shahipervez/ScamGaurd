@@ -4,6 +4,7 @@ import "~/styles/deal.css";
 import { Eyes } from "~/components/Aether";
 import { Constellation, Cost, Counts, Findings, Ledger, split } from "~/components/Deal";
 import { Passport } from "~/components/Passport";
+import { Go } from "~/components/Sky";
 import { api, type ApiError, type Schemas } from "~/lib/api";
 import { useT } from "~/lib/i18n";
 import { PIECE } from "~/lib/labels";
@@ -11,7 +12,7 @@ import { seo } from "~/lib/seo";
 import type { Route } from "./+types/deal";
 
 export const meta = ({ matches }: Route.MetaArgs) => seo(matches, {
-  title: "Check a whole deal before you pay | ScamGuard", description: "Put the post, the chat and the payment request side by side. See what changed: price, delivery, warranty, return and the payment number.", path: "/deal" });
+  title: "DealTrace AI: check a whole deal before you pay | ScamGuard", description: "Put the post, the chat and the payment request side by side. See what changed: price, delivery, warranty, return and the payment number.", path: "/deal" });
 
 type Kind = "listing" | "chat" | "voice" | "invoice" | "payment" | "qr";
 export interface Slip { text: string; name: string; amount: string; payee: string }
@@ -63,7 +64,8 @@ export default function DealPage() {
   return (
     <div className="wrap deal">
       <header className="hero-words">
-        <h1>{t("Lay the whole deal on the table")}</h1>
+        <p className="eyebrow">{t("Lay the whole deal on the table")}</p>
+        <h1>DealTrace AI</h1>
         <p className="lede">{t("Each message can look fine alone. Put the post, the chat and the payment request side by side, and see where they disagree.")}</p>
       </header>
       <form onSubmit={submit} noValidate>
@@ -71,7 +73,7 @@ export default function DealPage() {
           {KINDS.map((kind) => <SlipCard key={kind} kind={kind} slip={slips[kind] ?? EMPTY} put={(p) => put(kind, p)} />)}
         </div>
         <p className="error" role="alert">{error}</p>
-        <div className="row"><button className="btn solid big" disabled={busy}>{busy ? t("Comparing...") : t("Compare everything")}</button>
+        <div className="row"><button className="btn solid big" disabled={busy}>{busy ? t("Comparing...") : t("Compare everything")}<Go /></button>
           {!pieces().length && <button type="button" className="btn quiet" onClick={example} disabled={busy}>{t("Try an example")}</button>}
           {pieces().length > 0 && <button type="button" className="btn quiet" onClick={() => { setSlips({}); setResult(null); setMe(""); }}>{t("Clear the table")}</button>}</div>
         <p className="muted small" style={{ marginTop: 12 }}>{t("Free, no sign-in. We do not keep the post, the chat, the pictures or the voice note.")}</p>

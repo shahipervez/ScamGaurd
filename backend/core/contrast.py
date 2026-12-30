@@ -3,11 +3,12 @@ import re
 
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 
+# "dark" is the site on a screen. "light" is the same site on printed paper.
 DEFAULT_THEME = {
-    "light": {"paper": "#E6EFEA", "sheet": "#F7FAF8", "ink": "#17324D", "violet": "#5B3F8C", "thread": "#B0246B",
+    "light": {"paper": "#FBF6F5", "sheet": "#FFFFFF", "ink": "#1D0F0E", "violet": "#8E1F16", "thread": "#C2190F",
               "high": "#A3201B", "careful": "#7A4B00", "clear": "#1F5E46"},
-    "dark": {"paper": "#1C1446", "sheet": "#2A2060", "ink": "#E9E6FA", "violet": "#F6E27A", "thread": "#FF9CCB",
-             "high": "#FFA79C", "careful": "#F6E27A", "clear": "#8DF5B5"},
+    "dark": {"paper": "#080506", "sheet": "#140D0E", "ink": "#F8F1EF", "violet": "#FF8A78", "thread": "#FF4336",
+             "high": "#FF6A5C", "careful": "#FFC65C", "clear": "#7FE0A8"},
 }
 
 

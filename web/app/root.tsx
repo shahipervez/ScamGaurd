@@ -1,4 +1,5 @@
 import "./styles/fonts.css";
+import "@fontsource-variable/mona-sans/wdth.css";
 import "@fontsource/hind-siliguri/400.css";
 import "@fontsource/hind-siliguri/600.css";
 import "./styles/tokens.css";
@@ -28,27 +29,24 @@ export async function loader({ request }: Route.LoaderArgs) {
     user: session?.user ?? null,
     banglaReady,
     locale: (banglaReady && cookie(request, "lang") === "bn" ? "bn" : "en") as Locale,
-    theme: cookie(request, "lamp") === "on" ? "dark" : cookie(request, "lamp") === "off" ? "light" : null,
     publicUrl: (process.env.PUBLIC_URL ?? new URL(request.url).origin).replace(/\/$/, ""),
   };
 }
 export type RootData = Awaited<ReturnType<typeof loader>>;
 export const useRoot = () => useRouteLoaderData<typeof loader>("root");
 
-/** Admin-chosen colours. Values are checked as hex by the API and again here before they become CSS. */
+/** Admin-chosen colours: "dark" is the screen, "light" is printed paper. Values are checked as hex by the API and again here before they become CSS. */
 function themeCss(theme?: Record<string, Record<string, string>>) {
   const rules = (mode?: Record<string, string>) =>
     Object.entries(mode ?? {}).filter(([k, v]) => /^[a-z]+$/.test(k) && /^#[0-9a-f]{6}$/i.test(v)).map(([k, v]) => `--${k}:${v}`).join(";");
-  return `:root{${rules(theme?.light)}}:root[data-theme="dark"]{${rules(theme?.dark)}}`;
+  return `:root{${rules(theme?.dark)}}@media print{:root{${rules(theme?.light)}}}`;
 }
-// Runs before first paint, so a dark-mode phone never flashes white.
-const PICK_THEME = `(function(d){if(!d.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches)d.dataset.theme="dark"})(document.documentElement)`;
 
 export function Layout({ children }: { children: ReactNode }) {
   const data = useRoot();
   const nonce = useNonce();
   return (
-    <html lang={data?.locale ?? "en"} data-theme={data?.theme ?? undefined} suppressHydrationWarning>
+    <html lang={data?.locale ?? "en"}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -56,7 +54,6 @@ export function Layout({ children }: { children: ReactNode }) {
         <Meta />
         <Links />
         <style nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: themeCss(data?.site?.theme) }} />
-        <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: PICK_THEME }} />
       </head>
       <body>
         <LocaleProvider locale={data?.locale ?? "en"}>{children}</LocaleProvider>
@@ -98,12 +95,12 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   return (
     <>
       <Header />
-      <main id="main" className="wrap narrow">
+      <main id="main"><div className="wrap narrow">
         <title>{`${title} | ScamGuard`}</title>
         <h1>{title}</h1>
         <p className="lede">{text}</p>
         <p className="row" style={{ marginTop: 24 }}><a className="btn solid" href="/">{t("Check a message")}</a><a className="btn" href="/emergency">{t("I was just scammed")}</a></p>
-      </main>
+      </div></main>
       <Footer />
     </>
   );

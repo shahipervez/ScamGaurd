@@ -4,7 +4,7 @@ import still from "~/aether/aether-still.webp";
 import portrait from "~/aether/aether.webp?url";
 import type { Frame, Mood, Scene } from "~/aether/scene";
 
-/** What AETHER has found. It colours its light: blue at rest, green, amber or red after a check. */
+/** What AETHER has found. It colours its light: a pale ember at rest, green, amber or red after a check. */
 export type Found = "rest" | "none" | "careful" | "high" | "help";
 export interface AetherHandle { swallow(from: HTMLElement, text: string): void }
 
@@ -14,7 +14,7 @@ export function Aether({ mood, found, frame, only, ref, className = "" }: { mood
   const scene = useRef<Scene | null>(null);
   const [awake, setAwake] = useState(false);
   const tint = () => getComputedStyle(canvas.current!).getPropertyValue(`--aether-${found}`).trim();
-  const strength = found === "rest" ? 0 : found === "help" ? 0.45 : found === "high" ? 1 : 0.85;
+  const strength = found === "rest" ? 0.9 : found === "help" ? 0.45 : found === "high" ? 1 : 0.85;
   const latest = useRef({ mood, found, frame });
   latest.current = { mood, found, frame };
 

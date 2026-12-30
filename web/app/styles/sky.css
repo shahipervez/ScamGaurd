@@ -1,0 +1,25 @@
+/* The horizon: a very large circle, lit from behind. Its curve stays gentle at every width. */
+.sky { position: relative; isolation: isolate; overflow: hidden; --d: max(214vw, 1150px); --horizon: 260px; }
+.sky-back { position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  background: radial-gradient(ellipse 85% 78% at 50% calc(100% - var(--horizon)), var(--sky-low) 0%, color-mix(in srgb, var(--sky-low) 45%, var(--sky-mid)) 22%, var(--sky-mid) 44%, var(--sky-top) 78%, var(--paper) 100%); }
+.sky-rays { position: absolute; inset: 0; mix-blend-mode: screen; opacity: .5;
+  background: repeating-linear-gradient(90deg, transparent 0 3%, color-mix(in srgb, var(--violet) 15%, transparent) 6% 7%, transparent 11% 14%, color-mix(in srgb, var(--violet) 9%, transparent) 17%, transparent 21%);
+  mask-image: radial-gradient(ellipse 60% 100% at 50% 0, #000, transparent 85%); animation: rays 16s ease-in-out infinite alternate; }
+@keyframes rays { from { transform: translateX(-2%) scaleX(1.04); opacity: .35; } to { transform: translateX(2%) scaleX(1.1); opacity: .62; } }
+.sky-stars { position: absolute; inset: 0; fill: var(--ink); stroke: var(--ink); stroke-width: .8; opacity: .55; }
+.sky-stars circle { stroke: none; }
+.sky-stars .blink { animation: blink-star 6s ease-in-out infinite; }
+@keyframes blink-star { 50% { opacity: .12; } }
+.planet { position: absolute; left: 50%; top: calc(100% - var(--horizon)); width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); border-radius: 50%;
+  background: linear-gradient(color-mix(in srgb, var(--sky-mid) 42%, var(--paper)), var(--paper) 170px);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--violet) 75%, transparent), 0 0 22px 2px color-mix(in srgb, var(--thread) 85%, transparent), 0 0 110px 22px color-mix(in srgb, var(--thread) 48%, transparent); }
+.sky[data-below] .planet { top: auto; bottom: calc(100% - var(--horizon)); background: linear-gradient(to top, color-mix(in srgb, var(--sky-mid) 42%, var(--paper)), var(--paper) 170px); }
+.sky[data-below] .sky-back { background: radial-gradient(ellipse 85% 80% at 50% var(--horizon), var(--sky-low) 0%, color-mix(in srgb, var(--sky-low) 45%, var(--sky-mid)) 22%, var(--sky-mid) 42%, var(--sky-top) 74%, var(--paper) 100%); }
+.sky[data-below] .sky-rays { mask-image: radial-gradient(ellipse 60% 100% at 50% 100%, #000, transparent 85%); }
+@media (max-width: 700px) { .sky { --horizon: 190px; } }
+@media print { .sky-back { display: none; } }
+
+/* On the home page the header floats on the sky until you scroll. */
+main:has(> .on-sky) { padding-block: 0; }
+body:has(.on-sky) .top { background: transparent; border-color: transparent; margin-bottom: -67px; }
+body:has(.on-sky) .top[data-scrolled] { background: color-mix(in srgb, var(--paper) 86%, transparent); border-color: var(--line); backdrop-filter: blur(12px); }

@@ -13,7 +13,7 @@ main:has(> .em, > div > .em) { padding-top: 22px; }
 .call { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 18px; min-height: 62px; padding: 8px 18px; background: var(--thread); color: var(--sheet); border-radius: 3px; text-decoration: none; font-weight: 600; }
 .unsure { margin: 0 0 16px; } .unsure summary { padding: 10px 0; cursor: pointer; }
 .call:hover { background: color-mix(in srgb, var(--thread) 88%, var(--ink)); }
-.call strong { font: 750 1.55rem/1.1 var(--display); font-stretch: 112%; letter-spacing: .01em; }
+.call strong { font: 560 1.55rem/1.1 var(--display); font-stretch: 112%; letter-spacing: .01em; }
 
 /* The security thread is the progress line: pale ahead, woven solid behind */
 .em-steps { list-style: none; counter-reset: step; padding: 0; margin: 34px 0 0; max-width: 720px; }
